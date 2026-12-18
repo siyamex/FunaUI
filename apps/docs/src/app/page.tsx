@@ -7,10 +7,16 @@ import {
   DetentKnob,
   FloatingDock,
   GlassCard,
+  GlassPricingGrid,
+  GlowingSlider,
+  GoldStepper,
   HoldToConfirm,
   HolographicCard,
+  LiquidGlassBubble,
   LogoTraceLoader,
+  LuxuryLeaderboard,
   MagneticButton,
+  MetallicVipCard,
   ReceiptPrinter,
   TactileButton,
 } from "@funaui/lab";
@@ -245,6 +251,82 @@ export default function HomePage() {
               </div>
               <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", lineHeight: 1.5, color: "var(--fu-muted-foreground)" }}>
                 Thermal line-by-line feed with monospace itemization.
+              </p>
+            </div>
+          </div>
+
+          {/* Specimen 7: Glowing Liquid-Glass Bubble */}
+          <div className="fu-gallery-card">
+            <div className="fu-specimen-stage" style={{ backgroundColor: "#060506", borderColor: "#222" }}>
+              <div style={{ transform: "scale(0.76)", transformOrigin: "center" }}>
+                <LiquidGlassBubble glow="ember" ctaLabel="Explore" onCtaClick={() => toast({ title: "Ember Glass Triggered" })}>
+                  <div style={{ fontSize: "0.8rem", fontWeight: 600 }}>Volumetric Glow</div>
+                </LiquidGlassBubble>
+              </div>
+            </div>
+            <div className="fu-specimen-meta">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontSize: "0.875rem", fontWeight: 500 }}>Liquid Glass Bubble</span>
+                <Link href="/lab" style={{ fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>→</Link>
+              </div>
+              <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", lineHeight: 1.5, color: "var(--fu-muted-foreground)" }}>
+                Frosted speech-bubble with subsurface ember bloom and pill CTA.
+              </p>
+            </div>
+          </div>
+
+          {/* Specimen 8: Metallic VIP Card */}
+          <div className="fu-gallery-card">
+            <div className="fu-specimen-stage" style={{ backgroundColor: "#111113", borderColor: "#222" }}>
+              <div style={{ transform: "scale(0.76)", transformOrigin: "center" }}>
+                <MetallicVipCard finish="gold" />
+              </div>
+            </div>
+            <div className="fu-specimen-meta">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontSize: "0.875rem", fontWeight: 500 }}>Metallic VIP Card</span>
+                <Link href="/lab" style={{ fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>→</Link>
+              </div>
+              <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", lineHeight: 1.5, color: "var(--fu-muted-foreground)" }}>
+                Anodized brushed gold surface with pointer tilt and neon edge strip.
+              </p>
+            </div>
+          </div>
+
+          {/* Specimen 9: Luxury Leaderboard & Gold Stepper */}
+          <div className="fu-gallery-card">
+            <div className="fu-specimen-stage" style={{ backgroundColor: "#121318", borderColor: "#222", color: "#fff" }}>
+              <div style={{ transform: "scale(0.8)", transformOrigin: "center", width: "100%", display: "flex", justifyContent: "center" }}>
+                <LuxuryLeaderboard />
+              </div>
+            </div>
+            <div className="fu-specimen-meta">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontSize: "0.875rem", fontWeight: 500 }}>Luxury Leaderboard</span>
+                <Link href="/lab" style={{ fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>→</Link>
+              </div>
+              <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", lineHeight: 1.5, color: "var(--fu-muted-foreground)" }}>
+                Staggered dark glass ranking stack with glowing #1 gold pill.
+              </p>
+            </div>
+          </div>
+
+          {/* Full-width Specimen: Glassmorphism Pricing & Glowing Slider + Gold Stepper */}
+          <div className="fu-gallery-card docs-bento-span-full">
+            <div className="fu-specimen-stage" style={{ height: "auto", minHeight: "16rem", backgroundColor: "#0c0e1a", borderColor: "#1e2235", color: "#f8fafc", flexDirection: "column", gap: "1.5rem", padding: "1.5rem" }}>
+              <GlassPricingGrid />
+              <div style={{ width: "100%", display: "flex", justifyContent: "space-around", alignItems: "center", flexWrap: "wrap", gap: "1.5rem" }}>
+                <GlowingSlider label="Ambient Glow" />
+                <GoldStepper />
+              </div>
+            </div>
+            <div className="fu-specimen-meta">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontSize: "0.875rem", fontWeight: 500 }}>Glass Pricing, Glowing Slider &amp; Gold Stepper</span>
+                <Link href="/lab" style={{ fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>→</Link>
+              </div>
+              <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", lineHeight: 1.5, color: "var(--fu-muted-foreground)" }}>
+                Interactive billing toggle, recessed neon range track, and gold-ringed process medallions.
               </p>
             </div>
           </div>

@@ -4,7 +4,19 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
-import { DetentKnob, HolographicCard, MagneticButton, ReceiptPrinter, TactileButton } from "./index";
+import {
+  DetentKnob,
+  GlassPricingGrid,
+  GlowingSlider,
+  GoldStepper,
+  HolographicCard,
+  LiquidGlassBubble,
+  LuxuryLeaderboard,
+  MagneticButton,
+  MetallicVipCard,
+  ReceiptPrinter,
+  TactileButton,
+} from "./index";
 
 describe("@funaui/lab", () => {
   it("supports keyboard stepping on DetentKnob", async () => {
@@ -33,6 +45,30 @@ describe("@funaui/lab", () => {
     expect(screen.getByRole("button", { name: "Pull" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Press" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Print Receipt" })).toBeInTheDocument();
+
+    const results = await axe.run(container);
+    expect(results.violations).toHaveLength(0);
+  });
+
+  it("renders Magnific-inspired PremiumKit components cleanly and accessibly", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <div>
+        <LiquidGlassBubble glow="ember" ctaLabel="Launch">
+          <span>Glow Surface</span>
+        </LiquidGlassBubble>
+        <MetallicVipCard finish="gold" />
+        <LuxuryLeaderboard />
+        <GlowingSlider label="Brightness" />
+        <GlassPricingGrid />
+        <GoldStepper />
+      </div>,
+    );
+
+    const slider = screen.getByRole("slider", { name: "Brightness" });
+    slider.focus();
+    await user.keyboard("{ArrowRight}");
+    expect(slider).toHaveAttribute("aria-valuenow", "73");
 
     const results = await axe.run(container);
     expect(results.violations).toHaveLength(0);

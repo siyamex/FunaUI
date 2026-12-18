@@ -7,3 +7,4 @@ export * from "./components/LogoTraceLoader";
 export * from "./components/ReceiptPrinter";
 export * from "./components/GlassCard";
 export * from "./components/FloatingDock";
+export * from "./components/PremiumKit";
