@@ -52,7 +52,7 @@ export default function TemplatesPage() {
             onChange={(e) => setQuery(e.target.value)}
           />
         </div>
-        <div style={{ width: "14rem" }}>
+        <div className="docs-filter-select" style={{ width: "14rem" }}>
           <Select
             label="Industry"
             value={category}
@@ -71,7 +71,7 @@ export default function TemplatesPage() {
       </Stack>
 
       {/* Template Selector Grid */}
-      <div className="fu-bento-tray" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))", maxHeight: "17.5rem", overflowY: "auto" }}>
+      <div className="fu-bento-tray docs-thin-scroll" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))", maxHeight: "17.5rem", overflowY: "auto" }}>
         {filtered.map((tpl) => {
           const active = tpl.id === current.id;
           return (
@@ -84,6 +84,7 @@ export default function TemplatesPage() {
                 cursor: "pointer",
                 textAlign: "left",
                 padding: "0.7rem 0.85rem",
+                color: "var(--fu-foreground)",
                 borderColor: active ? "var(--fu-accent)" : undefined,
                 backgroundColor: active ? "var(--fu-primary-soft)" : undefined,
               }}

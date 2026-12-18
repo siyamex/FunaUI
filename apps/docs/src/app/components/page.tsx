@@ -58,7 +58,7 @@ export default function ComponentsPage() {
         <div style={{ flex: "1 1 16rem" }}>
           <Input
             label="Search components"
-            placeholder="Search (e.g. glass, luxury, badge, slider, vip, input)..."
+            placeholder="Search components..."
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -66,7 +66,7 @@ export default function ComponentsPage() {
             }}
           />
         </div>
-        <div style={{ width: "14rem" }}>
+        <div className="docs-filter-select" style={{ width: "14rem" }}>
           <Select
             label="Category"
             value={category}
@@ -95,12 +95,9 @@ export default function ComponentsPage() {
           return (
             <div key={item.id} className="fu-gallery-card">
               <div
-                className="fu-specimen-stage"
+                className={`fu-specimen-stage${isDarkStage ? " docs-stage-dark" : ""}`}
                 style={{
                   height: "10.5rem",
-                  backgroundColor: isDarkStage ? "#0f1014" : undefined,
-                  borderColor: isDarkStage ? "#23252e" : undefined,
-                  color: isDarkStage ? "#f4f4f5" : undefined,
                 }}
               >
                 {item.render()}

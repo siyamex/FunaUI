@@ -384,13 +384,24 @@ labEntries.push({
   render: () => <GoldStepper steps={["Design", "Build", "Ship"]} />,
 });
 
-export const COMPONENT_CATALOG: CatalogComponentEntry[] = [
-  ...buttonEntries,
-  ...badgeEntries,
-  ...cardEntries,
-  ...formEntries,
-  ...controlEntries,
-  ...loaderEntries,
-  ...dataEntries,
-  ...labEntries,
+const BUCKETS = [
+  labEntries,
+  buttonEntries,
+  cardEntries,
+  controlEntries,
+  loaderEntries,
+  badgeEntries,
+  formEntries,
+  dataEntries,
 ];
+
+const interleaved: CatalogComponentEntry[] = [];
+const maxLen = Math.max(...BUCKETS.map((b) => b.length));
+for (let i = 0; i < maxLen; i++) {
+  for (const bucket of BUCKETS) {
+    const item = bucket[i];
+    if (item) interleaved.push(item);
+  }
+}
+
+export const COMPONENT_CATALOG: CatalogComponentEntry[] = interleaved;

@@ -237,10 +237,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Specimen 6: Receipt Printer (Cleanly Clipped inside Stage) */}
+          {/* Specimen 6: Receipt Printer (Cleanly Fitted inside Stage) */}
           <div className="fu-gallery-card">
-            <div className="fu-specimen-stage" style={{ alignItems: "flex-start", paddingTop: "0.75rem" }}>
-              <div style={{ transform: "scale(0.72)", transformOrigin: "top center", width: "100%" }}>
+            <div className="fu-specimen-stage" style={{ alignItems: "flex-start", paddingTop: "0.55rem" }}>
+              <div style={{ transform: "scale(0.58)", transformOrigin: "top center", width: "100%" }}>
                 <ReceiptPrinter />
               </div>
             </div>
@@ -257,7 +257,7 @@ export default function HomePage() {
 
           {/* Specimen 7: Glowing Liquid-Glass Bubble */}
           <div className="fu-gallery-card">
-            <div className="fu-specimen-stage" style={{ backgroundColor: "#060506", borderColor: "#222" }}>
+            <div className="fu-specimen-stage docs-stage-dark" style={{ backgroundColor: "#060506" }}>
               <div style={{ transform: "scale(0.76)", transformOrigin: "center" }}>
                 <LiquidGlassBubble glow="ember" ctaLabel="Explore" onCtaClick={() => toast({ title: "Ember Glass Triggered" })}>
                   <div style={{ fontSize: "0.8rem", fontWeight: 600 }}>Volumetric Glow</div>
@@ -277,7 +277,7 @@ export default function HomePage() {
 
           {/* Specimen 8: Metallic VIP Card */}
           <div className="fu-gallery-card">
-            <div className="fu-specimen-stage" style={{ backgroundColor: "#111113", borderColor: "#222" }}>
+            <div className="fu-specimen-stage docs-stage-dark" style={{ backgroundColor: "#111113" }}>
               <div style={{ transform: "scale(0.76)", transformOrigin: "center" }}>
                 <MetallicVipCard finish="gold" />
               </div>
@@ -295,7 +295,7 @@ export default function HomePage() {
 
           {/* Specimen 9: Luxury Leaderboard & Gold Stepper */}
           <div className="fu-gallery-card">
-            <div className="fu-specimen-stage" style={{ backgroundColor: "#121318", borderColor: "#222", color: "#fff" }}>
+            <div className="fu-specimen-stage docs-stage-dark" style={{ backgroundColor: "#121318" }}>
               <div style={{ transform: "scale(0.8)", transformOrigin: "center", width: "100%", display: "flex", justifyContent: "center" }}>
                 <LuxuryLeaderboard />
               </div>

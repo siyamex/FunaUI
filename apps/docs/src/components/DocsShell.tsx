@@ -42,11 +42,15 @@ const SEARCH_ENTRIES = [
 export function DocsShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [themeMode, setThemeMode] = useState<ThemeMode>("system");
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
+    if (typeof window === "undefined") return "system";
+    return (localStorage.getItem("fu-theme") as ThemeMode | null) ?? "system";
+  });
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
+    localStorage.setItem("fu-theme", themeMode);
     const root = document.documentElement;
     const apply = (mode: ThemeMode) => {
       const resolved =
@@ -101,14 +105,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
         <div className="docs-floating-dock-wrap">
           <nav
             aria-label="Primary dock navigation"
-            className="fu-glass"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.25rem",
-              padding: "0.375rem",
-              borderRadius: "9999px",
-            }}
+            className="fu-glass docs-dock-nav"
           >
             {DOCK_ITEMS.map((item) => {
               const active = pathname === item.href;
@@ -120,7 +117,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
                   title={item.label}
                   style={{
                     height: "2.25rem",
-                    padding: "0 0.7rem",
+                    padding: "0 0.65rem",
                     borderRadius: "9999px",
                     display: "inline-flex",
                     alignItems: "center",
@@ -131,10 +128,11 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
                     color: active ? "var(--fu-primary-foreground)" : "var(--fu-foreground)",
                     transition: "background-color 150ms ease, color 150ms ease",
                     whiteSpace: "nowrap",
+                    flexShrink: 0,
                   }}
                 >
                   <Icon name={item.icon} size={15} />
-                  <span>{item.label}</span>
+                  <span className="docs-dock-label">{item.label}</span>
                 </Link>
               );
             })}
@@ -189,7 +187,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
               }}
             >
               <Icon
-                name={themeMode === "dark" ? "moon" : themeMode === "light" ? "sun" : "sliders"}
+                name={themeMode === "dark" ? "moon" : themeMode === "light" ? "sun" : "eye"}
                 size={15}
               />
             </button>

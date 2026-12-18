@@ -225,6 +225,8 @@ export function LuxuryTemplatePreview({ spec }: { spec: LuxuryTemplateSpec }) {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
+          flexWrap: "wrap",
+          gap: "0.5rem",
           padding: "0.35rem 0.5rem 0.75rem",
           color: theme.text,
           fontSize: "0.8125rem",
@@ -250,6 +252,10 @@ export function LuxuryTemplatePreview({ spec }: { spec: LuxuryTemplateSpec }) {
         `${spec.category} · ${spec.finish}`,
       ),
     ),
-    content,
+    React.createElement(
+      "div",
+      { style: { overflowX: "auto", width: "100%" } },
+      React.createElement("div", { style: { minWidth: "660px" } }, content),
+    ),
   );
 }

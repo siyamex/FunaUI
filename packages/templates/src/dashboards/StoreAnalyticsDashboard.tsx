@@ -130,7 +130,7 @@ export function StoreAnalyticsDashboard() {
         </div>
 
         {/* 5 KPI Cards */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: "0.75rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(145px, 1fr))", gap: "0.75rem" }}>
           {kpis.map((kpi) => (
             <div
               key={kpi.label}
@@ -141,7 +141,7 @@ export function StoreAnalyticsDashboard() {
                 padding: "0.85rem",
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: "#64748b" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", fontSize: "0.72rem", color: "#64748b" }}>
                 <span>{kpi.label}</span>
                 <span style={{ color: kpi.positive ? "#059669" : "#dc2626", fontWeight: 600 }}>
                   {kpi.delta}

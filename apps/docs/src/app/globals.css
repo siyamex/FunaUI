@@ -56,11 +56,56 @@ a {
 
 .docs-floating-dock-wrap {
   position: fixed;
-  bottom: 1.25rem;
+  bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: var(--fu-z-sticky);
-  max-width: calc(100vw - 1.5rem);
+  max-width: calc(100vw - 1.25rem);
+}
+
+.docs-dock-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border-radius: 9999px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.docs-dock-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.docs-stage-dark {
+  background-color: #111110;
+  border-color: #2a2926;
+  color: #ede9df;
+  --fu-foreground: #ede9df;
+  --fu-muted-foreground: #a8a298;
+  --fu-primary: #ede9df;
+  --fu-primary-hover: #ffffff;
+  --fu-primary-active: #c9c3b8;
+  --fu-primary-foreground: #111110;
+  --fu-secondary: #24231f;
+  --fu-border: #2a2926;
+  --fu-border-strong: #4a4842;
+  --fu-danger: #f87171;
+  --fu-danger-soft: rgba(248, 113, 113, 0.16);
+}
+
+.docs-thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fu-border-strong) transparent;
+}
+
+@media (max-width: 640px) {
+  .docs-dock-label {
+    display: none;
+  }
+  .docs-filter-select {
+    width: 100% !important;
+  }
 }
 
 /* Presentation Canvases */

@@ -213,7 +213,7 @@ export function CareTeamDashboard() {
                   <div style={{ fontWeight: 600, fontSize: "0.85rem" }}>{p.name}</div>
                   <div style={{ fontSize: "0.75rem", color: "#64748b" }}>{p.role}</div>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "#475569", paddingTop: "0.25rem", borderTop: "1px solid #f1f5f9" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", fontSize: "0.75rem", color: "#475569", paddingTop: "0.25rem", borderTop: "1px solid #f1f5f9" }}>
                   <span>★ {p.rating}</span>
                   <span>{p.patients} pts</span>
                 </div>
@@ -248,11 +248,11 @@ export function CareTeamDashboard() {
               <text x="60" y="62" textAnchor="middle" fontSize="22" fontWeight="700" fill="#0f172a">6</text>
               <text x="60" y="76" textAnchor="middle" fontSize="9" fill="#64748b">on roster</text>
             </svg>
-            <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: "0.35rem", fontSize: "0.75rem" }}>
-              <div style={{ display: "flex", justifyContent: "space-between" }}><span>● Available</span><strong>3</strong></div>
-              <div style={{ display: "flex", justifyContent: "space-between" }}><span>● In Surgery</span><strong>1</strong></div>
-              <div style={{ display: "flex", justifyContent: "space-between" }}><span>● On Leave</span><strong>1</strong></div>
-              <div style={{ display: "flex", justifyContent: "space-between" }}><span>● Absent</span><strong>1</strong></div>
+            <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.75rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem" }}><span>● Available</span><strong>3</strong></div>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem" }}><span>● In Surgery</span><strong>1</strong></div>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem" }}><span>● On Leave</span><strong>1</strong></div>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem" }}><span>● Absent</span><strong>1</strong></div>
             </div>
           </div>
         </div>

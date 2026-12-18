@@ -354,6 +354,7 @@
 .fu-input,
 .fu-select {
   height: 2.5rem;
+  line-height: 2.5rem;
   padding: 0 0.75rem;
 }
 
