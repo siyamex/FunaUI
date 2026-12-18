@@ -42,15 +42,21 @@ const SEARCH_ENTRIES = [
 export function DocsShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
-    if (typeof window === "undefined") return "system";
-    return (localStorage.getItem("fu-theme") as ThemeMode | null) ?? "system";
-  });
+  const [themeMode, setThemeMode] = useState<ThemeMode>("system");
+  const [hydrated, setHydrated] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    localStorage.setItem("fu-theme", themeMode);
+    const saved = (localStorage.getItem("fu-theme") as ThemeMode | null) ?? "system";
+    setThemeMode(saved);
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (hydrated) {
+      localStorage.setItem("fu-theme", themeMode);
+    }
     const root = document.documentElement;
     const apply = (mode: ThemeMode) => {
       const resolved =
@@ -71,7 +77,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
       mq.addEventListener("change", listener);
       return () => mq.removeEventListener("change", listener);
     }
-  }, [themeMode]);
+  }, [themeMode, hydrated]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -163,6 +169,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
                 alignItems: "center",
                 justifyContent: "center",
                 cursor: "pointer",
+                flexShrink: 0,
               }}
             >
               <Icon name="search" size={15} />
@@ -184,10 +191,11 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
                 alignItems: "center",
                 justifyContent: "center",
                 cursor: "pointer",
+                flexShrink: 0,
               }}
             >
               <Icon
-                name={themeMode === "dark" ? "moon" : themeMode === "light" ? "sun" : "eye"}
+                name={themeMode === "dark" ? "moon" : themeMode === "light" ? "sun" : "sparkle"}
                 size={15}
               />
             </button>

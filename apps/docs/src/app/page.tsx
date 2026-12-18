@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Button, Stack, useToast } from "@funaui/react";
+import { Badge, Button, Stack, useToast } from "@funaui/react";
 import {
   DetentKnob,
   FloatingDock,
@@ -20,89 +20,147 @@ import {
   ReceiptPrinter,
   TactileButton,
 } from "@funaui/lab";
-import { Icon, ICON_REGISTRY } from "@funaui/icons";
+import { Icon } from "@funaui/icons";
 
 export default function HomePage() {
   const { toast } = useToast();
   const [knobValue, setKnobValue] = useState(65);
+  const [copiedCmd, setCopiedCmd] = useState(false);
+
+  const handleCopyInstall = () => {
+    navigator.clipboard?.writeText("npx funaui init");
+    setCopiedCmd(true);
+    toast({ title: "Copied to clipboard", description: "npx funaui init", variant: "success" });
+    setTimeout(() => setCopiedCmd(false), 1800);
+  };
 
   return (
-    <Stack gap="2.75rem">
-      {/* Quiet Editorial Header */}
-      <header>
-        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.85rem" }}>
+    <Stack gap="3.75rem">
+      {/* Architectural Editorial Hero */}
+      <header
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "1.5rem",
+          paddingTop: "0.75rem",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+          <Badge>FunaUI Atelier · v2.0</Badge>
           <span
-            className="fu-display-serif"
-            style={{ fontSize: "2.15rem", lineHeight: 1, letterSpacing: "-0.025em" }}
+            className="fu-eyebrow"
+            style={{ color: "var(--fu-accent)", letterSpacing: "0.14em" }}
           >
-            FunaUI
-          </span>
-          <span
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              padding: "0.2rem 0.55rem",
-              fontSize: "0.75rem",
-              fontWeight: 500,
-              borderRadius: "8px",
-              backgroundColor: "var(--fu-card)",
-              border: "1px solid var(--fu-card-border)",
-              borderBottom: "2px solid var(--fu-card-border-bottom)",
-              color: "var(--fu-foreground)",
-            }}
-          >
-            Atelier
+            1,120 Icons · 120 Components · 120 Layouts
           </span>
         </div>
 
         <h1
+          className="fu-display-serif"
           style={{
-            margin: "0 0 0.65rem",
-            fontSize: "1.125rem",
-            fontWeight: 500,
-            letterSpacing: "-0.01em",
-            color: "var(--fu-foreground)",
+            margin: 0,
+            fontSize: "clamp(2.5rem, 5.2vw, 4.1rem)",
+            lineHeight: 1.04,
+            letterSpacing: "-0.03em",
+            maxWidth: "46rem",
           }}
         >
-          Interfaces, elevated.
+          Build beautifully.{" "}
+          <span style={{ fontStyle: "italic", color: "var(--fu-accent)" }}>
+            Interact naturally.
+          </span>
         </h1>
 
         <p
           style={{
-            margin: "0 0 1.35rem",
-            fontSize: "0.875rem",
-            lineHeight: 1.6,
+            margin: 0,
+            fontSize: "1.025rem",
+            lineHeight: 1.65,
             color: "var(--fu-muted-foreground)",
-            maxWidth: "30rem",
+            maxWidth: "38rem",
           }}
         >
-          A meticulously crafted open-source collection of components, Apple Liquid Glass
-          surfaces, original icons, and tactile interactions.
+          An architectural open-source UI/UX ecosystem crafted with warm ivory, deep obsidian,
+          champagne gold, and Apple Liquid Glass surfaces — engineered for WCAG 2.2 AA
+          accessibility and tactile precision.
         </p>
 
-        <Stack direction="row" gap="0.5rem" wrap>
-          <Link href="/components">
-            <Button size="sm">Explore Components</Button>
-          </Link>
-          <Link href="/templates">
-            <Button variant="outline" size="sm">Browse Templates</Button>
-          </Link>
-          <a href="https://github.com/siyamex/FunaUI" target="_blank" rel="noreferrer">
-            <Button variant="ghost" size="sm" rightIcon={<Icon name="external-link" size={14} />}>
-              GitHub
-            </Button>
-          </a>
-        </Stack>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "1rem",
+            flexWrap: "wrap",
+            paddingTop: "0.35rem",
+          }}
+        >
+          <Stack direction="row" gap="0.6rem" wrap>
+            <Link href="/components">
+              <Button size="lg">Explore Components</Button>
+            </Link>
+            <Link href="/lab">
+              <Button variant="outline" size="lg">Experimental Lab</Button>
+            </Link>
+            <Link href="/templates">
+              <Button variant="ghost" size="lg">Templates</Button>
+            </Link>
+            <a href="https://github.com/siyamex/FunaUI" target="_blank" rel="noreferrer">
+              <Button variant="ghost" size="lg" rightIcon={<Icon name="external-link" size={14} />}>
+                GitHub
+              </Button>
+            </a>
+          </Stack>
+
+          <button
+            type="button"
+            onClick={handleCopyInstall}
+            aria-label="Copy install command npx funaui init"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.75rem",
+              padding: "0.55rem 0.95rem",
+              borderRadius: "var(--fu-radius-full)",
+              border: "1px solid var(--fu-border)",
+              background: "var(--fu-surface-elevated)",
+              color: "var(--fu-foreground)",
+              fontFamily: "var(--fu-font-mono)",
+              fontSize: "0.78rem",
+              cursor: "pointer",
+            }}
+          >
+            <span style={{ color: "var(--fu-accent)" }}>$</span>
+            <span>npx funaui init</span>
+            <span style={{ color: "var(--fu-muted-foreground)", fontSize: "0.7rem" }}>
+              {copiedCmd ? "Copied" : "Copy"}
+            </span>
+          </button>
+        </div>
       </header>
 
+      <hr style={{ border: "none", borderTop: "1px solid var(--fu-border)", margin: 0 }} />
+
       {/* Concentric Bento Specimen Gallery */}
-      <section aria-label="Interactive component gallery">
+      <section aria-label="Interactive component gallery" style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "0.75rem" }}>
+          <div>
+            <div className="fu-eyebrow">Interactive Atelier</div>
+            <h2 className="fu-display-serif" style={{ margin: "0.25rem 0 0", fontSize: "1.75rem" }}>
+              Live Tactile &amp; Glass Specimens
+            </h2>
+          </div>
+          <Link href="/playground" style={{ fontSize: "0.825rem", color: "var(--fu-accent)", fontWeight: 500 }}>
+            Open Playground →
+          </Link>
+        </div>
+
         <div className="fu-bento-tray docs-bento-3">
           {/* Lead Full-Width Specimen: Apple Liquid Glass */}
           <div className="fu-gallery-card docs-bento-span-full">
             <div
               className="fu-specimen-stage docs-canvas-glass"
-              style={{ height: "15.5rem", padding: "1.5rem" }}
+              style={{ minHeight: "16rem", padding: "1.75rem" }}
             >
               <div
                 style={{
@@ -114,11 +172,11 @@ export default function HomePage() {
                   flexWrap: "wrap",
                 }}
               >
-                <GlassCard style={{ maxWidth: "24rem", padding: "1.15rem 1.25rem" }}>
-                  <div style={{ fontSize: "0.875rem", fontWeight: 600, color: "#ffffff", marginBottom: "0.25rem" }}>
+                <GlassCard style={{ maxWidth: "24rem", padding: "1.25rem 1.35rem" }}>
+                  <div style={{ fontSize: "0.95rem", fontWeight: 600, color: "#ffffff", marginBottom: "0.3rem" }}>
                     Liquid Glass Surface
                   </div>
-                  <p style={{ margin: "0 0 0.85rem", fontSize: "0.78rem", color: "rgba(237,233,223,0.82)", lineHeight: 1.5 }}>
+                  <p style={{ margin: "0 0 0.9rem", fontSize: "0.8rem", color: "rgba(237,233,223,0.85)", lineHeight: 1.55 }}>
                     1px specular rim gradient mask, 22px saturated blur, and pointer reflection.
                   </p>
                   <Button treatment="glass" size="sm">Glass Action</Button>
@@ -136,10 +194,10 @@ export default function HomePage() {
             </div>
             <div className="fu-specimen-meta">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: "0.875rem", fontWeight: 500 }}>Apple Liquid Glass &amp; Dock</span>
+                <span style={{ fontSize: "0.9rem", fontWeight: 600 }}>Apple Liquid Glass &amp; Dock</span>
                 <Link href="/lab" style={{ fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>→</Link>
               </div>
-              <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", lineHeight: 1.5, color: "var(--fu-muted-foreground)" }}>
+              <p style={{ margin: "0.25rem 0 0", fontSize: "0.78rem", lineHeight: 1.5, color: "var(--fu-muted-foreground)" }}>
                 Specular rim lighting, saturated translucency, and proximity dock magnification.
               </p>
             </div>
@@ -237,7 +295,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Specimen 6: Receipt Printer (Cleanly Fitted inside Stage) */}
+          {/* Specimen 6: Receipt Printer */}
           <div className="fu-gallery-card">
             <div className="fu-specimen-stage" style={{ alignItems: "flex-start", paddingTop: "0.55rem" }}>
               <div style={{ transform: "scale(0.58)", transformOrigin: "top center", width: "100%" }}>
@@ -257,7 +315,7 @@ export default function HomePage() {
 
           {/* Specimen 7: Glowing Liquid-Glass Bubble */}
           <div className="fu-gallery-card">
-            <div className="fu-specimen-stage docs-stage-dark" style={{ backgroundColor: "#060506" }}>
+            <div className="fu-specimen-stage docs-stage-dark" style={{ backgroundColor: "#111110", color: "#ede9df" }}>
               <div style={{ transform: "scale(0.76)", transformOrigin: "center" }}>
                 <LiquidGlassBubble glow="ember" ctaLabel="Explore" onCtaClick={() => toast({ title: "Ember Glass Triggered" })}>
                   <div style={{ fontSize: "0.8rem", fontWeight: 600 }}>Volumetric Glow</div>
@@ -277,7 +335,7 @@ export default function HomePage() {
 
           {/* Specimen 8: Metallic VIP Card */}
           <div className="fu-gallery-card">
-            <div className="fu-specimen-stage docs-stage-dark" style={{ backgroundColor: "#111113" }}>
+            <div className="fu-specimen-stage docs-stage-dark" style={{ backgroundColor: "#111110", color: "#ede9df" }}>
               <div style={{ transform: "scale(0.76)", transformOrigin: "center" }}>
                 <MetallicVipCard finish="gold" />
               </div>
@@ -288,14 +346,14 @@ export default function HomePage() {
                 <Link href="/lab" style={{ fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>→</Link>
               </div>
               <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", lineHeight: 1.5, color: "var(--fu-muted-foreground)" }}>
-                Anodized brushed gold surface with pointer tilt and neon edge strip.
+                Anodized brushed gold surface with pointer tilt and edge highlight.
               </p>
             </div>
           </div>
 
-          {/* Specimen 9: Luxury Leaderboard & Gold Stepper */}
+          {/* Specimen 9: Luxury Leaderboard */}
           <div className="fu-gallery-card">
-            <div className="fu-specimen-stage docs-stage-dark" style={{ backgroundColor: "#121318" }}>
+            <div className="fu-specimen-stage docs-stage-dark" style={{ backgroundColor: "#111110", color: "#ede9df" }}>
               <div style={{ transform: "scale(0.8)", transformOrigin: "center", width: "100%", display: "flex", justifyContent: "center" }}>
                 <LuxuryLeaderboard />
               </div>
@@ -313,7 +371,18 @@ export default function HomePage() {
 
           {/* Full-width Specimen: Glassmorphism Pricing & Glowing Slider + Gold Stepper */}
           <div className="fu-gallery-card docs-bento-span-full">
-            <div className="fu-specimen-stage" style={{ height: "auto", minHeight: "16rem", backgroundColor: "#0c0e1a", borderColor: "#1e2235", color: "#f8fafc", flexDirection: "column", gap: "1.5rem", padding: "1.5rem" }}>
+            <div
+              className="fu-specimen-stage docs-stage-dark"
+              style={{
+                height: "auto",
+                minHeight: "16rem",
+                backgroundColor: "#111110",
+                color: "#ede9df",
+                flexDirection: "column",
+                gap: "1.5rem",
+                padding: "1.75rem",
+              }}
+            >
               <GlassPricingGrid />
               <div style={{ width: "100%", display: "flex", justifyContent: "space-around", alignItems: "center", flexWrap: "wrap", gap: "1.5rem" }}>
                 <GlowingSlider label="Ambient Glow" />
@@ -322,37 +391,64 @@ export default function HomePage() {
             </div>
             <div className="fu-specimen-meta">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: "0.875rem", fontWeight: 500 }}>Glass Pricing, Glowing Slider &amp; Gold Stepper</span>
+                <span style={{ fontSize: "0.9rem", fontWeight: 600 }}>Glass Pricing, Glowing Slider &amp; Gold Stepper</span>
                 <Link href="/lab" style={{ fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>→</Link>
               </div>
-              <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", lineHeight: 1.5, color: "var(--fu-muted-foreground)" }}>
-                Interactive billing toggle, recessed neon range track, and gold-ringed process medallions.
+              <p style={{ margin: "0.25rem 0 0", fontSize: "0.78rem", lineHeight: 1.5, color: "var(--fu-muted-foreground)" }}>
+                Interactive billing toggle, recessed range track, and gold-ringed process medallions.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Quiet Ecosystem Index */}
-      <section style={{ borderTop: "1px solid var(--fu-border)", paddingTop: "1.75rem" }}>
+      {/* Architectural Ecosystem Index */}
+      <section style={{ borderTop: "1px solid var(--fu-border)", paddingTop: "2rem", display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+        <div>
+          <div className="fu-eyebrow">Ecosystem Architecture</div>
+          <h2 className="fu-display-serif" style={{ margin: "0.25rem 0 0", fontSize: "1.65rem" }}>
+            Everything verified, tokenized, and production-ready
+          </h2>
+        </div>
+
         <div className="docs-grid-2">
-          <Link href="/components" className="fu-gallery-card" style={{ padding: "1rem 1.15rem" }}>
+          <Link href="/components" className="fu-gallery-card" style={{ padding: "1.25rem 1.35rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>520+ Live Components</span>
-              <span style={{ color: "var(--fu-muted-foreground)" }}>→</span>
+              <span style={{ fontSize: "0.95rem", fontWeight: 600 }}>120 Manifest Components</span>
+              <span style={{ color: "var(--fu-accent)" }}>→</span>
             </div>
-            <p style={{ margin: "0.3rem 0 0", fontSize: "0.75rem", color: "var(--fu-muted-foreground)" }}>
-              Accessible React components with editorial, monochrome, precision, luxury, and Apple Liquid Glass treatments.
+            <p style={{ margin: "0.35rem 0 0", fontSize: "0.8rem", color: "var(--fu-muted-foreground)", lineHeight: 1.55 }}>
+              10 categories with outline, obsidian, champagne, and glass variants, keyboard navigation, and WCAG 2.2 AA focus rings.
             </p>
           </Link>
 
-          <Link href="/icons" className="fu-gallery-card" style={{ padding: "1rem 1.15rem" }}>
+          <Link href="/icons" className="fu-gallery-card" style={{ padding: "1.25rem 1.35rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Original Iconography ({ICON_REGISTRY.length})</span>
-              <span style={{ color: "var(--fu-muted-foreground)" }}>→</span>
+              <span style={{ fontSize: "0.95rem", fontWeight: 600 }}>1,120 Original Icons</span>
+              <span style={{ color: "var(--fu-accent)" }}>→</span>
             </div>
-            <p style={{ margin: "0.3rem 0 0", fontSize: "0.75rem", color: "var(--fu-muted-foreground)" }}>
-              24×24 optical grid with thin, regular, and bold stroke weights and SVG quality validation.
+            <p style={{ margin: "0.35rem 0 0", fontSize: "0.8rem", color: "var(--fu-muted-foreground)", lineHeight: 1.55 }}>
+              35 categories on a 24×24 optical grid with 1.5px stroke, outline, solid, and duotone (#C9A96E + #1A1A1A) styles.
+            </p>
+          </Link>
+
+          <Link href="/templates" className="fu-gallery-card" style={{ padding: "1.25rem 1.35rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: "0.95rem", fontWeight: 600 }}>120 Responsive Layouts</span>
+              <span style={{ color: "var(--fu-accent)" }}>→</span>
+            </div>
+            <p style={{ margin: "0.35rem 0 0", fontSize: "0.8rem", color: "var(--fu-muted-foreground)", lineHeight: 1.55 }}>
+              15 layout groups calibrated across 375px, 768px, 1280px, and 1440px viewports with ivory, obsidian, and glass modes.
+            </p>
+          </Link>
+
+          <Link href="/themes" className="fu-gallery-card" style={{ padding: "1.25rem 1.35rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: "0.95rem", fontWeight: 600 }}>Design Tokens &amp; CLI</span>
+              <span style={{ color: "var(--fu-accent)" }}>→</span>
+            </div>
+            <p style={{ margin: "0.35rem 0 0", fontSize: "0.8rem", color: "var(--fu-muted-foreground)", lineHeight: 1.55 }}>
+              Zero hardcoded colors, automatic light/dark polarity, Newsreader + Plus Jakarta Sans + JetBrains Mono typography.
             </p>
           </Link>
         </div>

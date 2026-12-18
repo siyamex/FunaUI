@@ -1,29 +1,53 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { Badge, Button, Input, Select, Stack, useToast } from "@funaui/react";
+import React, { useEffect, useMemo, useState } from "react";
+import { Badge, Button, Input, Stack, Tabs, TabsContent, TabsList, TabsTrigger, useToast } from "@funaui/react";
 import { Icon } from "@funaui/icons";
 import {
   LUXURY_TEMPLATES,
   LuxuryTemplatePreview,
   type TemplateCategory,
 } from "@funaui/templates";
+import { MANIFEST_LAYOUT_GROUPS, MANIFEST_LAYOUTS } from "@/data/manifests";
 
-type ViewportMode = "desktop" | "tablet" | "mobile";
+type ViewportMode = "1440" | "1280" | "768" | "375";
 
 const VIEWPORT_WIDTH: Record<ViewportMode, string> = {
-  desktop: "100%",
-  tablet: "768px",
-  mobile: "390px",
+  "1440": "100%",
+  "1280": "1280px",
+  "768": "768px",
+  "375": "375px",
 };
+
+const CATEGORIES: Array<"All" | TemplateCategory> = [
+  "All",
+  "Fintech & Wealth",
+  "SaaS & AI",
+  "E-Commerce & Luxury",
+  "Healthcare & Biotech",
+  "CRM & Operations",
+  "Editorial & Creative",
+];
 
 export default function TemplatesPage() {
   const { toast } = useToast();
-  const [selectedId, setSelectedId] = useState<string>(LUXURY_TEMPLATES[0]!.id);
   const [category, setCategory] = useState<"All" | TemplateCategory>("All");
   const [query, setQuery] = useState("");
-  const [viewport, setViewport] = useState<ViewportMode>("desktop");
-  const [fullscreen, setFullscreen] = useState(false);
+  const [columns, setColumns] = useState<1 | 2>(2);
+  const [viewport, setViewport] = useState<ViewportMode>("1440");
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const [showCodeId, setShowCodeId] = useState<string | null>(null);
+  const [layoutGroup, setLayoutGroup] = useState<string>("all");
+  const [layoutVariant, setLayoutVariant] = useState<"atelier-ivory" | "obsidian-gold" | "liquid-glass">("atelier-ivory");
+
+  useEffect(() => {
+    if (!focusedId) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFocusedId(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [focusedId]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -38,186 +62,437 @@ export default function TemplatesPage() {
     });
   }, [category, query]);
 
-  const current =
-    LUXURY_TEMPLATES.find((t) => t.id === selectedId) ?? filtered[0] ?? LUXURY_TEMPLATES[0]!;
+  const filteredLayouts = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return MANIFEST_LAYOUTS.filter((l) => {
+      if (layoutGroup !== "all" && l.category !== layoutGroup) return false;
+      if (!q) return true;
+      return l.name.toLowerCase().includes(q) || l.category.toLowerCase().includes(q);
+    });
+  }, [layoutGroup, query]);
 
-  const templateJsx = `import { LUXURY_TEMPLATES, LuxuryTemplatePreview } from "@funaui/templates";\n\nconst spec = LUXURY_TEMPLATES.find((t) => t.id === "${current.id}")!;\nexport default function Page() {\n  return <LuxuryTemplatePreview spec={spec} />;\n}`;
+  const focusedTemplate = focusedId
+    ? LUXURY_TEMPLATES.find((t) => t.id === focusedId) ?? null
+    : null;
+
+  const getTemplateJsx = (id: string) => `import { LUXURY_TEMPLATES, LuxuryTemplatePreview } from "@funaui/templates";
+
+const spec = LUXURY_TEMPLATES.find((t) => t.id === "${id}")!;
+
+export default function Page() {
+  return <LuxuryTemplatePreview spec={spec} />;
+}`;
 
   return (
-    <Stack gap="2rem">
-      <header>
-        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.6rem" }}>
-          <h1 className="fu-display-serif" style={{ margin: 0, fontSize: "2.15rem" }}>
-            Luxury Templates
-          </h1>
-          <Badge size="sm">{LUXURY_TEMPLATES.length} Templates</Badge>
-        </div>
-        <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--fu-muted-foreground)", maxWidth: "38rem" }}>
-          {LUXURY_TEMPLATES.length} interactive, art-directed application and dashboard templates across 6 industries and luxury material finishes.
-        </p>
-      </header>
-
-      <Stack direction="row" gap="1rem" wrap align="flex-end">
-        <div style={{ flex: "1 1 16rem" }}>
-          <Input
-            label="Search templates"
-            placeholder="Search templates..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </div>
-        <div className="docs-filter-select" style={{ width: "14rem" }}>
-          <Select
-            label="Industry"
-            value={category}
-            onValueChange={(v) => setCategory(v as "All" | TemplateCategory)}
-            options={[
-              { value: "All", label: `All (${LUXURY_TEMPLATES.length})` },
-              { value: "Fintech & Wealth", label: "Fintech & Wealth" },
-              { value: "SaaS & AI", label: "SaaS & AI" },
-              { value: "E-Commerce & Luxury", label: "E-Commerce & Luxury" },
-              { value: "Healthcare & Biotech", label: "Healthcare & Biotech" },
-              { value: "CRM & Operations", label: "CRM & Operations" },
-              { value: "Editorial & Creative", label: "Editorial & Creative" },
-            ]}
-          />
-        </div>
-      </Stack>
-
-      {/* Template Selector Grid */}
-      <div
-        className="fu-bento-tray docs-thin-scroll"
-        style={{
-          gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))",
-          maxHeight: "17.5rem",
-          overflowY: "auto",
-        }}
-      >
-        {filtered.map((tpl) => {
-          const active = tpl.id === current.id;
-          return (
-            <button
-              key={tpl.id}
-              type="button"
-              onClick={() => setSelectedId(tpl.id)}
-              className="fu-gallery-card"
-              style={{
-                cursor: "pointer",
-                textAlign: "left",
-                padding: "0.7rem 0.85rem",
-                color: "var(--fu-foreground)",
-                borderColor: active ? "var(--fu-accent)" : undefined,
-                backgroundColor: active ? "var(--fu-primary-soft)" : undefined,
-              }}
-            >
-              <div style={{ fontSize: "0.8rem", fontWeight: 600 }}>{tpl.name}</div>
-              <div style={{ fontSize: "0.6875rem", color: "var(--fu-muted-foreground)", marginTop: "0.2rem" }}>
-                {tpl.finish}
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Pro Studio Toolbar */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "0.75rem",
-          padding: "0.65rem 0.9rem",
-          borderRadius: "12px",
-          backgroundColor: "var(--fu-card)",
-          border: "1px solid var(--fu-card-border)",
-          borderBottom: "2px solid var(--fu-card-border-bottom)",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
-          <Badge size="sm">{current.category}</Badge>
-          <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>{current.name}</span>
-          <span style={{ fontSize: "0.78rem", color: "var(--fu-muted-foreground)" }}>
-            · {current.finish}
+    <Stack gap="2.25rem">
+      {/* Editorial Header */}
+      <header style={{ display: "flex", flexDirection: "column", gap: "1rem", paddingTop: "0.5rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+          <Badge>Template Atelier</Badge>
+          <span className="fu-eyebrow" style={{ color: "var(--fu-accent)", letterSpacing: "0.14em" }}>
+            {LUXURY_TEMPLATES.length} Live Templates · All Visible
           </span>
         </div>
 
-        <Stack direction="row" gap="0.45rem" wrap align="center">
-          {(["desktop", "tablet", "mobile"] as ViewportMode[]).map((vp) => (
-            <Button
-              key={vp}
-              size="sm"
-              variant={viewport === vp ? "primary" : "outline"}
-              onClick={() => setViewport(vp)}
-            >
-              {vp.charAt(0).toUpperCase() + vp.slice(1)}
-            </Button>
-          ))}
-          <Button
-            size="sm"
-            variant="secondary"
-            leftIcon={<Icon name="copy" size={14} />}
-            onClick={() => {
-              navigator.clipboard?.writeText(templateJsx);
-              toast({ title: `Copied JSX for "${current.name}"`, variant: "success" });
-            }}
-          >
-            Copy JSX
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => setFullscreen((f) => !f)}
-          >
-            {fullscreen ? "Exit Fullscreen" : "Fullscreen"}
-          </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => {
-              const idx = filtered.findIndex((t) => t.id === current.id);
-              const next = filtered[(idx + 1) % filtered.length];
-              if (next) setSelectedId(next.id);
-            }}
-          >
-            Next →
-          </Button>
-        </Stack>
-      </div>
-
-      {/* Preview Stage */}
-      <div
-        style={
-          fullscreen
-            ? {
-                position: "fixed",
-                inset: 0,
-                zIndex: 1200,
-                backgroundColor: "var(--fu-background)",
-                padding: "1.5rem",
-                overflowY: "auto",
-              }
-            : { display: "flex", justifyContent: "center", width: "100%" }
-        }
-      >
-        {fullscreen ? (
-          <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "1rem" }}>
-            <Button size="sm" variant="primary" onClick={() => setFullscreen(false)}>
-              Close Fullscreen ✕
-            </Button>
-          </div>
-        ) : null}
-        <div
+        <h1
+          className="fu-display-serif"
           style={{
-            width: VIEWPORT_WIDTH[viewport],
-            maxWidth: "100%",
-            margin: "0 auto",
-            transition: "width 200ms ease",
+            margin: 0,
+            fontSize: "clamp(2.15rem, 4.2vw, 3.35rem)",
+            lineHeight: 1.06,
+            letterSpacing: "-0.025em",
           }}
         >
-          <LuxuryTemplatePreview spec={current} />
+          Curated Templates &amp;{" "}
+          <span style={{ fontStyle: "italic", color: "var(--fu-accent)" }}>Flagships</span>
+        </h1>
+
+        <p
+          style={{
+            margin: 0,
+            fontSize: "0.975rem",
+            lineHeight: 1.65,
+            color: "var(--fu-muted-foreground)",
+            maxWidth: "42rem",
+          }}
+        >
+          Every art-directed application shell, wealth console, clinical portal, and luxury
+          storefront rendered live below. Filter by industry or expand any template into studio view.
+        </p>
+      </header>
+
+      {/* Search, Columns & Industry Filter Pills */}
+      <Tabs defaultValue="templates">
+        <TabsList>
+          <TabsTrigger value="templates">Full Templates ({LUXURY_TEMPLATES.length})</TabsTrigger>
+          <TabsTrigger value="layouts">Manifest Layouts ({MANIFEST_LAYOUTS.length})</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="templates">
+          <Stack gap="1.75rem" style={{ paddingTop: "1rem" }}>
+      <section aria-label="Template filters" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <div style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap", alignItems: "flex-end" }}>
+          <div style={{ flex: "1 1 18rem" }}>
+            <Input
+              label="Search templates"
+              placeholder="Search by name, industry, or material finish..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+
+          <Stack direction="row" gap="0.45rem" align="center" wrap>
+            <Button
+              size="sm"
+              variant={columns === 2 ? "primary" : "outline"}
+              onClick={() => setColumns(2)}
+            >
+              2 Columns
+            </Button>
+            <Button
+              size="sm"
+              variant={columns === 1 ? "primary" : "outline"}
+              onClick={() => setColumns(1)}
+            >
+              1 Column
+            </Button>
+            <span
+              style={{
+                fontFamily: "var(--fu-font-mono)",
+                fontSize: "0.75rem",
+                color: "var(--fu-muted-foreground)",
+                paddingLeft: "0.35rem",
+              }}
+            >
+              Showing {filtered.length} / {LUXURY_TEMPLATES.length}
+            </span>
+          </Stack>
         </div>
-      </div>
+
+        <div
+          role="tablist"
+          aria-label="Filter templates by industry"
+          style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}
+        >
+          {CATEGORIES.map((cat) => {
+            const count =
+              cat === "All"
+                ? LUXURY_TEMPLATES.length
+                : LUXURY_TEMPLATES.filter((t) => t.category === cat).length;
+            const active = category === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setCategory(cat)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.45rem",
+                  padding: "0.42rem 0.85rem",
+                  borderRadius: "var(--fu-radius-full)",
+                  border: active ? "1px solid var(--fu-accent)" : "1px solid var(--fu-border)",
+                  background: active ? "var(--fu-accent)" : "var(--fu-surface-elevated)",
+                  color: active ? "var(--fu-accent-foreground)" : "var(--fu-foreground)",
+                  fontSize: "0.8rem",
+                  fontWeight: active ? 600 : 500,
+                  cursor: "pointer",
+                  transition: "all 150ms ease",
+                }}
+              >
+                <span>{cat}</span>
+                <span style={{ fontFamily: "var(--fu-font-mono)", fontSize: "0.7rem", opacity: 0.78 }}>
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* All Templates Live Simultaneously */}
+      <section
+        aria-label="All live templates"
+        style={{
+          display: "grid",
+          gridTemplateColumns:
+            columns === 2 ? "repeat(auto-fit, minmax(min(100%, 34rem), 1fr))" : "1fr",
+          gap: "1.5rem",
+        }}
+      >
+        {filtered.map((tpl) => {
+          const isCode = showCodeId === tpl.id;
+          return (
+            <article
+              key={tpl.id}
+              style={{
+                borderRadius: "var(--fu-radius-xl)",
+                border: "1px solid var(--fu-border)",
+                backgroundColor: "var(--fu-surface-elevated)",
+                boxShadow: "var(--fu-shadow-md)",
+                overflow: "hidden",
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              {/* Template Card Header Bar */}
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "0.65rem",
+                  padding: "0.75rem 1rem",
+                  borderBottom: "1px solid var(--fu-border)",
+                  backgroundColor: "var(--fu-surface)",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
+                  <Badge size="sm">{tpl.category}</Badge>
+                  <span className="fu-display-serif" style={{ fontSize: "1.1rem" }}>
+                    {tpl.name}
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: "var(--fu-font-mono)",
+                      fontSize: "0.7rem",
+                      color: "var(--fu-muted-foreground)",
+                    }}
+                  >
+                    · {tpl.finish}
+                  </span>
+                </div>
+
+                <Stack direction="row" gap="0.35rem" wrap>
+                  <Button
+                    size="sm"
+                    variant={isCode ? "primary" : "outline"}
+                    onClick={() => setShowCodeId(isCode ? null : tpl.id)}
+                  >
+                    {isCode ? "Preview" : "JSX"}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    leftIcon={<Icon name="copy" size={13} />}
+                    onClick={() => {
+                      navigator.clipboard?.writeText(getTemplateJsx(tpl.id));
+                      toast({ title: `Copied JSX for "${tpl.name}"`, variant: "success" });
+                    }}
+                  >
+                    Copy
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setViewport("1440");
+                      setFocusedId(tpl.id);
+                    }}
+                  >
+                    Expand
+                  </Button>
+                </Stack>
+              </div>
+
+              {/* Live Preview or JSX */}
+              {isCode ? (
+                <pre
+                  style={{
+                    margin: 0,
+                    padding: "1.25rem",
+                    overflowX: "auto",
+                    fontFamily: "var(--fu-font-mono)",
+                    fontSize: "0.8rem",
+                    lineHeight: 1.6,
+                    background: "var(--fu-primary)",
+                    color: "var(--fu-primary-foreground)",
+                    flex: 1,
+                  }}
+                >
+                  <code>{getTemplateJsx(tpl.id)}</code>
+                </pre>
+              ) : (
+                <div style={{ padding: "0.85rem", overflowX: "auto" }}>
+                  <LuxuryTemplatePreview spec={tpl} />
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </section>
+          </Stack>
+        </TabsContent>
+
+        <TabsContent value="layouts">
+          <Stack gap="1.5rem" style={{ paddingTop: "1rem" }}>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "flex-end" }}>
+              <div style={{ flex: "1 1 18rem" }}>
+                <Input
+                  label="Search manifest layouts"
+                  placeholder="Filter 120 responsive layouts..."
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+              </div>
+              <Stack direction="row" gap="0.4rem" wrap>
+                {(["atelier-ivory", "obsidian-gold", "liquid-glass"] as const).map((lv) => (
+                  <Button
+                    key={lv}
+                    size="sm"
+                    variant={layoutVariant === lv ? "primary" : "outline"}
+                    onClick={() => setLayoutVariant(lv)}
+                  >
+                    {lv}
+                  </Button>
+                ))}
+              </Stack>
+            </div>
+
+            <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+              <Button size="sm" variant={layoutGroup === "all" ? "primary" : "outline"} onClick={() => setLayoutGroup("all")}>
+                All ({MANIFEST_LAYOUTS.length})
+              </Button>
+              {MANIFEST_LAYOUT_GROUPS.map((g) => (
+                <Button key={g} size="sm" variant={layoutGroup === g ? "primary" : "outline"} onClick={() => setLayoutGroup(g)}>
+                  {g}
+                </Button>
+              ))}
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1rem" }}>
+              {filteredLayouts.map((lay) => {
+                const isDark = layoutVariant === "obsidian-gold" || layoutVariant === "liquid-glass";
+                return (
+                  <div
+                    key={lay.name}
+                    style={{
+                      borderRadius: "var(--fu-radius-lg)",
+                      padding: "1.15rem",
+                      background:
+                        layoutVariant === "obsidian-gold"
+                          ? "var(--fu-primary)"
+                          : layoutVariant === "liquid-glass"
+                            ? "var(--fu-glass-bg)"
+                            : "var(--fu-surface-elevated)",
+                      color: layoutVariant === "obsidian-gold" ? "var(--fu-primary-foreground)" : "var(--fu-foreground)",
+                      border: "1px solid var(--fu-border)",
+                      backdropFilter: layoutVariant === "liquid-glass" ? "var(--fu-glass-blur)" : undefined,
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      gap: "0.75rem",
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontFamily: "var(--fu-font-mono)", fontSize: "0.65rem", textTransform: "uppercase", color: "var(--fu-accent)" }}>
+                        {lay.category}
+                      </div>
+                      <div className="fu-display-serif" style={{ fontSize: "1.15rem", marginTop: "0.25rem" }}>
+                        {lay.name}
+                      </div>
+                      <div style={{ fontSize: "0.74rem", opacity: isDark ? 0.78 : 0.7, marginTop: "0.35rem" }}>
+                        Responsive: {lay.responsive.join(" · ")}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const p = `layouts/${lay.category}/${lay.name}.tsx`;
+                        navigator.clipboard?.writeText(p);
+                        toast({ title: "Copied layout path", description: p, variant: "success" });
+                      }}
+                      style={{
+                        alignSelf: "flex-start",
+                        border: "1px solid var(--fu-border)",
+                        background: "transparent",
+                        color: "inherit",
+                        borderRadius: "var(--fu-radius-sm)",
+                        padding: "0.25rem 0.6rem",
+                        fontSize: "0.72rem",
+                        cursor: "pointer",
+                      }}
+                    >
+                      Copy Path
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </Stack>
+        </TabsContent>
+      </Tabs>
+
+      {/* Fullscreen Studio Modal when Expanding a Template */}
+      {focusedTemplate && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${focusedTemplate.name} fullscreen studio`}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 1200,
+            backgroundColor: "var(--fu-background)",
+            padding: "1.5rem",
+            overflowY: "auto",
+            display: "flex",
+            flexDirection: "column",
+            gap: "1rem",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: "0.75rem",
+              padding: "0.75rem 1rem",
+              borderRadius: "var(--fu-radius-lg)",
+              backgroundColor: "var(--fu-surface-elevated)",
+              border: "1px solid var(--fu-border)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+              <Badge size="sm">{focusedTemplate.category}</Badge>
+              <span className="fu-display-serif" style={{ fontSize: "1.2rem" }}>
+                {focusedTemplate.name}
+              </span>
+            </div>
+
+            <Stack direction="row" gap="0.4rem" wrap>
+              {(["1440", "1280", "768", "375"] as ViewportMode[]).map((vp) => (
+                <Button
+                  key={vp}
+                  size="sm"
+                  variant={viewport === vp ? "primary" : "outline"}
+                  onClick={() => setViewport(vp)}
+                >
+                  {vp === "1440" ? "Studio" : `${vp}px`}
+                </Button>
+              ))}
+              <Button size="sm" variant="primary" onClick={() => setFocusedId(null)}>
+                Close (Esc)
+              </Button>
+            </Stack>
+          </div>
+
+          <div
+            style={{
+              width: VIEWPORT_WIDTH[viewport],
+              maxWidth: "100%",
+              margin: "0 auto",
+              transition: "width 220ms var(--fu-ease-standard)",
+            }}
+          >
+            <LuxuryTemplatePreview spec={focusedTemplate} />
+          </div>
+        </div>
+      )}
     </Stack>
   );
 }

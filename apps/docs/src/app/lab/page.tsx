@@ -31,26 +31,32 @@ export default function LabPage() {
 
   return (
     <Stack gap="2.25rem">
-      <header>
-        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.6rem" }}>
-          <h1 className="fu-display-serif" style={{ margin: 0, fontSize: "2.15rem" }}>
-            FunaUI
-          </h1>
+      <header style={{ display: "flex", flexDirection: "column", gap: "0.85rem", paddingTop: "0.5rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
           <span
             style={{
-              padding: "0.2rem 0.55rem",
+              padding: "0.2rem 0.6rem",
               fontSize: "0.75rem",
               fontWeight: 500,
               borderRadius: "8px",
-              backgroundColor: "var(--fu-card)",
-              border: "1px solid var(--fu-card-border)",
-              borderBottom: "2px solid var(--fu-card-border-bottom)",
+              backgroundColor: "var(--fu-surface-elevated)",
+              border: "1px solid var(--fu-border)",
             }}
           >
-            Lab
+            Experimental Lab
+          </span>
+          <span className="fu-eyebrow" style={{ color: "var(--fu-accent)", letterSpacing: "0.14em" }}>
+            Tactile Physics &amp; Apple Liquid Glass
           </span>
         </div>
-        <p style={{ margin: 0, fontSize: "0.875rem", lineHeight: 1.6, color: "var(--fu-muted-foreground)", maxWidth: "30rem" }}>
+        <h1
+          className="fu-display-serif"
+          style={{ margin: 0, fontSize: "clamp(2.15rem, 4.2vw, 3.25rem)", lineHeight: 1.06, letterSpacing: "-0.025em" }}
+        >
+          Interactive{" "}
+          <span style={{ fontStyle: "italic", color: "var(--fu-accent)" }}>Studies</span>
+        </h1>
+        <p style={{ margin: 0, fontSize: "0.95rem", lineHeight: 1.65, color: "var(--fu-muted-foreground)", maxWidth: "38rem" }}>
           Tactile experiments, Apple Liquid Glass surfaces, and physics-inspired UI studies with reduced-motion support.
         </p>
       </header>

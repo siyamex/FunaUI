@@ -7,6 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="packages/core/src/styles/tokens.css" />
+  <link rel="stylesheet" href="components/navigation/navigation.css" />
+  <link rel="stylesheet" href="components/shared/component-tokens.css" />
+  <link rel="stylesheet" href="layouts/layouts.css" />
   <style>
     :root {
       --bg: #ede9df;
@@ -150,7 +154,12 @@
         <div class="eyebrow">FunaUI / 1,000-Icon Manifest</div>
         <h1>Luxury Icon Gallery</h1>
       </div>
-      <div style="display:flex;gap:0.5rem;align-items:center;">
+      <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+        <div role="tablist" aria-label="Gallery sections" style="display:inline-flex;gap:0.25rem;padding:0.25rem;border:1px solid var(--fu-border);border-radius:9999px;background:var(--fu-surface-elevated);">
+          <button type="button" role="tab" class="fu-nav-item gallery-tab" data-tab="icons" aria-selected="true" data-active="true" style="padding:0.35rem 0.85rem;border-radius:9999px;">Icons</button>
+          <button type="button" role="tab" class="fu-nav-item gallery-tab" data-tab="components" aria-selected="false" style="padding:0.35rem 0.85rem;border-radius:9999px;">Components</button>
+          <button type="button" role="tab" class="fu-nav-item gallery-tab" data-tab="layouts" aria-selected="false" style="padding:0.35rem 0.85rem;border-radius:9999px;">Layouts</button>
+        </div>
         <span id="stats" style="font-size:0.78rem;color:var(--muted);font-family:var(--font-mono);"></span>
         <button id="themeBtn" type="button">Toggle Theme</button>
       </div>
@@ -172,6 +181,49 @@
     </div>
 
     <div id="grid" class="tray"></div>
+
+    <section id="components-gallery" style="margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--fu-border);">
+      <header style="margin-bottom:1.5rem;">
+        <div>
+          <div class="eyebrow">FunaUI / All Components (120 / 120)</div>
+          <h2 style="margin:0;font-family:var(--fu-font-serif);font-weight:400;font-size:1.85rem;">Live Component Previews</h2>
+        </div>
+        <div class="controls" style="margin:0;">
+          <select id="compVariant" aria-label="Component variant">
+            <option value="outline">Variant: outline</option>
+            <option value="obsidian">Variant: obsidian</option>
+            <option value="champagne">Variant: champagne</option>
+            <option value="glass">Variant: glass</option>
+          </select>
+          <button id="compDisabledBtn" type="button" aria-pressed="false">Disabled: Off</button>
+          <button id="compLoadingBtn" type="button" aria-pressed="false">Loading: Off</button>
+        </div>
+      </header>
+      <div id="compGrid" style="display:grid;gap:1.25rem;"></div>
+    </section>
+    <section id="layouts-gallery" hidden style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--fu-border);">
+      <header style="margin-bottom:1.5rem;">
+        <div>
+          <div class="eyebrow">FunaUI / All Layouts (120 / 120)</div>
+          <h2 style="margin:0;font-family:var(--fu-font-serif);font-weight:400;font-size:1.85rem;">Live Layout Previews</h2>
+        </div>
+        <div class="controls" style="margin:0;">
+          <select id="layoutVariant" aria-label="Layout variant">
+            <option value="atelier-ivory">Variant: atelier-ivory</option>
+            <option value="obsidian-gold">Variant: obsidian-gold</option>
+            <option value="liquid-glass">Variant: liquid-glass</option>
+          </select>
+          <select id="layoutViewport" aria-label="Preview width">
+            <option value="100%">Viewport: Full</option>
+            <option value="375px">Viewport: 375px (Mobile)</option>
+            <option value="768px">Viewport: 768px (Tablet)</option>
+            <option value="1280px">Viewport: 1280px (Desktop)</option>
+            <option value="1440px">Viewport: 1440px (Studio)</option>
+          </select>
+        </div>
+      </header>
+      <div id="layoutGrid" style="display:grid;gap:1.5rem;"></div>
+    </section>
   </div>
   <div id="toast" class="toast"></div>
 
@@ -275,6 +327,1223 @@
     catSelect.addEventListener("change", render);
     styleSelect.addEventListener("change", render);
     sizeSelect.addEventListener("change", render);
+
+    // Live previews for the 10 navigation components
+    const compGrid = document.getElementById("compGrid");
+    const compVariant = document.getElementById("compVariant");
+    const compDisabledBtn = document.getElementById("compDisabledBtn");
+    const compLoadingBtn = document.getElementById("compLoadingBtn");
+    let compDisabled = false;
+    let compLoading = false;
+    let railCollapsed = false;
+    let currentPage = 2;
+    let currentStep = 1;
+
+    function renderComponentsGallery() {
+      const v = compVariant.value;
+      const d = compDisabled ? 'data-disabled="true"' : 'data-disabled="false"';
+      const l = compLoading ? 'data-loading="true"' : 'data-loading="false"';
+      const disAttr = compDisabled || compLoading ? "disabled" : "";
+      const spin = compLoading ? '<span class="fu-nav-spinner" aria-label="Loading"></span>' : "";
+
+      const previews = [
+        {
+          name: "atelier-navbar",
+          html: `<header class="fu-nav-root" data-variant="${v}" ${d} ${l} style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.75rem 1.25rem;border-radius:var(--fu-radius-lg);">
+            <span style="font-family:var(--fu-font-serif);font-size:1.1rem;display:inline-flex;align-items:center;gap:0.5rem;">FunaUI ${spin}</span>
+            <nav aria-label="Atelier Navbar" style="display:flex;gap:0.25rem;">
+              <button type="button" class="fu-nav-item" data-active="true" aria-current="page" ${disAttr} style="padding:0.45rem 0.85rem;">Collection</button>
+              <button type="button" class="fu-nav-item" ${disAttr} style="padding:0.45rem 0.85rem;">Maison</button>
+              <button type="button" class="fu-nav-item" ${disAttr} style="padding:0.45rem 0.85rem;">Journal</button>
+            </nav>
+          </header>`
+        },
+        {
+          name: "glass-floating-dock",
+          html: `<nav aria-label="Glass Floating Dock" class="fu-nav-root" data-variant="${v}" ${d} ${l} style="display:inline-flex;gap:0.35rem;padding:0.4rem;border-radius:var(--fu-radius-full);">
+            <button type="button" class="fu-nav-item" data-active="true" aria-current="page" ${disAttr} style="padding:0.5rem 0.9rem;border-radius:var(--fu-radius-full);">Overview</button>
+            <button type="button" class="fu-nav-item" ${disAttr} style="padding:0.5rem 0.9rem;border-radius:var(--fu-radius-full);">Tokens</button>
+            <button type="button" class="fu-nav-item" ${disAttr} style="padding:0.5rem 0.9rem;border-radius:var(--fu-radius-full);">Icons</button>
+            ${spin}
+          </nav>`
+        },
+        {
+          name: "obsidian-sidebar",
+          html: `<aside aria-label="Obsidian Sidebar" class="fu-nav-root" data-variant="${v}" ${d} ${l} style="width:16rem;padding:1rem;border-radius:var(--fu-radius-lg);display:flex;flex-direction:column;gap:0.35rem;">
+            <div style="font-family:var(--fu-font-mono);font-size:0.68rem;text-transform:uppercase;color:var(--fu-muted-foreground);padding:0 0.5rem;">Navigation ${spin}</div>
+            <button type="button" class="fu-nav-item" data-active="true" aria-current="page" ${disAttr} style="justify-content:space-between;padding:0.5rem 0.75rem;"><span>Dashboard</span><span>01</span></button>
+            <button type="button" class="fu-nav-item" ${disAttr} style="justify-content:space-between;padding:0.5rem 0.75rem;"><span>Private Vault</span><span>02</span></button>
+          </aside>`
+        },
+        {
+          name: "collapsible-rail",
+          html: `<nav aria-label="Collapsible Rail" class="fu-nav-root" data-variant="${v}" ${d} ${l} style="width:${railCollapsed ? "4.25rem" : "13rem"};padding:0.75rem;border-radius:var(--fu-radius-lg);display:flex;flex-direction:column;gap:0.3rem;">
+            <button type="button" id="railToggleDemo" class="fu-nav-item" aria-expanded="${!railCollapsed}" ${disAttr} style="justify-content:space-between;padding:0.45rem 0.6rem;">${railCollapsed ? "→" : "Collapse ←"}</button>
+            <button type="button" class="fu-nav-item" data-active="true" ${disAttr} style="padding:0.45rem 0.6rem;">${railCollapsed ? "OV" : "OV Overview"}</button>
+            <button type="button" class="fu-nav-item" ${disAttr} style="padding:0.45rem 0.6rem;">${railCollapsed ? "CL" : "CL Clients"}</button>
+          </nav>`
+        },
+        {
+          name: "editorial-breadcrumb",
+          html: `<nav aria-label="Editorial Breadcrumb" class="fu-nav-root" data-variant="${v}" ${d} ${l} style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.85rem;border-radius:var(--fu-radius-full);">
+            <button type="button" class="fu-nav-item" ${disAttr} style="padding:0.2rem 0.45rem;">Maison</button>
+            <span aria-hidden="true" style="color:var(--fu-muted-foreground);">/</span>
+            <button type="button" class="fu-nav-item" ${disAttr} style="padding:0.2rem 0.45rem;">Archive</button>
+            <span aria-hidden="true" style="color:var(--fu-muted-foreground);">/</span>
+            <button type="button" class="fu-nav-item" aria-current="page" ${disAttr} style="padding:0.2rem 0.45rem;font-family:var(--fu-font-serif);font-style:italic;">Autumn Lookbook</button>
+            ${spin}
+          </nav>`
+        },
+        {
+          name: "champagne-tabs",
+          html: `<div class="fu-nav-root" data-variant="${v}" ${d} ${l} style="padding:0.75rem;border-radius:var(--fu-radius-lg);">
+            <div role="tablist" aria-label="Champagne Tabs" style="display:flex;gap:0.35rem;border-bottom:1px solid var(--fu-border);padding-bottom:0.5rem;">
+              <button type="button" role="tab" class="fu-nav-item" aria-selected="true" ${disAttr} style="padding:0.4rem 0.85rem;">Specifications</button>
+              <button type="button" role="tab" class="fu-nav-item" aria-selected="false" ${disAttr} style="padding:0.4rem 0.85rem;">Provenance</button>
+              <button type="button" role="tab" class="fu-nav-item" aria-selected="false" ${disAttr} style="padding:0.4rem 0.85rem;">Care</button>
+            </div>
+            <div style="padding-top:0.75rem;font-size:0.85rem;color:var(--fu-muted-foreground);">Token-driven panel content with keyboard &amp; ARIA tablist semantics.</div>
+          </div>`
+        },
+        {
+          name: "vertical-index-tabs",
+          html: `<div class="fu-nav-root" data-variant="${v}" ${d} ${l} style="display:grid;grid-template-columns:12rem 1fr;gap:1rem;padding:0.85rem;border-radius:var(--fu-radius-lg);">
+            <div role="tablist" aria-orientation="vertical" aria-label="Vertical Index Tabs" style="display:flex;flex-direction:column;gap:0.3rem;border-right:1px solid var(--fu-border);padding-right:0.75rem;">
+              <button type="button" role="tab" class="fu-nav-item" aria-selected="true" ${disAttr} style="padding:0.5rem 0.7rem;"><span>01</span><span>Atelier</span></button>
+              <button type="button" role="tab" class="fu-nav-item" aria-selected="false" ${disAttr} style="padding:0.5rem 0.7rem;"><span>02</span><span>Materials</span></button>
+            </div>
+            <div style="font-size:0.85rem;color:var(--fu-muted-foreground);">Indexed vertical panel with arrow-key navigation.</div>
+          </div>`
+        },
+        {
+          name: "segmented-pill-bar",
+          html: `<div role="radiogroup" aria-label="Segmented Pill Bar" class="fu-nav-root" data-variant="${v}" ${d} ${l} style="display:inline-flex;gap:0.25rem;padding:0.25rem;border-radius:var(--fu-radius-full);">
+            <button type="button" role="radio" class="fu-nav-item" aria-checked="true" data-active="true" ${disAttr} style="padding:0.4rem 0.9rem;border-radius:var(--fu-radius-full);">Monthly</button>
+            <button type="button" role="radio" class="fu-nav-item" aria-checked="false" ${disAttr} style="padding:0.4rem 0.9rem;border-radius:var(--fu-radius-full);">Annual</button>
+            <button type="button" role="radio" class="fu-nav-item" aria-checked="false" ${disAttr} style="padding:0.4rem 0.9rem;border-radius:var(--fu-radius-full);">Private</button>
+          </div>`
+        },
+        {
+          name: "pagination-minimal",
+          html: `<nav aria-label="Pagination Minimal" class="fu-nav-root" data-variant="${v}" ${d} ${l} style="display:inline-flex;align-items:center;gap:0.25rem;padding:0.35rem 0.5rem;border-radius:var(--fu-radius-full);">
+            <button type="button" class="fu-nav-item" data-page="${Math.max(1, currentPage - 1)}" ${disAttr} style="padding:0.35rem 0.65rem;border-radius:var(--fu-radius-full);">←</button>
+            ${[1, 2, 3, 4].map((p) => `<button type="button" class="fu-nav-item" data-page="${p}" data-active="${p === currentPage}" aria-current="${p === currentPage ? "page" : "false"}" ${disAttr} style="min-width:2rem;justify-content:center;padding:0.35rem 0.5rem;border-radius:var(--fu-radius-full);font-family:var(--fu-font-mono);">${p}</button>`).join("")}
+            <button type="button" class="fu-nav-item" data-page="${Math.min(4, currentPage + 1)}" ${disAttr} style="padding:0.35rem 0.65rem;border-radius:var(--fu-radius-full);">→</button>
+          </nav>`
+        },
+        {
+          name: "gold-ring-stepper",
+          html: `<nav aria-label="Gold Ring Stepper" class="fu-nav-root" data-variant="${v}" ${d} ${l} style="display:flex;align-items:center;gap:0.75rem;padding:0.85rem 1.15rem;border-radius:var(--fu-radius-lg);flex-wrap:wrap;">
+            ${["Consultation", "Fitting", "Delivery"].map((title, idx) => {
+              const isCur = idx === currentStep;
+              const isDone = idx < currentStep;
+              return `<button type="button" class="fu-nav-item" data-step="${idx}" aria-current="${isCur ? "step" : "false"}" ${disAttr} style="padding:0.35rem 0.65rem;background:transparent;border-color:transparent;color:inherit;">
+                <span style="width:1.75rem;height:1.75rem;border-radius:var(--fu-radius-full);display:inline-flex;align-items:center;justify-content:center;font-family:var(--fu-font-mono);font-size:0.75rem;border:${isCur || isDone ? "1.5px solid var(--fu-accent)" : "1px solid var(--fu-border)"};background:${isDone ? "var(--fu-accent)" : "transparent"};color:${isDone ? "var(--fu-accent-foreground)" : "inherit"};">${isDone ? "✓" : idx + 1}</span>
+                <span>${title}</span>
+              </button>`;
+            }).join('<span aria-hidden="true" style="flex:1 1 1.5rem;height:1px;background:var(--fu-border);"></span>')}
+          </nav>`
+        }
+      ];
+
+      compGrid.innerHTML = previews.map((p) => `
+        <div style="background:var(--fu-surface);border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);padding:1.25rem;">
+          <div style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">navigation / ${p.name}</div>
+          <div>${p.html}</div>
+        </div>
+      `).join("");
+
+      compGrid.querySelector("#railToggleDemo")?.addEventListener("click", () => {
+        railCollapsed = !railCollapsed;
+        renderComponentsGallery();
+
+    // Gallery top-level tab switching (Icons / Components / Layouts)
+    const iconsControls = document.querySelector(".controls");
+    const compSection = document.getElementById("components-gallery");
+    const layoutSection = document.getElementById("layouts-gallery");
+    document.querySelectorAll(".gallery-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-tab");
+        document.querySelectorAll(".gallery-tab").forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.setAttribute("data-active", String(active));
+        });
+        iconsControls.hidden = target !== "icons";
+        grid.hidden = target !== "icons";
+        compSection.hidden = target !== "components" && target !== "icons";
+        layoutSection.hidden = target !== "layouts";
+      });
+    });
+
+    // Live previews for the 10 layouts
+    const layoutGrid = document.getElementById("layoutGrid");
+    const layoutVariant = document.getElementById("layoutVariant");
+    const layoutViewport = document.getElementById("layoutViewport");
+
+    function renderLayoutsGallery() {
+      const v = layoutVariant.value;
+      const w = layoutViewport.value;
+      const layouts = [
+        {
+          name: "hero / hero-editorial-serif",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:2rem;">
+              <header class="fu-nav-root" data-variant="${v === "obsidian-gold" ? "obsidian" : "outline"}" style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-radius:var(--fu-radius-lg);">
+                <span style="font-family:var(--fu-font-serif);">Maison Funa</span>
+                <span class="fu-layout-eyebrow">Collections · Salons</span>
+              </header>
+              <h3 class="fu-layout-display" style="font-size:2.1rem;">Architectural interfaces shaped with quiet editorial precision.</h3>
+              <p class="fu-layout-lead">Crafted for maisons, private banks, and digital flagships.</p>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-split-atelier",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">Atelier / Horology</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Precision-milled design systems.</h3></div>
+              <div style="padding:1.25rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Salon Metrics</div><div style="font-family:var(--fu-font-serif);font-size:1.5rem;margin-top:0.4rem;">48 Private Viewings</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-liquid-glass",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Frosted Optical Surface</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Translucent depth with razor-sharp legibility.</h3>
+              <nav class="fu-nav-root" data-variant="glass" style="display:inline-flex;gap:0.35rem;padding:0.35rem;border-radius:9999px;"><span class="fu-nav-item" data-active="true" style="padding:0.35rem 0.75rem;border-radius:9999px;">Overview</span><span class="fu-nav-item" style="padding:0.35rem 0.75rem;">Showroom</span></nav>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-obsidian-showcase",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.5rem;">
+              <div class="fu-layout-eyebrow">Obsidian &amp; Champagne</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Dark surfaces engineered for quiet authority.</h3>
+              <div class="fu-layout-grid-3">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Custody</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">$4.82B</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Settlement</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">1.4s</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Concierge</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">24 / 7</div></div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-video-backdrop",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Film Reel 01 · Milan Flagship</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Motion-led storytelling with restrained framing.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-minimal-monogram",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem;">
+              <div style="width:3rem;height:3rem;border-radius:9999px;border:1px solid var(--fu-accent);display:flex;align-items:center;justify-content:center;font-family:var(--fu-font-serif);color:var(--fu-accent);">F</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Everything essential. Nothing superfluous.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-luxury-lookbook",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Seasonal Dossier · Issue 04</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">The Ivory &amp; Obsidian Lookbook</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-product-launch",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">FunaUI v2.0</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Reserve your edition before general availability.</h3></div>
+              <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Allocation</div><div style="margin-top:0.5rem;">01 Preview → 02 Founders → 03 Public</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-bento-asymmetric",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Architecture</div>
+              <div class="fu-layout-bento">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Token-Driven Theming</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Original Vector Craft</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">WCAG 2.2 AA Focus</div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-three-column-hairline",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-grid-3">
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">01</div><div>Editorial Proportion</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">02</div><div>Compositional Primitives</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">03</div><div>Responsive Precision</div></div>
+            </div>
+          </section>`
+        }
+      ];
+
+      layoutGrid.innerHTML = layouts.map((l) => `
+        <div style="background:var(--fu-surface);border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);padding:1.25rem;overflow-x:auto;">
+          <div style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">${l.name} (${w})</div>
+          <div style="width:${w};max-width:100%;margin:0 auto;">${l.html}</div>
+        </div>
+      `).join("");
+    }
+
+    layoutVariant.addEventListener("change", renderLayoutsGallery);
+    layoutViewport.addEventListener("change", renderLayoutsGallery);
+    renderLayoutsGallery();
+
+    // Append full manifest directory cards for all 120 components & 120 layouts
+    fetch("components.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.components.slice(10).map((c) => `
+        <section class="fu-comp-root" data-variant="${compVariant.value}" style="padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div style="font-family:var(--fu-font-mono);font-size:0.7rem;color:var(--fu-muted-foreground);text-transform:uppercase;">${c.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.1rem;">${c.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-accent);">${c.variants.join(" · ")}</span>
+        </section>
+      `).join("");
+      compGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
+
+    fetch("layouts.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.layouts.slice(10).map((l) => `
+        <section class="fu-layout" data-variant="${layoutVariant.value}" style="padding:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div class="fu-layout-eyebrow">${l.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.2rem;margin-top:0.2rem;">${l.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);">${l.responsive.join(" · ")}</span>
+        </section>
+      `).join("");
+      layoutGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
+      });
+      compGrid.querySelectorAll("[data-page]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentPage = Number(btn.getAttribute("data-page"));
+          renderComponentsGallery();
+
+    // Gallery top-level tab switching (Icons / Components / Layouts)
+    const iconsControls = document.querySelector(".controls");
+    const compSection = document.getElementById("components-gallery");
+    const layoutSection = document.getElementById("layouts-gallery");
+    document.querySelectorAll(".gallery-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-tab");
+        document.querySelectorAll(".gallery-tab").forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.setAttribute("data-active", String(active));
+        });
+        iconsControls.hidden = target !== "icons";
+        grid.hidden = target !== "icons";
+        compSection.hidden = target !== "components" && target !== "icons";
+        layoutSection.hidden = target !== "layouts";
+      });
+    });
+
+    // Live previews for the 10 layouts
+    const layoutGrid = document.getElementById("layoutGrid");
+    const layoutVariant = document.getElementById("layoutVariant");
+    const layoutViewport = document.getElementById("layoutViewport");
+
+    function renderLayoutsGallery() {
+      const v = layoutVariant.value;
+      const w = layoutViewport.value;
+      const layouts = [
+        {
+          name: "hero / hero-editorial-serif",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:2rem;">
+              <header class="fu-nav-root" data-variant="${v === "obsidian-gold" ? "obsidian" : "outline"}" style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-radius:var(--fu-radius-lg);">
+                <span style="font-family:var(--fu-font-serif);">Maison Funa</span>
+                <span class="fu-layout-eyebrow">Collections · Salons</span>
+              </header>
+              <h3 class="fu-layout-display" style="font-size:2.1rem;">Architectural interfaces shaped with quiet editorial precision.</h3>
+              <p class="fu-layout-lead">Crafted for maisons, private banks, and digital flagships.</p>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-split-atelier",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">Atelier / Horology</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Precision-milled design systems.</h3></div>
+              <div style="padding:1.25rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Salon Metrics</div><div style="font-family:var(--fu-font-serif);font-size:1.5rem;margin-top:0.4rem;">48 Private Viewings</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-liquid-glass",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Frosted Optical Surface</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Translucent depth with razor-sharp legibility.</h3>
+              <nav class="fu-nav-root" data-variant="glass" style="display:inline-flex;gap:0.35rem;padding:0.35rem;border-radius:9999px;"><span class="fu-nav-item" data-active="true" style="padding:0.35rem 0.75rem;border-radius:9999px;">Overview</span><span class="fu-nav-item" style="padding:0.35rem 0.75rem;">Showroom</span></nav>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-obsidian-showcase",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.5rem;">
+              <div class="fu-layout-eyebrow">Obsidian &amp; Champagne</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Dark surfaces engineered for quiet authority.</h3>
+              <div class="fu-layout-grid-3">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Custody</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">$4.82B</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Settlement</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">1.4s</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Concierge</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">24 / 7</div></div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-video-backdrop",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Film Reel 01 · Milan Flagship</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Motion-led storytelling with restrained framing.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-minimal-monogram",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem;">
+              <div style="width:3rem;height:3rem;border-radius:9999px;border:1px solid var(--fu-accent);display:flex;align-items:center;justify-content:center;font-family:var(--fu-font-serif);color:var(--fu-accent);">F</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Everything essential. Nothing superfluous.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-luxury-lookbook",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Seasonal Dossier · Issue 04</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">The Ivory &amp; Obsidian Lookbook</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-product-launch",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">FunaUI v2.0</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Reserve your edition before general availability.</h3></div>
+              <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Allocation</div><div style="margin-top:0.5rem;">01 Preview → 02 Founders → 03 Public</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-bento-asymmetric",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Architecture</div>
+              <div class="fu-layout-bento">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Token-Driven Theming</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Original Vector Craft</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">WCAG 2.2 AA Focus</div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-three-column-hairline",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-grid-3">
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">01</div><div>Editorial Proportion</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">02</div><div>Compositional Primitives</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">03</div><div>Responsive Precision</div></div>
+            </div>
+          </section>`
+        }
+      ];
+
+      layoutGrid.innerHTML = layouts.map((l) => `
+        <div style="background:var(--fu-surface);border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);padding:1.25rem;overflow-x:auto;">
+          <div style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">${l.name} (${w})</div>
+          <div style="width:${w};max-width:100%;margin:0 auto;">${l.html}</div>
+        </div>
+      `).join("");
+    }
+
+    layoutVariant.addEventListener("change", renderLayoutsGallery);
+    layoutViewport.addEventListener("change", renderLayoutsGallery);
+    renderLayoutsGallery();
+
+    // Append full manifest directory cards for all 120 components & 120 layouts
+    fetch("components.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.components.slice(10).map((c) => `
+        <section class="fu-comp-root" data-variant="${compVariant.value}" style="padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div style="font-family:var(--fu-font-mono);font-size:0.7rem;color:var(--fu-muted-foreground);text-transform:uppercase;">${c.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.1rem;">${c.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-accent);">${c.variants.join(" · ")}</span>
+        </section>
+      `).join("");
+      compGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
+
+    fetch("layouts.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.layouts.slice(10).map((l) => `
+        <section class="fu-layout" data-variant="${layoutVariant.value}" style="padding:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div class="fu-layout-eyebrow">${l.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.2rem;margin-top:0.2rem;">${l.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);">${l.responsive.join(" · ")}</span>
+        </section>
+      `).join("");
+      layoutGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
+        });
+      });
+      compGrid.querySelectorAll("[data-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentStep = Number(btn.getAttribute("data-step"));
+          renderComponentsGallery();
+
+    // Gallery top-level tab switching (Icons / Components / Layouts)
+    const iconsControls = document.querySelector(".controls");
+    const compSection = document.getElementById("components-gallery");
+    const layoutSection = document.getElementById("layouts-gallery");
+    document.querySelectorAll(".gallery-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-tab");
+        document.querySelectorAll(".gallery-tab").forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.setAttribute("data-active", String(active));
+        });
+        iconsControls.hidden = target !== "icons";
+        grid.hidden = target !== "icons";
+        compSection.hidden = target !== "components" && target !== "icons";
+        layoutSection.hidden = target !== "layouts";
+      });
+    });
+
+    // Live previews for the 10 layouts
+    const layoutGrid = document.getElementById("layoutGrid");
+    const layoutVariant = document.getElementById("layoutVariant");
+    const layoutViewport = document.getElementById("layoutViewport");
+
+    function renderLayoutsGallery() {
+      const v = layoutVariant.value;
+      const w = layoutViewport.value;
+      const layouts = [
+        {
+          name: "hero / hero-editorial-serif",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:2rem;">
+              <header class="fu-nav-root" data-variant="${v === "obsidian-gold" ? "obsidian" : "outline"}" style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-radius:var(--fu-radius-lg);">
+                <span style="font-family:var(--fu-font-serif);">Maison Funa</span>
+                <span class="fu-layout-eyebrow">Collections · Salons</span>
+              </header>
+              <h3 class="fu-layout-display" style="font-size:2.1rem;">Architectural interfaces shaped with quiet editorial precision.</h3>
+              <p class="fu-layout-lead">Crafted for maisons, private banks, and digital flagships.</p>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-split-atelier",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">Atelier / Horology</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Precision-milled design systems.</h3></div>
+              <div style="padding:1.25rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Salon Metrics</div><div style="font-family:var(--fu-font-serif);font-size:1.5rem;margin-top:0.4rem;">48 Private Viewings</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-liquid-glass",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Frosted Optical Surface</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Translucent depth with razor-sharp legibility.</h3>
+              <nav class="fu-nav-root" data-variant="glass" style="display:inline-flex;gap:0.35rem;padding:0.35rem;border-radius:9999px;"><span class="fu-nav-item" data-active="true" style="padding:0.35rem 0.75rem;border-radius:9999px;">Overview</span><span class="fu-nav-item" style="padding:0.35rem 0.75rem;">Showroom</span></nav>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-obsidian-showcase",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.5rem;">
+              <div class="fu-layout-eyebrow">Obsidian &amp; Champagne</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Dark surfaces engineered for quiet authority.</h3>
+              <div class="fu-layout-grid-3">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Custody</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">$4.82B</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Settlement</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">1.4s</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Concierge</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">24 / 7</div></div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-video-backdrop",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Film Reel 01 · Milan Flagship</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Motion-led storytelling with restrained framing.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-minimal-monogram",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem;">
+              <div style="width:3rem;height:3rem;border-radius:9999px;border:1px solid var(--fu-accent);display:flex;align-items:center;justify-content:center;font-family:var(--fu-font-serif);color:var(--fu-accent);">F</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Everything essential. Nothing superfluous.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-luxury-lookbook",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Seasonal Dossier · Issue 04</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">The Ivory &amp; Obsidian Lookbook</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-product-launch",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">FunaUI v2.0</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Reserve your edition before general availability.</h3></div>
+              <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Allocation</div><div style="margin-top:0.5rem;">01 Preview → 02 Founders → 03 Public</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-bento-asymmetric",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Architecture</div>
+              <div class="fu-layout-bento">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Token-Driven Theming</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Original Vector Craft</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">WCAG 2.2 AA Focus</div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-three-column-hairline",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-grid-3">
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">01</div><div>Editorial Proportion</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">02</div><div>Compositional Primitives</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">03</div><div>Responsive Precision</div></div>
+            </div>
+          </section>`
+        }
+      ];
+
+      layoutGrid.innerHTML = layouts.map((l) => `
+        <div style="background:var(--fu-surface);border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);padding:1.25rem;overflow-x:auto;">
+          <div style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">${l.name} (${w})</div>
+          <div style="width:${w};max-width:100%;margin:0 auto;">${l.html}</div>
+        </div>
+      `).join("");
+    }
+
+    layoutVariant.addEventListener("change", renderLayoutsGallery);
+    layoutViewport.addEventListener("change", renderLayoutsGallery);
+    renderLayoutsGallery();
+
+    // Append full manifest directory cards for all 120 components & 120 layouts
+    fetch("components.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.components.slice(10).map((c) => `
+        <section class="fu-comp-root" data-variant="${compVariant.value}" style="padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div style="font-family:var(--fu-font-mono);font-size:0.7rem;color:var(--fu-muted-foreground);text-transform:uppercase;">${c.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.1rem;">${c.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-accent);">${c.variants.join(" · ")}</span>
+        </section>
+      `).join("");
+      compGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
+
+    fetch("layouts.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.layouts.slice(10).map((l) => `
+        <section class="fu-layout" data-variant="${layoutVariant.value}" style="padding:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div class="fu-layout-eyebrow">${l.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.2rem;margin-top:0.2rem;">${l.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);">${l.responsive.join(" · ")}</span>
+        </section>
+      `).join("");
+      layoutGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
+        });
+      });
+      compGrid.querySelectorAll('[role="tab"], [role="radio"], header .fu-nav-item, aside .fu-nav-item, nav[aria-label="Glass Floating Dock"] .fu-nav-item').forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const parent = btn.parentElement;
+          parent?.querySelectorAll(".fu-nav-item").forEach((sib) => {
+            sib.setAttribute("data-active", "false");
+            if (sib.hasAttribute("aria-selected")) sib.setAttribute("aria-selected", "false");
+            if (sib.hasAttribute("aria-checked")) sib.setAttribute("aria-checked", "false");
+            sib.removeAttribute("aria-current");
+          });
+          btn.setAttribute("data-active", "true");
+          if (btn.hasAttribute("aria-selected")) btn.setAttribute("aria-selected", "true");
+          if (btn.hasAttribute("aria-checked")) btn.setAttribute("aria-checked", "true");
+          if (!btn.hasAttribute("aria-selected") && !btn.hasAttribute("aria-checked")) btn.setAttribute("aria-current", "page");
+        });
+      });
+    }
+
+    compVariant.addEventListener("change", renderComponentsGallery);
+    compDisabledBtn.addEventListener("click", () => {
+      compDisabled = !compDisabled;
+      compDisabledBtn.textContent = `Disabled: ${compDisabled ? "On" : "Off"}`;
+      compDisabledBtn.setAttribute("aria-pressed", String(compDisabled));
+      renderComponentsGallery();
+
+    // Gallery top-level tab switching (Icons / Components / Layouts)
+    const iconsControls = document.querySelector(".controls");
+    const compSection = document.getElementById("components-gallery");
+    const layoutSection = document.getElementById("layouts-gallery");
+    document.querySelectorAll(".gallery-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-tab");
+        document.querySelectorAll(".gallery-tab").forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.setAttribute("data-active", String(active));
+        });
+        iconsControls.hidden = target !== "icons";
+        grid.hidden = target !== "icons";
+        compSection.hidden = target !== "components" && target !== "icons";
+        layoutSection.hidden = target !== "layouts";
+      });
+    });
+
+    // Live previews for the 10 layouts
+    const layoutGrid = document.getElementById("layoutGrid");
+    const layoutVariant = document.getElementById("layoutVariant");
+    const layoutViewport = document.getElementById("layoutViewport");
+
+    function renderLayoutsGallery() {
+      const v = layoutVariant.value;
+      const w = layoutViewport.value;
+      const layouts = [
+        {
+          name: "hero / hero-editorial-serif",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:2rem;">
+              <header class="fu-nav-root" data-variant="${v === "obsidian-gold" ? "obsidian" : "outline"}" style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-radius:var(--fu-radius-lg);">
+                <span style="font-family:var(--fu-font-serif);">Maison Funa</span>
+                <span class="fu-layout-eyebrow">Collections · Salons</span>
+              </header>
+              <h3 class="fu-layout-display" style="font-size:2.1rem;">Architectural interfaces shaped with quiet editorial precision.</h3>
+              <p class="fu-layout-lead">Crafted for maisons, private banks, and digital flagships.</p>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-split-atelier",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">Atelier / Horology</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Precision-milled design systems.</h3></div>
+              <div style="padding:1.25rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Salon Metrics</div><div style="font-family:var(--fu-font-serif);font-size:1.5rem;margin-top:0.4rem;">48 Private Viewings</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-liquid-glass",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Frosted Optical Surface</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Translucent depth with razor-sharp legibility.</h3>
+              <nav class="fu-nav-root" data-variant="glass" style="display:inline-flex;gap:0.35rem;padding:0.35rem;border-radius:9999px;"><span class="fu-nav-item" data-active="true" style="padding:0.35rem 0.75rem;border-radius:9999px;">Overview</span><span class="fu-nav-item" style="padding:0.35rem 0.75rem;">Showroom</span></nav>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-obsidian-showcase",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.5rem;">
+              <div class="fu-layout-eyebrow">Obsidian &amp; Champagne</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Dark surfaces engineered for quiet authority.</h3>
+              <div class="fu-layout-grid-3">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Custody</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">$4.82B</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Settlement</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">1.4s</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Concierge</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">24 / 7</div></div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-video-backdrop",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Film Reel 01 · Milan Flagship</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Motion-led storytelling with restrained framing.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-minimal-monogram",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem;">
+              <div style="width:3rem;height:3rem;border-radius:9999px;border:1px solid var(--fu-accent);display:flex;align-items:center;justify-content:center;font-family:var(--fu-font-serif);color:var(--fu-accent);">F</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Everything essential. Nothing superfluous.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-luxury-lookbook",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Seasonal Dossier · Issue 04</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">The Ivory &amp; Obsidian Lookbook</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-product-launch",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">FunaUI v2.0</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Reserve your edition before general availability.</h3></div>
+              <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Allocation</div><div style="margin-top:0.5rem;">01 Preview → 02 Founders → 03 Public</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-bento-asymmetric",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Architecture</div>
+              <div class="fu-layout-bento">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Token-Driven Theming</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Original Vector Craft</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">WCAG 2.2 AA Focus</div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-three-column-hairline",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-grid-3">
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">01</div><div>Editorial Proportion</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">02</div><div>Compositional Primitives</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">03</div><div>Responsive Precision</div></div>
+            </div>
+          </section>`
+        }
+      ];
+
+      layoutGrid.innerHTML = layouts.map((l) => `
+        <div style="background:var(--fu-surface);border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);padding:1.25rem;overflow-x:auto;">
+          <div style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">${l.name} (${w})</div>
+          <div style="width:${w};max-width:100%;margin:0 auto;">${l.html}</div>
+        </div>
+      `).join("");
+    }
+
+    layoutVariant.addEventListener("change", renderLayoutsGallery);
+    layoutViewport.addEventListener("change", renderLayoutsGallery);
+    renderLayoutsGallery();
+
+    // Append full manifest directory cards for all 120 components & 120 layouts
+    fetch("components.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.components.slice(10).map((c) => `
+        <section class="fu-comp-root" data-variant="${compVariant.value}" style="padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div style="font-family:var(--fu-font-mono);font-size:0.7rem;color:var(--fu-muted-foreground);text-transform:uppercase;">${c.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.1rem;">${c.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-accent);">${c.variants.join(" · ")}</span>
+        </section>
+      `).join("");
+      compGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
+
+    fetch("layouts.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.layouts.slice(10).map((l) => `
+        <section class="fu-layout" data-variant="${layoutVariant.value}" style="padding:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div class="fu-layout-eyebrow">${l.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.2rem;margin-top:0.2rem;">${l.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);">${l.responsive.join(" · ")}</span>
+        </section>
+      `).join("");
+      layoutGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
+    });
+    compLoadingBtn.addEventListener("click", () => {
+      compLoading = !compLoading;
+      compLoadingBtn.textContent = `Loading: ${compLoading ? "On" : "Off"}`;
+      compLoadingBtn.setAttribute("aria-pressed", String(compLoading));
+      renderComponentsGallery();
+
+    // Gallery top-level tab switching (Icons / Components / Layouts)
+    const iconsControls = document.querySelector(".controls");
+    const compSection = document.getElementById("components-gallery");
+    const layoutSection = document.getElementById("layouts-gallery");
+    document.querySelectorAll(".gallery-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-tab");
+        document.querySelectorAll(".gallery-tab").forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.setAttribute("data-active", String(active));
+        });
+        iconsControls.hidden = target !== "icons";
+        grid.hidden = target !== "icons";
+        compSection.hidden = target !== "components" && target !== "icons";
+        layoutSection.hidden = target !== "layouts";
+      });
+    });
+
+    // Live previews for the 10 layouts
+    const layoutGrid = document.getElementById("layoutGrid");
+    const layoutVariant = document.getElementById("layoutVariant");
+    const layoutViewport = document.getElementById("layoutViewport");
+
+    function renderLayoutsGallery() {
+      const v = layoutVariant.value;
+      const w = layoutViewport.value;
+      const layouts = [
+        {
+          name: "hero / hero-editorial-serif",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:2rem;">
+              <header class="fu-nav-root" data-variant="${v === "obsidian-gold" ? "obsidian" : "outline"}" style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-radius:var(--fu-radius-lg);">
+                <span style="font-family:var(--fu-font-serif);">Maison Funa</span>
+                <span class="fu-layout-eyebrow">Collections · Salons</span>
+              </header>
+              <h3 class="fu-layout-display" style="font-size:2.1rem;">Architectural interfaces shaped with quiet editorial precision.</h3>
+              <p class="fu-layout-lead">Crafted for maisons, private banks, and digital flagships.</p>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-split-atelier",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">Atelier / Horology</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Precision-milled design systems.</h3></div>
+              <div style="padding:1.25rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Salon Metrics</div><div style="font-family:var(--fu-font-serif);font-size:1.5rem;margin-top:0.4rem;">48 Private Viewings</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-liquid-glass",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Frosted Optical Surface</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Translucent depth with razor-sharp legibility.</h3>
+              <nav class="fu-nav-root" data-variant="glass" style="display:inline-flex;gap:0.35rem;padding:0.35rem;border-radius:9999px;"><span class="fu-nav-item" data-active="true" style="padding:0.35rem 0.75rem;border-radius:9999px;">Overview</span><span class="fu-nav-item" style="padding:0.35rem 0.75rem;">Showroom</span></nav>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-obsidian-showcase",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.5rem;">
+              <div class="fu-layout-eyebrow">Obsidian &amp; Champagne</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Dark surfaces engineered for quiet authority.</h3>
+              <div class="fu-layout-grid-3">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Custody</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">$4.82B</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Settlement</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">1.4s</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Concierge</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">24 / 7</div></div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-video-backdrop",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Film Reel 01 · Milan Flagship</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Motion-led storytelling with restrained framing.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-minimal-monogram",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem;">
+              <div style="width:3rem;height:3rem;border-radius:9999px;border:1px solid var(--fu-accent);display:flex;align-items:center;justify-content:center;font-family:var(--fu-font-serif);color:var(--fu-accent);">F</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Everything essential. Nothing superfluous.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-luxury-lookbook",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Seasonal Dossier · Issue 04</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">The Ivory &amp; Obsidian Lookbook</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-product-launch",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">FunaUI v2.0</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Reserve your edition before general availability.</h3></div>
+              <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Allocation</div><div style="margin-top:0.5rem;">01 Preview → 02 Founders → 03 Public</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-bento-asymmetric",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Architecture</div>
+              <div class="fu-layout-bento">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Token-Driven Theming</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Original Vector Craft</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">WCAG 2.2 AA Focus</div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-three-column-hairline",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-grid-3">
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">01</div><div>Editorial Proportion</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">02</div><div>Compositional Primitives</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">03</div><div>Responsive Precision</div></div>
+            </div>
+          </section>`
+        }
+      ];
+
+      layoutGrid.innerHTML = layouts.map((l) => `
+        <div style="background:var(--fu-surface);border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);padding:1.25rem;overflow-x:auto;">
+          <div style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">${l.name} (${w})</div>
+          <div style="width:${w};max-width:100%;margin:0 auto;">${l.html}</div>
+        </div>
+      `).join("");
+    }
+
+    layoutVariant.addEventListener("change", renderLayoutsGallery);
+    layoutViewport.addEventListener("change", renderLayoutsGallery);
+    renderLayoutsGallery();
+
+    // Append full manifest directory cards for all 120 components & 120 layouts
+    fetch("components.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.components.slice(10).map((c) => `
+        <section class="fu-comp-root" data-variant="${compVariant.value}" style="padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div style="font-family:var(--fu-font-mono);font-size:0.7rem;color:var(--fu-muted-foreground);text-transform:uppercase;">${c.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.1rem;">${c.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-accent);">${c.variants.join(" · ")}</span>
+        </section>
+      `).join("");
+      compGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
+
+    fetch("layouts.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.layouts.slice(10).map((l) => `
+        <section class="fu-layout" data-variant="${layoutVariant.value}" style="padding:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div class="fu-layout-eyebrow">${l.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.2rem;margin-top:0.2rem;">${l.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);">${l.responsive.join(" · ")}</span>
+        </section>
+      `).join("");
+      layoutGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
+    });
+    renderComponentsGallery();
+
+    // Gallery top-level tab switching (Icons / Components / Layouts)
+    const iconsControls = document.querySelector(".controls");
+    const compSection = document.getElementById("components-gallery");
+    const layoutSection = document.getElementById("layouts-gallery");
+    document.querySelectorAll(".gallery-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-tab");
+        document.querySelectorAll(".gallery-tab").forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.setAttribute("data-active", String(active));
+        });
+        iconsControls.hidden = target !== "icons";
+        grid.hidden = target !== "icons";
+        compSection.hidden = target !== "components" && target !== "icons";
+        layoutSection.hidden = target !== "layouts";
+      });
+    });
+
+    // Live previews for the 10 layouts
+    const layoutGrid = document.getElementById("layoutGrid");
+    const layoutVariant = document.getElementById("layoutVariant");
+    const layoutViewport = document.getElementById("layoutViewport");
+
+    function renderLayoutsGallery() {
+      const v = layoutVariant.value;
+      const w = layoutViewport.value;
+      const layouts = [
+        {
+          name: "hero / hero-editorial-serif",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:2rem;">
+              <header class="fu-nav-root" data-variant="${v === "obsidian-gold" ? "obsidian" : "outline"}" style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-radius:var(--fu-radius-lg);">
+                <span style="font-family:var(--fu-font-serif);">Maison Funa</span>
+                <span class="fu-layout-eyebrow">Collections · Salons</span>
+              </header>
+              <h3 class="fu-layout-display" style="font-size:2.1rem;">Architectural interfaces shaped with quiet editorial precision.</h3>
+              <p class="fu-layout-lead">Crafted for maisons, private banks, and digital flagships.</p>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-split-atelier",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">Atelier / Horology</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Precision-milled design systems.</h3></div>
+              <div style="padding:1.25rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Salon Metrics</div><div style="font-family:var(--fu-font-serif);font-size:1.5rem;margin-top:0.4rem;">48 Private Viewings</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-liquid-glass",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Frosted Optical Surface</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Translucent depth with razor-sharp legibility.</h3>
+              <nav class="fu-nav-root" data-variant="glass" style="display:inline-flex;gap:0.35rem;padding:0.35rem;border-radius:9999px;"><span class="fu-nav-item" data-active="true" style="padding:0.35rem 0.75rem;border-radius:9999px;">Overview</span><span class="fu-nav-item" style="padding:0.35rem 0.75rem;">Showroom</span></nav>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-obsidian-showcase",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.5rem;">
+              <div class="fu-layout-eyebrow">Obsidian &amp; Champagne</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Dark surfaces engineered for quiet authority.</h3>
+              <div class="fu-layout-grid-3">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Custody</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">$4.82B</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Settlement</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">1.4s</div></div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);"><div class="fu-layout-eyebrow">Concierge</div><div style="font-family:var(--fu-font-serif);font-size:1.4rem;">24 / 7</div></div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-video-backdrop",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Film Reel 01 · Milan Flagship</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Motion-led storytelling with restrained framing.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-minimal-monogram",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem;">
+              <div style="width:3rem;height:3rem;border-radius:9999px;border:1px solid var(--fu-accent);display:flex;align-items:center;justify-content:center;font-family:var(--fu-font-serif);color:var(--fu-accent);">F</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">Everything essential. Nothing superfluous.</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-luxury-lookbook",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Seasonal Dossier · Issue 04</div>
+              <h3 class="fu-layout-display" style="font-size:2rem;">The Ivory &amp; Obsidian Lookbook</h3>
+            </div>
+          </section>`
+        },
+        {
+          name: "hero / hero-product-launch",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-split">
+              <div><div class="fu-layout-eyebrow">FunaUI v2.0</div><h3 class="fu-layout-display" style="font-size:2rem;margin-top:0.5rem;">Reserve your edition before general availability.</h3></div>
+              <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);"><div class="fu-layout-eyebrow">Allocation</div><div style="margin-top:0.5rem;">01 Preview → 02 Founders → 03 Public</div></div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-bento-asymmetric",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <div class="fu-layout-eyebrow">Architecture</div>
+              <div class="fu-layout-bento">
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Token-Driven Theming</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">Original Vector Craft</div>
+                <div style="padding:1rem;border:1px solid var(--fu-border);border-radius:var(--fu-radius);">WCAG 2.2 AA Focus</div>
+              </div>
+            </div>
+          </section>`
+        },
+        {
+          name: "features / features-three-column-hairline",
+          html: `<section class="fu-layout fu-layout-fade" data-variant="${v}">
+            <div class="fu-layout-inner fu-layout-grid-3">
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">01</div><div>Editorial Proportion</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">02</div><div>Compositional Primitives</div></div>
+              <div style="border-top:1px solid var(--fu-border);padding-top:1rem;"><div class="fu-layout-eyebrow">03</div><div>Responsive Precision</div></div>
+            </div>
+          </section>`
+        }
+      ];
+
+      layoutGrid.innerHTML = layouts.map((l) => `
+        <div style="background:var(--fu-surface);border:1px solid var(--fu-border);border-radius:var(--fu-radius-lg);padding:1.25rem;overflow-x:auto;">
+          <div style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.08em;">${l.name} (${w})</div>
+          <div style="width:${w};max-width:100%;margin:0 auto;">${l.html}</div>
+        </div>
+      `).join("");
+    }
+
+    layoutVariant.addEventListener("change", renderLayoutsGallery);
+    layoutViewport.addEventListener("change", renderLayoutsGallery);
+    renderLayoutsGallery();
+
+    // Append full manifest directory cards for all 120 components & 120 layouts
+    fetch("components.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.components.slice(10).map((c) => `
+        <section class="fu-comp-root" data-variant="${compVariant.value}" style="padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div style="font-family:var(--fu-font-mono);font-size:0.7rem;color:var(--fu-muted-foreground);text-transform:uppercase;">${c.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.1rem;">${c.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-accent);">${c.variants.join(" · ")}</span>
+        </section>
+      `).join("");
+      compGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
+
+    fetch("layouts.manifest.json").then((r) => r.json()).then((data) => {
+      const extra = data.layouts.slice(10).map((l) => `
+        <section class="fu-layout" data-variant="${layoutVariant.value}" style="padding:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <div class="fu-layout-eyebrow">${l.category}</div>
+            <div style="font-family:var(--fu-font-serif);font-size:1.2rem;margin-top:0.2rem;">${l.name}</div>
+          </div>
+          <span style="font-family:var(--fu-font-mono);font-size:0.72rem;color:var(--fu-muted-foreground);">${l.responsive.join(" · ")}</span>
+        </section>
+      `).join("");
+      layoutGrid.insertAdjacentHTML("beforeend", extra);
+    }).catch(() => {});
   </script>
 </body>
 </html>

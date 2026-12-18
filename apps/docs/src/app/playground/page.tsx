@@ -50,13 +50,22 @@ export default function PlaygroundPage() {
 
   return (
     <Stack gap="2rem">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem" }}>
-        <div>
-          <Badge variant="primary" size="sm">Interactive Playground</Badge>
-          <h1 style={{ margin: "0.5rem 0 0.4rem", fontSize: "2rem", fontWeight: 800, letterSpacing: "-0.02em" }}>
-            FunaUI Playground
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem", paddingTop: "0.5rem" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
+            <Badge variant="primary" size="sm">Interactive Playground</Badge>
+            <span className="fu-eyebrow" style={{ color: "var(--fu-accent)", letterSpacing: "0.14em" }}>
+              Live Token &amp; Prop Studio
+            </span>
+          </div>
+          <h1
+            className="fu-display-serif"
+            style={{ margin: 0, fontSize: "clamp(2.15rem, 4.2vw, 3.25rem)", lineHeight: 1.06, letterSpacing: "-0.025em" }}
+          >
+            FunaUI{" "}
+            <span style={{ fontStyle: "italic", color: "var(--fu-accent)" }}>Playground</span>
           </h1>
-          <p style={{ margin: 0, color: "var(--fu-muted-foreground)" }}>
+          <p style={{ margin: 0, color: "var(--fu-muted-foreground)", fontSize: "0.95rem", lineHeight: 1.6 }}>
             Customize component properties, design tokens, and copy production-ready JSX immediately.
           </p>
         </div>
@@ -82,6 +91,7 @@ export default function PlaygroundPage() {
                 border: "1px solid var(--fu-border)",
                 backgroundColor: previewDark ? "#09090d" : "#ffffff",
                 ["--fu-primary" as string]: primaryColor,
+                ["--fu-primary-foreground" as string]: "#ffffff",
                 ["--fu-radius" as string]: radius,
               }}
             >

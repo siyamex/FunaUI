@@ -1,0 +1,1713 @@
+{
+  "version": "1.0.0",
+  "spec": "funaui.spec.md",
+  "styleRules": {
+    "goldAccent": "#C9A96E",
+    "charcoal": "#1A1A1A",
+    "typography": [
+      "Newsreader",
+      "Plus Jakarta Sans",
+      "JetBrains Mono"
+    ]
+  },
+  "total": 120,
+  "groups": [
+    "hero",
+    "features",
+    "pricing",
+    "testimonials",
+    "cta",
+    "footer",
+    "header",
+    "gallery",
+    "dashboard-shells",
+    "auth-pages",
+    "product-pages",
+    "checkout",
+    "blog",
+    "about",
+    "contact"
+  ],
+  "layouts": [
+    {
+      "name": "hero-editorial-serif",
+      "category": "hero",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "hero-split-atelier",
+      "category": "hero",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "hero-liquid-glass",
+      "category": "hero",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "hero-obsidian-showcase",
+      "category": "hero",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "hero-video-backdrop",
+      "category": "hero",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "hero-minimal-monogram",
+      "category": "hero",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "hero-luxury-lookbook",
+      "category": "hero",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "hero-product-launch",
+      "category": "hero",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "features-bento-asymmetric",
+      "category": "features",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "features-three-column-hairline",
+      "category": "features",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "features-editorial-numbered",
+      "category": "features",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "features-glass-cards",
+      "category": "features",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "features-interactive-tabs",
+      "category": "features",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "features-comparison-matrix",
+      "category": "features",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "features-timeline-craft",
+      "category": "features",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "features-icon-grid",
+      "category": "features",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "pricing-glass-three-tier",
+      "category": "pricing",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "pricing-obsidian-gold",
+      "category": "pricing",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "pricing-annual-toggle",
+      "category": "pricing",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "pricing-enterprise-split",
+      "category": "pricing",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "pricing-minimal-cards",
+      "category": "pricing",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "pricing-usage-calculator",
+      "category": "pricing",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "pricing-feature-table",
+      "category": "pricing",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "pricing-concierge-retainer",
+      "category": "pricing",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "testimonials-editorial-quote",
+      "category": "testimonials",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "testimonials-three-up-cards",
+      "category": "testimonials",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "testimonials-portrait-split",
+      "category": "testimonials",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "testimonials-marquee-strip",
+      "category": "testimonials",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "testimonials-case-study-card",
+      "category": "testimonials",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "testimonials-press-wall",
+      "category": "testimonials",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "testimonials-rating-grid",
+      "category": "testimonials",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "testimonials-video-story",
+      "category": "testimonials",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "cta-obsidian-champagne",
+      "category": "cta",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "cta-liquid-glass-pill",
+      "category": "cta",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "cta-split-newsletter",
+      "category": "cta",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "cta-minimal-hairline",
+      "category": "cta",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "cta-private-access",
+      "category": "cta",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "cta-concierge-booking",
+      "category": "cta",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "cta-app-download",
+      "category": "cta",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "cta-floating-banner",
+      "category": "cta",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "footer-atelier-four-col",
+      "category": "footer",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "footer-minimal-single-row",
+      "category": "footer",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "footer-obsidian-newsletter",
+      "category": "footer",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "footer-editorial-index",
+      "category": "footer",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "footer-glass-floating",
+      "category": "footer",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "footer-luxury-maison",
+      "category": "footer",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "footer-compact-legal",
+      "category": "footer",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "footer-multi-region",
+      "category": "footer",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "header-floating-glass-dock",
+      "category": "header",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "header-editorial-masthead",
+      "category": "header",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "header-mega-menu-services",
+      "category": "header",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "header-minimal-monogram",
+      "category": "header",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "header-commerce-search",
+      "category": "header",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "header-obsidian-sticky",
+      "category": "header",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "header-split-cta",
+      "category": "header",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "header-transparent-hero",
+      "category": "header",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "gallery-bento-concentric",
+      "category": "gallery",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "gallery-masonry-editorial",
+      "category": "gallery",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "gallery-lookbook-grid",
+      "category": "gallery",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "gallery-horizontal-filmstrip",
+      "category": "gallery",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "gallery-lightbox-showcase",
+      "category": "gallery",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "gallery-architectural-plates",
+      "category": "gallery",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "gallery-watch-macro",
+      "category": "gallery",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "gallery-before-after",
+      "category": "gallery",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "dashboard-obsidian-wealth",
+      "category": "dashboard-shells",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "dashboard-liquid-glass-ai",
+      "category": "dashboard-shells",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "dashboard-ivory-atelier",
+      "category": "dashboard-shells",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "dashboard-emerald-crm",
+      "category": "dashboard-shells",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "dashboard-clinical-roster",
+      "category": "dashboard-shells",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "dashboard-store-analytics",
+      "category": "dashboard-shells",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "dashboard-team-bento",
+      "category": "dashboard-shells",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "dashboard-executive-summary",
+      "category": "dashboard-shells",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "auth-split-espresso-glass",
+      "category": "auth-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "auth-minimal-ivory",
+      "category": "auth-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "auth-obsidian-vault",
+      "category": "auth-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "auth-passkey-biometric",
+      "category": "auth-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "auth-two-factor-pin",
+      "category": "auth-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "auth-onboarding-stepper",
+      "category": "auth-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "auth-invitation-accept",
+      "category": "auth-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "auth-session-timeout",
+      "category": "auth-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "product-luxury-flagship",
+      "category": "product-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "product-horology-spec",
+      "category": "product-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "product-fashion-editorial",
+      "category": "product-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "product-jewelry-loupe",
+      "category": "product-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "product-split-gallery-buy",
+      "category": "product-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "product-configurator-swatch",
+      "category": "product-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "product-limited-edition",
+      "category": "product-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "product-digital-license",
+      "category": "product-pages",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "checkout-two-col-atelier",
+      "category": "checkout",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "checkout-glass-summary",
+      "category": "checkout",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "checkout-express-apple-pay",
+      "category": "checkout",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "checkout-stepped-concierge",
+      "category": "checkout",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "checkout-order-confirmed",
+      "category": "checkout",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "checkout-subscription-upgrade",
+      "category": "checkout",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "checkout-gift-wrapping",
+      "category": "checkout",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "checkout-wire-escrow",
+      "category": "checkout",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "blog-editorial-journal",
+      "category": "blog",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "blog-article-reading-view",
+      "category": "blog",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "blog-magazine-grid",
+      "category": "blog",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "blog-author-dossier",
+      "category": "blog",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "blog-featured-essay",
+      "category": "blog",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "blog-archive-index",
+      "category": "blog",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "blog-newsletter-issue",
+      "category": "blog",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "blog-podcast-notes",
+      "category": "blog",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "about-maison-heritage",
+      "category": "about",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "about-design-philosophy",
+      "category": "about",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "about-leadership-portraits",
+      "category": "about",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "about-atelier-workshop",
+      "category": "about",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "about-sustainability-pledge",
+      "category": "about",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "about-timeline-milestones",
+      "category": "about",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "about-press-kit",
+      "category": "about",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "about-careers-studio",
+      "category": "about",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "contact-concierge-desk",
+      "category": "contact",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "contact-split-map-form",
+      "category": "contact",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "contact-private-appointment",
+      "category": "contact",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "contact-press-inquiries",
+      "category": "contact",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "contact-boutique-locator",
+      "category": "contact",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "contact-support-triage",
+      "category": "contact",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "contact-vip-hotline",
+      "category": "contact",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    },
+    {
+      "name": "contact-minimal-card",
+      "category": "contact",
+      "variants": [
+        "atelier-ivory",
+        "obsidian-gold",
+        "liquid-glass"
+      ],
+      "responsive": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ]
+    }
+  ]
+}

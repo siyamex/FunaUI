@@ -1,0 +1,128 @@
+/* FunaUI Layouts — Token-Only Responsive & Motion Styles */
+
+.fu-layout {
+  font-family: var(--fu-font-sans);
+  color: var(--fu-foreground);
+  background: var(--fu-background);
+  border-radius: var(--fu-radius-xl);
+  overflow: hidden;
+  transition:
+    background-color var(--fu-duration-normal) var(--fu-ease-standard),
+    color var(--fu-duration-normal) var(--fu-ease-standard),
+    border-color var(--fu-duration-normal) var(--fu-ease-standard);
+}
+
+.fu-layout[data-variant="atelier-ivory"] {
+  background: var(--fu-surface-elevated);
+  color: var(--fu-foreground);
+  border: 1px solid var(--fu-border);
+}
+
+.fu-layout[data-variant="obsidian-gold"] {
+  background: var(--fu-primary);
+  color: var(--fu-primary-foreground);
+  border: 1px solid var(--fu-border-strong);
+}
+
+.fu-layout[data-variant="liquid-glass"] {
+  background: var(--fu-glass-bg);
+  color: var(--fu-foreground);
+  border: 1px solid var(--fu-glass-border);
+  backdrop-filter: var(--fu-glass-blur);
+  -webkit-backdrop-filter: var(--fu-glass-blur);
+  box-shadow: var(--fu-glass-shadow);
+}
+
+.fu-layout-inner {
+  width: 100%;
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.fu-layout-eyebrow {
+  font-family: var(--fu-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fu-accent);
+}
+
+.fu-layout-display {
+  font-family: var(--fu-font-serif);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  margin: 0;
+}
+
+.fu-layout-lead {
+  font-size: clamp(0.95rem, 1.4vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--fu-muted-foreground);
+  max-width: 40rem;
+}
+
+.fu-layout-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.fu-layout-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.fu-layout-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .fu-layout-split {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .fu-layout-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fu-layout-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .fu-layout-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fu-layout-bento {
+    grid-template-columns: 1.35fr 1fr 1fr;
+  }
+}
+
+.fu-layout-fade {
+  animation: fu-layout-enter var(--fu-duration-slow) var(--fu-ease-standard) both;
+}
+
+@keyframes fu-layout-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fu-layout,
+  .fu-layout-fade {
+    animation: none;
+    transition: none;
+  }
+}

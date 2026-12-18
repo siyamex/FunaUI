@@ -32,12 +32,21 @@ export default function ThemesPage() {
 
   return (
     <Stack gap="2rem">
-      <div>
-        <Badge variant="primary" size="sm">@funaui/themes</Badge>
-        <h1 style={{ margin: "0.5rem 0 0.4rem", fontSize: "2rem", fontWeight: 800, letterSpacing: "-0.02em" }}>
-          Theme Builder &amp; Design Tokens
+      <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem", paddingTop: "0.5rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
+          <Badge variant="primary" size="sm">@funaui/themes</Badge>
+          <span className="fu-eyebrow" style={{ color: "var(--fu-accent)", letterSpacing: "0.14em" }}>
+            Semantic CSS Variables
+          </span>
+        </div>
+        <h1
+          className="fu-display-serif"
+          style={{ margin: 0, fontSize: "clamp(2.15rem, 4.2vw, 3.25rem)", lineHeight: 1.06, letterSpacing: "-0.025em" }}
+        >
+          Theme Builder &amp;{" "}
+          <span style={{ fontStyle: "italic", color: "var(--fu-accent)" }}>Design Tokens</span>
         </h1>
-        <p style={{ margin: 0, color: "var(--fu-muted-foreground)" }}>
+        <p style={{ margin: 0, color: "var(--fu-muted-foreground)", fontSize: "0.95rem", lineHeight: 1.6 }}>
           Switch presets live across the entire documentation app or export CSS variables.
         </p>
       </div>

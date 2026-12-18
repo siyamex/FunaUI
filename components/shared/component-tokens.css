@@ -1,0 +1,145 @@
+/* FunaUI Shared Component Token Styles — Zero Hardcoded Colors */
+
+.fu-comp-root {
+  font-family: var(--fu-font-sans);
+  color: var(--fu-foreground);
+  border-radius: var(--fu-radius-lg);
+  transition:
+    background-color var(--fu-duration-normal) var(--fu-ease-standard),
+    border-color var(--fu-duration-normal) var(--fu-ease-standard),
+    color var(--fu-duration-normal) var(--fu-ease-standard),
+    box-shadow var(--fu-duration-normal) var(--fu-ease-standard),
+    opacity var(--fu-duration-fast) var(--fu-ease-standard);
+}
+
+.fu-comp-root[data-variant="outline"] {
+  background: var(--fu-surface-elevated);
+  border: 1px solid var(--fu-border);
+  color: var(--fu-foreground);
+  box-shadow: var(--fu-shadow-xs);
+}
+
+.fu-comp-root[data-variant="obsidian"] {
+  background: var(--fu-primary);
+  border: 1px solid var(--fu-border-strong);
+  color: var(--fu-primary-foreground);
+  box-shadow: var(--fu-shadow-md);
+}
+
+.fu-comp-root[data-variant="champagne"] {
+  background: var(--fu-primary-soft);
+  border: 1px solid var(--fu-accent);
+  color: var(--fu-foreground);
+  box-shadow: var(--fu-shadow-sm);
+}
+
+.fu-comp-root[data-variant="glass"] {
+  background: var(--fu-glass-bg);
+  border: 1px solid var(--fu-glass-border);
+  color: var(--fu-foreground);
+  backdrop-filter: var(--fu-glass-blur);
+  -webkit-backdrop-filter: var(--fu-glass-blur);
+  box-shadow: var(--fu-glass-shadow);
+}
+
+.fu-comp-root[data-active="true"] {
+  border-color: var(--fu-accent);
+  box-shadow: 0 0 0 1px var(--fu-accent);
+}
+
+.fu-comp-root[data-error="true"] {
+  border-color: var(--fu-danger);
+}
+
+.fu-comp-root[data-disabled="true"] {
+  opacity: 0.52;
+  pointer-events: none;
+}
+
+.fu-comp-root[data-loading="true"] {
+  cursor: progress;
+}
+
+.fu-comp-control {
+  font-family: var(--fu-font-sans);
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--fu-border);
+  border-radius: var(--fu-radius);
+  transition:
+    background-color var(--fu-duration-fast) var(--fu-ease-standard),
+    border-color var(--fu-duration-fast) var(--fu-ease-standard),
+    box-shadow var(--fu-duration-fast) var(--fu-ease-standard);
+}
+
+.fu-comp-control:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--fu-accent);
+  background: var(--fu-primary-soft);
+}
+
+.fu-comp-control:focus-visible {
+  outline: 2px solid var(--fu-ring);
+  outline-offset: 2px;
+}
+
+.fu-comp-control:disabled,
+.fu-comp-control[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fu-comp-btn-primary {
+  font-family: var(--fu-font-sans);
+  font-weight: 500;
+  background: var(--fu-accent);
+  color: var(--fu-accent-foreground);
+  border: 1px solid var(--fu-accent);
+  border-radius: var(--fu-radius);
+  padding: 0.5rem 0.95rem;
+  cursor: pointer;
+  transition:
+    background-color var(--fu-duration-fast) var(--fu-ease-standard),
+    transform var(--fu-duration-fast) var(--fu-ease-spring);
+}
+
+.fu-comp-btn-primary:hover:not(:disabled) {
+  background: var(--fu-accent-hover);
+}
+
+.fu-comp-btn-primary:focus-visible {
+  outline: 2px solid var(--fu-ring);
+  outline-offset: 2px;
+}
+
+.fu-comp-btn-primary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.fu-comp-spinner {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: var(--fu-radius-full);
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  animation: fu-comp-spin 700ms linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@keyframes fu-comp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fu-comp-root,
+  .fu-comp-control,
+  .fu-comp-btn-primary {
+    transition: none;
+  }
+  .fu-comp-spinner {
+    animation: none;
+  }
+}

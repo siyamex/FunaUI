@@ -84,15 +84,22 @@ export default function IconsPage() {
 
   return (
     <Stack gap="2rem">
-      <header>
-        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.6rem" }}>
-          <h1 className="fu-display-serif" style={{ margin: 0, fontSize: "2.15rem" }}>
-            Icon Explorer
-          </h1>
-          <Badge size="sm">{totalIconCount}+ Total Icons</Badge>
+      <header style={{ display: "flex", flexDirection: "column", gap: "0.85rem", paddingTop: "0.5rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap" }}>
+          <Badge>Iconography Atelier</Badge>
+          <span className="fu-eyebrow" style={{ color: "var(--fu-accent)", letterSpacing: "0.14em" }}>
+            1,120 Manifest SVGs · {totalIconCount}+ Total Icons
+          </span>
         </div>
-        <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--fu-muted-foreground)", maxWidth: "36rem" }}>
-          Browse FunaUI original 24×24 vectors alongside MIT-licensed 3D premium icons and flat colored vector icons.
+        <h1
+          className="fu-display-serif"
+          style={{ margin: 0, fontSize: "clamp(2.15rem, 4.2vw, 3.25rem)", lineHeight: 1.06, letterSpacing: "-0.025em" }}
+        >
+          Icon{" "}
+          <span style={{ fontStyle: "italic", color: "var(--fu-accent)" }}>Explorer</span>
+        </h1>
+        <p style={{ margin: 0, fontSize: "0.95rem", color: "var(--fu-muted-foreground)", maxWidth: "38rem", lineHeight: 1.65 }}>
+          Browse FunaUI original 24×24 vectors (outline, solid, and #C9A96E duotone) alongside MIT-licensed 3D premium icons and colored vector sets.
         </p>
       </header>
 
@@ -151,7 +158,7 @@ export default function IconsPage() {
                     toast({ title: `Copied 3D JSX for "${name}"`, variant: "success" });
                   }}
                   className="fu-gallery-card"
-                  style={{ cursor: "pointer", textAlign: "center" }}
+                  style={{ cursor: "pointer", textAlign: "center", color: "var(--fu-foreground)" }}
                 >
                   <div className="fu-specimen-stage" style={{ height: "5.5rem", padding: "0.5rem" }}>
                     <Comp width={Math.max(size, 36)} height={Math.max(size, 36)} alt={name} style={{ objectFit: "contain" }} />
@@ -179,7 +186,7 @@ export default function IconsPage() {
                   toast({ title: `Copied Colored JSX for "${name}"`, variant: "success" });
                 }}
                 className="fu-gallery-card"
-                style={{ cursor: "pointer", textAlign: "center" }}
+                style={{ cursor: "pointer", textAlign: "center", color: "var(--fu-foreground)" }}
               >
                 <div className="fu-specimen-stage" style={{ height: "5.5rem", padding: "0.5rem" }}>
                   <Comp size={Math.max(size, 28)} />

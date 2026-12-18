@@ -1,0 +1,2188 @@
+{
+  "version": "1.0.0",
+  "spec": "funaui.spec.md",
+  "styleRules": {
+    "goldAccent": "#C9A96E",
+    "charcoal": "#1A1A1A",
+    "typography": [
+      "Newsreader",
+      "Plus Jakarta Sans",
+      "JetBrains Mono"
+    ]
+  },
+  "total": 120,
+  "groups": [
+    "navigation",
+    "forms",
+    "data-display",
+    "feedback",
+    "overlays",
+    "commerce",
+    "media",
+    "marketing",
+    "dashboard",
+    "auth"
+  ],
+  "components": [
+    {
+      "name": "atelier-navbar",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "glass-floating-dock",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "obsidian-sidebar",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "collapsible-rail",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "editorial-breadcrumb",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "champagne-tabs",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "vertical-index-tabs",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "segmented-pill-bar",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "pagination-minimal",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "gold-ring-stepper",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "mega-menu-glass",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "mobile-drawer-nav",
+      "category": "navigation",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "atelier-input",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "floating-label-field",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "luxury-textarea",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "currency-amount-input",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "password-reveal-input",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "otp-pin-grid",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "searchable-combobox",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "multi-select-chips",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "tactile-checkbox",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "glowing-pill-switch",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "champagne-range-slider",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "dropzone-folio",
+      "category": "forms",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "gallery-bento-card",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "metallic-vip-card",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "holographic-tilt-card",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "editorial-accordion",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "luxury-data-table",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "kpi-metric-tile",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "activity-timeline",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "collection-progress-list",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "luxury-leaderboard",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "description-ledger",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "avatar-monogram-group",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "empty-atelier-state",
+      "category": "data-display",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "glass-toast-banner",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "obsidian-alert-bar",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "radial-gauge-ring",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "champagne-progress-bar",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "logo-trace-spinner",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "shimmer-skeleton-card",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "inline-validation-note",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "hold-to-confirm-guard",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "live-status-pulse",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "upload-progress-pill",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "quota-meter-ring",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "system-health-badge",
+      "category": "feedback",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "obsidian-dialog-modal",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "liquid-glass-sheet",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "slide-over-drawer",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "destructive-confirm-dialog",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "command-palette-k",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "frosted-popover",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "user-hover-card",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "optical-tooltip",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "media-lightbox-viewer",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "context-action-menu",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "dropdown-gold-trim",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "announcement-modal",
+      "category": "overlays",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "product-atelier-card",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "product-gallery-zoom",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "variant-swatch-picker",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "luxury-cart-drawer",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "checkout-summary-card",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "order-tracking-stepper",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "wishlist-bookmark-pill",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "price-comparison-row",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "review-rating-card",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "promo-voucher-input",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "size-guide-matrix",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "stock-scarcity-badge",
+      "category": "commerce",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "responsive-art-image",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "masonry-media-grid",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "video-atelier-player",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "vinyl-audio-player",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "cassette-deck-widget",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "before-after-reveal",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "avatar-crop-studio",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "pdf-dossier-viewer",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "carousel-editorial",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "waveform-visualizer",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "video-thumbnail-play",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "lightbox-filmstrip",
+      "category": "media",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "serif-hero-badge",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "feature-bento-tile",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "pricing-tier-glass",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "testimonial-quote-card",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "logo-cloud-monochrome",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "stat-highlight-row",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "newsletter-champagne-bar",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "faq-accordion-list",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "cta-obsidian-banner",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "integration-orbit-card",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "team-portrait-card",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "press-mention-strip",
+      "category": "marketing",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "analytics-sparkline-card",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "revenue-area-chart",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "shift-coverage-donut",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "fintech-wallet-card",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "crm-task-row",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "calendar-week-strip",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "notification-feed-item",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "api-key-token-row",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "billing-invoice-row",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "usage-quota-bar",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "quick-action-grid",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "audit-log-entry",
+      "category": "dashboard",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "split-glass-login",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "registration-atelier-form",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "forgot-password-card",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "reset-password-card",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "two-factor-totp-card",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "passkey-biometric-prompt",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "social-oauth-buttons",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "email-verification-state",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "magic-link-sent-card",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "session-lock-screen",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "device-trust-banner",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "name": "role-invite-card",
+      "category": "auth",
+      "variants": [
+        "outline",
+        "obsidian",
+        "champagne",
+        "glass"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@
     "strokeLinejoin": "round"
   },
   "styles": ["outline", "solid", "duotone"],
-  "total": 1000,
+  "total": 1120,
   "categories": {
     "interface": [
       "interface-search", "interface-close", "interface-check", "interface-plus", "interface-minus",
@@ -259,6 +259,56 @@
       "accessibility-switch-control", "accessibility-eye-tracking", "accessibility-head-tracking", "accessibility-dwell-click", "accessibility-haptic-feedback",
       "accessibility-sound-cue", "accessibility-visual-alert", "accessibility-pause-animation", "accessibility-skip-link", "accessibility-landmark",
       "accessibility-heading-tree", "accessibility-alt-text", "accessibility-aria-label", "accessibility-wcag-badge", "accessibility-audit-pass"
+    ],
+    "luxury-retail": [
+      "luxury-retail-flagship", "luxury-retail-showroom", "luxury-retail-garment-bag", "luxury-retail-ribbon-box",
+      "luxury-retail-vip-lounge", "luxury-retail-personal-shopper", "luxury-retail-lookbook", "luxury-retail-mannequin",
+      "luxury-retail-velvet-hanger", "luxury-retail-receipt-folio", "luxury-retail-gift-seal", "luxury-retail-private-appointment"
+    ],
+    "jewelry": [
+      "jewelry-solitaire", "jewelry-emerald-cut", "jewelry-bangle", "jewelry-tennis-bracelet",
+      "jewelry-pendant", "jewelry-choker", "jewelry-earring-drop", "jewelry-stud-earring",
+      "jewelry-tiara-crest", "jewelry-gem-loupe", "jewelry-velvet-tray", "jewelry-hallmark-stamp"
+    ],
+    "travel-premium": [
+      "travel-premium-first-class", "travel-premium-private-terminal", "travel-premium-helipad", "travel-premium-superyacht",
+      "travel-premium-concierge-desk", "travel-premium-chauffeur-sedan", "travel-premium-alpine-chalet", "travel-premium-overwater-villa",
+      "travel-premium-leather-weekender", "travel-premium-priority-pass", "travel-premium-champagne-cabin", "travel-premium-bespoke-itinerary"
+    ],
+    "hospitality": [
+      "hospitality-do-not-disturb", "hospitality-turn-down", "hospitality-butler-tray", "hospitality-valet-stand",
+      "hospitality-suite-key", "hospitality-sommelier-glass", "hospitality-tasting-menu", "hospitality-espresso-bar",
+      "hospitality-lobby-chandelier", "hospitality-rooftop-terrace", "hospitality-private-dining", "hospitality-guest-folio"
+    ],
+    "fintech": [
+      "fintech-private-vault", "fintech-wealth-index", "fintech-multi-currency", "fintech-instant-wire",
+      "fintech-treasury-yield", "fintech-family-office", "fintech-custody-key", "fintech-metal-card",
+      "fintech-fx-spread", "fintech-escrow-seal", "fintech-audit-trail", "fintech-dividend-flow"
+    ],
+    "real-estate": [
+      "real-estate-penthouse", "real-estate-estate-gate", "real-estate-infinity-pool", "real-estate-floorplan-cad",
+      "real-estate-marble-foyer", "real-estate-private-garden", "real-estate-wine-cellar", "real-estate-smart-blinds",
+      "real-estate-deed-seal", "real-estate-appraisal", "real-estate-key-handover", "real-estate-brokerage"
+    ],
+    "fashion": [
+      "fashion-haute-couture", "fashion-tailor-shears", "fashion-measuring-tape", "fashion-silk-drape",
+      "fashion-cashmere-fold", "fashion-stiletto", "fashion-loafer", "fashion-trench-coat",
+      "fashion-evening-gown", "fashion-tuxedo-lapel", "fashion-clutch-bag", "fashion-runway-spot"
+    ],
+    "wellness-spa": [
+      "wellness-spa-hot-stone", "wellness-spa-aromatherapy", "wellness-spa-thermal-bath", "wellness-spa-steam-room",
+      "wellness-spa-cryotherapy", "wellness-spa-sound-bath", "wellness-spa-herbal-infusion", "wellness-spa-facial-serum",
+      "wellness-spa-towel-roll", "wellness-spa-lotus-sanctuary", "wellness-spa-massage-oil", "wellness-spa-longevity-lab"
+    ],
+    "automotive-luxury": [
+      "automotive-luxury-grand-tourer", "automotive-luxury-wheel-forged", "automotive-luxury-steering-trim", "automotive-luxury-paddle-shift",
+      "automotive-luxury-ev-fastcharge", "automotive-luxury-ceramic-brake", "automotive-luxury-wing-door", "automotive-luxury-key-fob",
+      "automotive-luxury-track-telemetry", "automotive-luxury-air-suspension", "automotive-luxury-concierge-service", "automotive-luxury-showroom-turntable"
+    ],
+    "concierge": [
+      "concierge-white-glove", "concierge-private-box", "concierge-gala-invite", "concierge-art-advisory",
+      "concierge-security-escort", "concierge-courier-sealed", "concierge-table-reservation", "concierge-jet-charter",
+      "concierge-wardrobe-styling", "concierge-floral-bespoke", "concierge-24h-desk", "concierge-priority-bell"
     ]
   }
 }
