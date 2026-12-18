@@ -5,13 +5,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Badge,
-  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  IconButton,
   Input,
   ToastProvider,
 } from "@funaui/react";
@@ -19,44 +17,25 @@ import { Icon } from "@funaui/icons";
 
 type ThemeMode = "light" | "dark" | "system";
 
-const NAV_GROUPS = [
-  {
-    title: "Getting Started",
-    items: [
-      { label: "Overview", href: "/" },
-      { label: "Components", href: "/components", badge: "24" },
-      { label: "Experimental Lab", href: "/lab", badge: "9" },
-      { label: "Templates", href: "/templates", badge: "6" },
-      { label: "Playground", href: "/playground" },
-    ],
-  },
-  {
-    title: "Ecosystem",
-    items: [
-      { label: "Icon Explorer", href: "/icons", badge: "32" },
-      { label: "Motion", href: "/motion" },
-      { label: "Theme Studio", href: "/themes" },
-      { label: "CLI", href: "/cli" },
-    ],
-  },
+const DOCK_ITEMS = [
+  { label: "Home", href: "/", icon: "home" },
+  { label: "Components", href: "/components", icon: "layers" },
+  { label: "Lab", href: "/lab", icon: "sparkle" },
+  { label: "Templates", href: "/templates", icon: "code" },
+  { label: "Icons", href: "/icons", icon: "zap" },
+  { label: "Studio", href: "/themes", icon: "palette" },
+  { label: "Playground", href: "/playground", icon: "sliders" },
 ];
 
 const SEARCH_ENTRIES = [
-  { title: "Overview", href: "/", category: "Guide" },
-  { title: "Button & IconButton", href: "/components#button", category: "Component" },
-  { title: "Form Controls (Input, Select, Switch, Checkbox)", href: "/components#forms", category: "Component" },
-  { title: "Dialog, Tabs, Tooltip & Toast", href: "/components#overlays", category: "Component" },
-  { title: "MagneticButton", href: "/lab#magnetic", category: "Experimental Lab" },
-  { title: "TactileButton", href: "/lab#tactile", category: "Experimental Lab" },
-  { title: "HoldToConfirm", href: "/lab#hold", category: "Experimental Lab" },
-  { title: "HolographicCard", href: "/lab#holographic", category: "Experimental Lab" },
-  { title: "DetentKnob", href: "/lab#knob", category: "Experimental Lab" },
-  { title: "ReceiptPrinter", href: "/lab#receipt", category: "Experimental Lab" },
-  { title: "Interactive Playground", href: "/playground", category: "Tool" },
+  { title: "Overview", href: "/", category: "Gallery" },
+  { title: "Core Components (24)", href: "/components", category: "Components" },
+  { title: "Experimental Lab (9)", href: "/lab", category: "Lab" },
   { title: "Dashboard Templates (6)", href: "/templates", category: "Templates" },
-  { title: "Icon Explorer", href: "/icons", category: "Icons" },
+  { title: "Icon Explorer (32)", href: "/icons", category: "Icons" },
   { title: "Motion Primitives & Presets", href: "/motion", category: "Motion" },
-  { title: "Theme Builder & Design Tokens", href: "/themes", category: "Themes" },
+  { title: "Interactive Playground", href: "/playground", category: "Tool" },
+  { title: "Theme Studio & Tokens", href: "/themes", category: "Studio" },
   { title: "FunaUI CLI", href: "/cli", category: "Tool" },
 ];
 
@@ -107,155 +86,124 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
     );
   };
 
-  const filteredSearch = SEARCH_ENTRIES.filter((entry) =>
-    entry.title.toLowerCase().includes(query.toLowerCase()) ||
-    entry.category.toLowerCase().includes(query.toLowerCase()),
+  const filteredSearch = SEARCH_ENTRIES.filter(
+    (entry) =>
+      entry.title.toLowerCase().includes(query.toLowerCase()) ||
+      entry.category.toLowerCase().includes(query.toLowerCase()),
   );
 
   return (
     <ToastProvider>
       <div className="docs-shell">
-        <header className="docs-header">
-          <div className="docs-header-inner">
-            <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-              <Link
-                href="/"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.65rem",
-                  fontWeight: 600,
-                  fontSize: "1.05rem",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    width: "1.75rem",
-                    height: "1.75rem",
-                    borderRadius: "var(--fu-radius-xs)",
-                    border: "1px solid var(--fu-border-strong)",
-                    backgroundColor: "var(--fu-primary)",
-                    color: "var(--fu-primary-foreground)",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontFamily: "var(--fu-font-serif)",
-                    fontStyle: "italic",
-                    fontSize: "1.05rem",
-                    fontWeight: 500,
-                  }}
-                >
-                  F
-                </span>
-                <span style={{ fontFamily: "var(--fu-font-serif)", fontSize: "1.2rem", letterSpacing: "-0.01em" }}>
-                  FunaUI
-                </span>
-              </Link>
-              <span className="fu-eyebrow" style={{ color: "var(--fu-muted-foreground)" }}>
-                Atelier v0.1
-              </span>
-            </div>
+        <main className="docs-main-container">{children}</main>
 
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-              <Button
-                variant="secondary"
-                size="sm"
-                leftIcon={<Icon name="search" size={15} />}
-                onClick={() => setSearchOpen(true)}
-              >
-                <span>Search</span>
-                <kbd
-                  style={{
-                    marginLeft: "0.35rem",
-                    fontSize: "0.7rem",
-                    opacity: 0.75,
-                    fontFamily: "var(--fu-font-mono)",
-                  }}
-                >
-                  ⌘K
-                </kbd>
-              </Button>
-              <IconButton
-                variant="outline"
-                size="sm"
-                aria-label={`Switch theme (current: ${themeMode})`}
-                title={`Theme: ${themeMode}`}
-                onClick={cycleTheme}
-              >
-                <Icon
-                  name={themeMode === "dark" ? "moon" : themeMode === "light" ? "sun" : "sliders"}
-                  size={16}
-                />
-              </IconButton>
-            </div>
-          </div>
-        </header>
-
-        <div className="docs-body">
-          <aside className="docs-sidebar" aria-label="Documentation navigation">
-            {NAV_GROUPS.map((group) => (
-              <div key={group.title}>
-                <div className="docs-nav-group-title">{group.title}</div>
-                <nav style={{ display: "flex", flexDirection: "column", gap: "0.15rem" }}>
-                  {group.items.map((item) => {
-                    const active = pathname === item.href;
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="docs-nav-link"
-                        data-active={active}
-                      >
-                        <span>{item.label}</span>
-                        {item.badge ? (
-                          <Badge variant={active ? "primary" : "default"} size="sm">
-                            {item.badge}
-                          </Badge>
-                        ) : null}
-                      </Link>
-                    );
-                  })}
-                </nav>
-              </div>
-            ))}
-          </aside>
-
-          <main style={{ minWidth: 0 }}>{children}</main>
-        </div>
-
-        <footer
-          style={{
-            borderTop: "1px solid var(--fu-border)",
-            padding: "1.75rem 1.25rem",
-            color: "var(--fu-muted-foreground)",
-            fontSize: "0.8125rem",
-          }}
-        >
-          <div
+        {/* Floating Apple Liquid Glass Bottom Dock */}
+        <div className="docs-floating-dock-wrap">
+          <nav
+            aria-label="Primary dock navigation"
+            className="fu-glass"
             style={{
-              maxWidth: "82rem",
-              margin: "0 auto",
               display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              gap: "1rem",
+              alignItems: "center",
+              gap: "0.25rem",
+              padding: "0.375rem",
+              borderRadius: "9999px",
             }}
           >
-            <span>FunaUI — Interfaces, elevated.</span>
-            <span>MIT License · TypeScript + React + CSS Variables</span>
-          </div>
-        </footer>
+            {DOCK_ITEMS.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-label={item.label}
+                  title={item.label}
+                  style={{
+                    height: "2.25rem",
+                    padding: "0 0.7rem",
+                    borderRadius: "9999px",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.38rem",
+                    fontSize: "0.78rem",
+                    fontWeight: active ? 600 : 500,
+                    backgroundColor: active ? "var(--fu-primary)" : "transparent",
+                    color: active ? "var(--fu-primary-foreground)" : "var(--fu-foreground)",
+                    transition: "background-color 150ms ease, color 150ms ease",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  <Icon name={item.icon} size={15} />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+
+            <span
+              aria-hidden="true"
+              style={{
+                width: "1px",
+                height: "1.25rem",
+                backgroundColor: "var(--fu-border-strong)",
+                margin: "0 0.2rem",
+              }}
+            />
+
+            <button
+              type="button"
+              aria-label="Command search"
+              title="Search (⌘K)"
+              onClick={() => setSearchOpen(true)}
+              style={{
+                width: "2.25rem",
+                height: "2.25rem",
+                borderRadius: "9999px",
+                border: "none",
+                backgroundColor: "transparent",
+                color: "var(--fu-foreground)",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+              }}
+            >
+              <Icon name="search" size={15} />
+            </button>
+
+            <button
+              type="button"
+              aria-label={`Switch theme (current: ${themeMode})`}
+              title={`Theme: ${themeMode}`}
+              onClick={cycleTheme}
+              style={{
+                width: "2.25rem",
+                height: "2.25rem",
+                borderRadius: "9999px",
+                border: "none",
+                backgroundColor: "transparent",
+                color: "var(--fu-foreground)",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+              }}
+            >
+              <Icon
+                name={themeMode === "dark" ? "moon" : themeMode === "light" ? "sun" : "sliders"}
+                size={15}
+              />
+            </button>
+          </nav>
+        </div>
 
         <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Command Search</DialogTitle>
-              <DialogDescription>Jump to components, lab experiments, icons, or tools.</DialogDescription>
+              <DialogDescription>Jump to components, lab specimens, templates, or tools.</DialogDescription>
             </DialogHeader>
             <Input
-              placeholder="Type to search (e.g. Button, Magnetic, Knob, Playground)..."
+              placeholder="Search (e.g. Lab, Templates, Icons, Studio)..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               autoFocus

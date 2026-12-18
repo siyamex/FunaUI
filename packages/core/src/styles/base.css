@@ -61,6 +61,50 @@
   pointer-events: none;
 }
 
+/* Concentric Bento Gallery Framing */
+.fu-bento-tray {
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 16px;
+  background-color: var(--fu-tray);
+  border: 1px solid var(--fu-card-border);
+}
+
+.fu-gallery-card {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border-radius: 13px;
+  background-color: var(--fu-card);
+  border: 1px solid var(--fu-card-border);
+  border-bottom: 2px solid var(--fu-card-border-bottom);
+  transition: border-color var(--fu-duration-fast) var(--fu-ease-standard),
+    transform var(--fu-duration-fast) var(--fu-ease-standard);
+}
+
+.fu-gallery-card:hover {
+  border-color: var(--fu-border-strong);
+}
+
+.fu-specimen-stage {
+  position: relative;
+  height: 11.5rem;
+  border-radius: 8px;
+  background-color: var(--fu-stage);
+  border: 1px solid var(--fu-card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.fu-specimen-meta {
+  margin-top: auto;
+  padding: 0.85rem 0.6rem 0.45rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

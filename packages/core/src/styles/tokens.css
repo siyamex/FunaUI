@@ -46,6 +46,13 @@
   --fu-ring: rgba(180, 154, 112, 0.65);
   --fu-ring-offset: #ede9df;
 
+  /* Neutral Tonal Stepping (Gallery & Bento Framing) */
+  --fu-tray: #f3f2ef;
+  --fu-card: #ffffff;
+  --fu-stage: #f7f6f3;
+  --fu-card-border: #e4e2dc;
+  --fu-card-border-bottom: #d1cec6;
+
   /* Apple Liquid Glass Material Tokens */
   --fu-glass-bg: rgba(248, 246, 241, 0.56);
   --fu-glass-border: rgba(255, 255, 255, 0.52);
@@ -109,6 +116,12 @@
   --fu-border-strong: #4a4842;
   --fu-ring: rgba(180, 154, 112, 0.6);
   --fu-ring-offset: #111110;
+
+  --fu-tray: #161615;
+  --fu-card: #1c1c1a;
+  --fu-stage: #121211;
+  --fu-card-border: #2a2926;
+  --fu-card-border-bottom: #1f1e1c;
 
   --fu-glass-bg: rgba(24, 23, 21, 0.56);
   --fu-glass-border: rgba(255, 255, 255, 0.16);
