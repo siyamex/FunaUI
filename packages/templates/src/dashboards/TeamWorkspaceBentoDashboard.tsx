@@ -12,7 +12,15 @@ const WEEK_DAYS = [
   { day: "Sat", date: 20 },
 ];
 
-export function TeamWorkspaceBentoDashboard() {
+export interface TeamBentoProps {
+  brandName?: string;
+  accentGradient?: string;
+}
+
+export function TeamWorkspaceBentoDashboard({
+  brandName = "Work's always better together",
+  accentGradient = "linear-gradient(120deg, #e9d5ff 0%, #c4b5fd 100%)",
+}: TeamBentoProps) {
   const [selectedDay, setSelectedDay] = useState(17);
   const [notifTab, setNotifTab] = useState<"Overview" | "Shared" | "Comments">("Overview");
 
@@ -73,7 +81,7 @@ export function TeamWorkspaceBentoDashboard() {
             style={{
               borderRadius: 14,
               padding: "1.1rem 1.25rem",
-              background: "linear-gradient(120deg, #e9d5ff 0%, #c4b5fd 100%)",
+              background: accentGradient,
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
@@ -82,7 +90,7 @@ export function TeamWorkspaceBentoDashboard() {
             }}
           >
             <div>
-              <div style={{ fontWeight: 700, fontSize: "1.1rem" }}>Work&apos;s always better together</div>
+              <div style={{ fontWeight: 700, fontSize: "1.1rem" }}>{brandName}</div>
               <div style={{ fontSize: "0.78rem", color: "#3f3f46", marginTop: "0.2rem" }}>
                 Collaborate across sessions, shared notes, and team reviews.
               </div>

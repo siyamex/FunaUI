@@ -67,10 +67,25 @@ const COLLECTIONS = [
   { name: "Call highlights", count: 16, pct: 84, color: "#3f3f46" },
 ];
 
-export function SavedLibraryDashboard() {
+export interface SavedLibraryProps {
+  brandName?: string;
+  accentColor?: string;
+  darkMode?: boolean;
+}
+
+export function SavedLibraryDashboard({
+  brandName = "Saved Library",
+  accentColor = "#ef4444",
+  darkMode = false,
+}: SavedLibraryProps) {
   const [activeKind, setActiveKind] = useState<ItemKind>("All");
   const [query, setQuery] = useState("");
   const [savedIds, setSavedIds] = useState<string[]>(SAVED_ITEMS.map((i) => i.id));
+  const bgMain = darkMode ? "#121211" : "#fafaf9";
+  const cardBg = darkMode ? "#1b1a18" : "#ffffff";
+  const cardBorder = darkMode ? "#2d2b27" : "#e4e4e7";
+  const textPrimary = darkMode ? "#ede9df" : "#18181b";
+  const textMuted = darkMode ? "#9c978d" : "#71717a";
 
   const visibleItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -94,9 +109,9 @@ export function SavedLibraryDashboard() {
         minHeight: "34rem",
         borderRadius: "var(--fu-radius-lg)",
         overflow: "hidden",
-        border: "1px solid var(--fu-border)",
-        backgroundColor: "#fafaf9",
-        color: "#18181b",
+        border: `1px solid ${cardBorder}`,
+        backgroundColor: bgMain,
+        color: textPrimary,
       }}
     >
       {/* Slim Dark Icon Rail */}
@@ -155,8 +170,8 @@ export function SavedLibraryDashboard() {
       <div style={{ padding: "1.25rem 1.5rem", display: "flex", flexDirection: "column", gap: "1.25rem" }}>
         {/* Top Bar */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
-          <div style={{ fontSize: "0.8125rem", color: "#71717a" }}>
-            Friday, November 13 · <strong style={{ color: "#18181b" }}>Saved Library</strong>
+          <div style={{ fontSize: "0.8125rem", color: textMuted }}>
+            Friday, November 13 · <strong style={{ color: textPrimary }}>{brandName}</strong>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
             <input
@@ -198,11 +213,11 @@ export function SavedLibraryDashboard() {
         {/* Title & Filter Pills */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "0.75rem" }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: "1.65rem", fontWeight: 700, letterSpacing: "-0.02em" }}>
-              Saved
+            <h2 style={{ margin: 0, fontSize: "1.65rem", fontWeight: 700, letterSpacing: "-0.02em", fontFamily: "var(--fu-font-serif)" }}>
+              {brandName}
             </h2>
-            <p style={{ margin: "0.2rem 0 0", fontSize: "0.8125rem", color: "#71717a" }}>
-              Deals, proposals, competitor notes and recordings bookmarked for later.
+            <p style={{ margin: "0.2rem 0 0", fontSize: "0.8125rem", color: textMuted }}>
+              Curated assets, proposals, research notes and recordings.
             </p>
           </div>
           <div style={{ display: "flex", gap: "0.35rem", flexWrap: "wrap" }}>
@@ -239,8 +254,8 @@ export function SavedLibraryDashboard() {
               <div
                 key={item.id}
                 style={{
-                  backgroundColor: "#ffffff",
-                  border: "1px solid #e4e4e7",
+                  backgroundColor: cardBg,
+                  border: `1px solid ${cardBorder}`,
                   borderRadius: 12,
                   padding: "0.75rem",
                   display: "flex",
@@ -294,8 +309,8 @@ export function SavedLibraryDashboard() {
           {/* Right Collections */}
           <div
             style={{
-              backgroundColor: "#ffffff",
-              border: "1px solid #e4e4e7",
+              backgroundColor: cardBg,
+              border: `1px solid ${cardBorder}`,
               borderRadius: 12,
               padding: "1rem",
               display: "flex",
@@ -308,10 +323,10 @@ export function SavedLibraryDashboard() {
               <div key={col.name}>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", marginBottom: "0.3rem" }}>
                   <span style={{ fontWeight: 500 }}>{col.name}</span>
-                  <span style={{ color: "#71717a" }}>{col.count} items</span>
+                  <span style={{ color: textMuted }}>{col.count} items</span>
                 </div>
-                <div style={{ height: 4, borderRadius: 9999, backgroundColor: "#f4f4f5", overflow: "hidden" }}>
-                  <div style={{ width: `${col.pct}%`, height: "100%", backgroundColor: col.color }} />
+                <div style={{ height: 4, borderRadius: 9999, backgroundColor: darkMode ? "#2a2824" : "#f4f4f5", overflow: "hidden" }}>
+                  <div style={{ width: `${col.pct}%`, height: "100%", backgroundColor: accentColor }} />
                 </div>
               </div>
             ))}

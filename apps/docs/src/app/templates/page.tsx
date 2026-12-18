@@ -1,17 +1,29 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Badge, Button, Input, Select, Stack } from "@funaui/react";
+import { Badge, Button, Input, Select, Stack, useToast } from "@funaui/react";
+import { Icon } from "@funaui/icons";
 import {
   LUXURY_TEMPLATES,
   LuxuryTemplatePreview,
   type TemplateCategory,
 } from "@funaui/templates";
 
+type ViewportMode = "desktop" | "tablet" | "mobile";
+
+const VIEWPORT_WIDTH: Record<ViewportMode, string> = {
+  desktop: "100%",
+  tablet: "768px",
+  mobile: "390px",
+};
+
 export default function TemplatesPage() {
+  const { toast } = useToast();
   const [selectedId, setSelectedId] = useState<string>(LUXURY_TEMPLATES[0]!.id);
   const [category, setCategory] = useState<"All" | TemplateCategory>("All");
   const [query, setQuery] = useState("");
+  const [viewport, setViewport] = useState<ViewportMode>("desktop");
+  const [fullscreen, setFullscreen] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -28,6 +40,8 @@ export default function TemplatesPage() {
 
   const current =
     LUXURY_TEMPLATES.find((t) => t.id === selectedId) ?? filtered[0] ?? LUXURY_TEMPLATES[0]!;
+
+  const templateJsx = `import { LUXURY_TEMPLATES, LuxuryTemplatePreview } from "@funaui/templates";\n\nconst spec = LUXURY_TEMPLATES.find((t) => t.id === "${current.id}")!;\nexport default function Page() {\n  return <LuxuryTemplatePreview spec={spec} />;\n}`;
 
   return (
     <Stack gap="2rem">
@@ -47,7 +61,7 @@ export default function TemplatesPage() {
         <div style={{ flex: "1 1 16rem" }}>
           <Input
             label="Search templates"
-            placeholder="Search by name, industry, or finish..."
+            placeholder="Search templates..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -71,7 +85,14 @@ export default function TemplatesPage() {
       </Stack>
 
       {/* Template Selector Grid */}
-      <div className="fu-bento-tray docs-thin-scroll" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))", maxHeight: "17.5rem", overflowY: "auto" }}>
+      <div
+        className="fu-bento-tray docs-thin-scroll"
+        style={{
+          gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))",
+          maxHeight: "17.5rem",
+          overflowY: "auto",
+        }}
+      >
         {filtered.map((tpl) => {
           const active = tpl.id === current.id;
           return (
@@ -98,31 +119,105 @@ export default function TemplatesPage() {
         })}
       </div>
 
-      {/* Active Live Preview */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem" }}>
-        <div>
+      {/* Pro Studio Toolbar */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "0.75rem",
+          padding: "0.65rem 0.9rem",
+          borderRadius: "12px",
+          backgroundColor: "var(--fu-card)",
+          border: "1px solid var(--fu-card-border)",
+          borderBottom: "2px solid var(--fu-card-border-bottom)",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
           <Badge size="sm">{current.category}</Badge>
-          <span style={{ marginLeft: "0.65rem", fontSize: "0.875rem", fontWeight: 600 }}>
-            {current.name}
-          </span>
-          <span style={{ marginLeft: "0.5rem", fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>
+          <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>{current.name}</span>
+          <span style={{ fontSize: "0.78rem", color: "var(--fu-muted-foreground)" }}>
             · {current.finish}
           </span>
         </div>
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => {
-            const idx = filtered.findIndex((t) => t.id === current.id);
-            const next = filtered[(idx + 1) % filtered.length];
-            if (next) setSelectedId(next.id);
-          }}
-        >
-          Next Template →
-        </Button>
+
+        <Stack direction="row" gap="0.45rem" wrap align="center">
+          {(["desktop", "tablet", "mobile"] as ViewportMode[]).map((vp) => (
+            <Button
+              key={vp}
+              size="sm"
+              variant={viewport === vp ? "primary" : "outline"}
+              onClick={() => setViewport(vp)}
+            >
+              {vp.charAt(0).toUpperCase() + vp.slice(1)}
+            </Button>
+          ))}
+          <Button
+            size="sm"
+            variant="secondary"
+            leftIcon={<Icon name="copy" size={14} />}
+            onClick={() => {
+              navigator.clipboard?.writeText(templateJsx);
+              toast({ title: `Copied JSX for "${current.name}"`, variant: "success" });
+            }}
+          >
+            Copy JSX
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setFullscreen((f) => !f)}
+          >
+            {fullscreen ? "Exit Fullscreen" : "Fullscreen"}
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              const idx = filtered.findIndex((t) => t.id === current.id);
+              const next = filtered[(idx + 1) % filtered.length];
+              if (next) setSelectedId(next.id);
+            }}
+          >
+            Next →
+          </Button>
+        </Stack>
       </div>
 
-      <LuxuryTemplatePreview spec={current} />
+      {/* Preview Stage */}
+      <div
+        style={
+          fullscreen
+            ? {
+                position: "fixed",
+                inset: 0,
+                zIndex: 1200,
+                backgroundColor: "var(--fu-background)",
+                padding: "1.5rem",
+                overflowY: "auto",
+              }
+            : { display: "flex", justifyContent: "center", width: "100%" }
+        }
+      >
+        {fullscreen ? (
+          <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "1rem" }}>
+            <Button size="sm" variant="primary" onClick={() => setFullscreen(false)}>
+              Close Fullscreen ✕
+            </Button>
+          </div>
+        ) : null}
+        <div
+          style={{
+            width: VIEWPORT_WIDTH[viewport],
+            maxWidth: "100%",
+            margin: "0 auto",
+            transition: "width 200ms ease",
+          }}
+        >
+          <LuxuryTemplatePreview spec={current} />
+        </div>
+      </div>
     </Stack>
   );
 }

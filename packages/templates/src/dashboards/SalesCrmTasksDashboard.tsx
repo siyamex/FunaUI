@@ -21,7 +21,13 @@ const INITIAL_TASKS: CrmTask[] = [
   { id: "6", title: "Prep demo for Lumen Health", group: "Today", kind: "Meetings", priority: "Medium", done: false },
 ];
 
-export function SalesCrmTasksDashboard() {
+export interface SalesCrmProps {
+  brandName?: string;
+}
+
+export function SalesCrmTasksDashboard({
+  brandName = "Canopy",
+}: SalesCrmProps) {
   const [tasks, setTasks] = useState<CrmTask[]>(INITIAL_TASKS);
   const [filter, setFilter] = useState<"All" | CrmTask["kind"]>("All");
   const [draft, setDraft] = useState("");
@@ -73,7 +79,7 @@ export function SalesCrmTasksDashboard() {
       >
         <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
           <div style={{ fontWeight: 700, fontSize: "1rem", color: "#ffffff", marginBottom: "0.75rem" }}>
-            Canopy <span style={{ fontSize: "0.7rem", fontWeight: 400, opacity: 0.75 }}>Sales CRM</span>
+            {brandName} <span style={{ fontSize: "0.7rem", fontWeight: 400, opacity: 0.75 }}>Sales CRM</span>
           </div>
           {["Dashboard", "Contacts", "Deals", "Tasks", "Calendar", "Reports"].map((nav) => {
             const active = nav === "Tasks";

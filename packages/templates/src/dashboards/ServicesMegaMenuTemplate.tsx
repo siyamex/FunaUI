@@ -15,7 +15,13 @@ const SERVICES = [
   { title: "Motion Design", desc: "Refined micro-interactions", icon: "play" },
 ];
 
-export function ServicesMegaMenuTemplate() {
+export interface MegaMenuProps {
+  brandName?: string;
+}
+
+export function ServicesMegaMenuTemplate({
+  brandName = "Our Services",
+}: MegaMenuProps) {
   const [activeNav, setActiveNav] = useState("Services");
   const [selectedService, setSelectedService] = useState("Branding");
 
@@ -112,7 +118,7 @@ export function ServicesMegaMenuTemplate() {
         {/* Mega Menu Grid */}
         <div style={{ paddingTop: "1rem" }}>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.6875rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#78716c", marginBottom: "0.85rem" }}>
-            <span>Our Services · {activeNav}</span>
+            <span>{brandName} · {activeNav}</span>
             <span>Selected: {selectedService}</span>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: "0.65rem" }}>

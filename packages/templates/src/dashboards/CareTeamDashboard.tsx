@@ -32,7 +32,15 @@ const STATUS_COLORS: Record<ProviderStatus, string> = {
   Absent: "#ef4444",
 };
 
-export function CareTeamDashboard() {
+export interface CareTeamProps {
+  brandName?: string;
+  accentColor?: string;
+}
+
+export function CareTeamDashboard({
+  brandName = "Clinova",
+  accentColor = "#2563eb",
+}: CareTeamProps) {
   const [department, setDepartment] = useState("All");
   const [query, setQuery] = useState("");
 
@@ -114,9 +122,9 @@ export function CareTeamDashboard() {
       <div style={{ padding: "1.35rem 1.5rem", display: "flex", flexDirection: "column", gap: "1.15rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
           <div>
-            <div style={{ fontSize: "0.75rem", color: "#64748b" }}>Clinova · Departments</div>
+            <div style={{ fontSize: "0.75rem", color: "#64748b" }}>{brandName} · Departments</div>
             <h2 style={{ margin: "0.15rem 0 0", fontSize: "1.75rem", fontWeight: 700, letterSpacing: "-0.02em" }}>
-              Care team <span style={{ fontFamily: "var(--fu-font-serif)", fontStyle: "italic", fontWeight: 400, color: "#2563eb" }}>directory</span>
+              Care team <span style={{ fontFamily: "var(--fu-font-serif)", fontStyle: "italic", fontWeight: 400, color: accentColor }}>directory</span>
             </h2>
           </div>
           <input

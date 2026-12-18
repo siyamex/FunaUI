@@ -64,6 +64,6 @@ describe("@funaui/templates", () => {
   it("provides 50+ luxury templates in LUXURY_TEMPLATES and renders them via LuxuryTemplatePreview", () => {
     expect(LUXURY_TEMPLATES.length).toBeGreaterThanOrEqual(50);
     render(<LuxuryTemplatePreview spec={LUXURY_TEMPLATES[0]!} />);
-    expect(screen.getByText("Ember Admin")).toBeInTheDocument();
+    expect(screen.getAllByText("Obsidian Wealth Vault").length).toBeGreaterThanOrEqual(1);
   });
 });

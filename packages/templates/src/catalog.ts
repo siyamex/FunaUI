@@ -190,20 +190,45 @@ const FINISH_STYLES: Record<string, { bg: string; border: string; accent: string
 
 export function LuxuryTemplatePreview({ spec }: { spec: LuxuryTemplateSpec }) {
   const theme = FINISH_STYLES[spec.finish] ?? FINISH_STYLES["Obsidian & Champagne"]!;
+  const isDarkFinish =
+    spec.finish === "Obsidian & Champagne" ||
+    spec.finish === "Apple Liquid Glass" ||
+    spec.finish === "Brushed Titanium" ||
+    spec.finish === "Nocturne Indigo";
+
   const content = (() => {
     switch (spec.archetype) {
       case "saved-library":
-        return React.createElement(SavedLibraryDashboard);
+        return React.createElement(SavedLibraryDashboard, {
+          brandName: spec.name,
+          accentColor: theme.accent,
+          darkMode: isDarkFinish,
+        });
       case "care-team":
-        return React.createElement(CareTeamDashboard);
+        return React.createElement(CareTeamDashboard, {
+          brandName: spec.name,
+          accentColor: theme.accent,
+        });
       case "mega-menu":
-        return React.createElement(ServicesMegaMenuTemplate);
+        return React.createElement(ServicesMegaMenuTemplate, {
+          brandName: spec.name,
+        });
       case "crm-tasks":
-        return React.createElement(SalesCrmTasksDashboard);
+        return React.createElement(SalesCrmTasksDashboard, {
+          brandName: spec.name,
+        });
       case "store-analytics":
-        return React.createElement(StoreAnalyticsDashboard);
+        return React.createElement(StoreAnalyticsDashboard, {
+          brandName: spec.name,
+          sectionTitle: spec.category === "Fintech & Wealth" ? "Treasury" : "Analytics",
+          accentColor: theme.accent,
+          darkMode: isDarkFinish,
+        });
       case "team-bento":
-        return React.createElement(TeamWorkspaceBentoDashboard);
+        return React.createElement(TeamWorkspaceBentoDashboard, {
+          brandName: spec.name,
+          accentGradient: `linear-gradient(120deg, ${theme.accent}44 0%, ${theme.accent}88 100%)`,
+        });
     }
   })();
 

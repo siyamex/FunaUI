@@ -37,9 +37,28 @@ const CHART_POINTS: Record<TimeRange, string> = {
   "90d": "0,110 45,92 90,78 135,72 180,58 225,64 270,42 315,30 360,18",
 };
 
-export function StoreAnalyticsDashboard() {
+export interface StoreAnalyticsProps {
+  brandName?: string;
+  sectionTitle?: string;
+  accentColor?: string;
+  darkMode?: boolean;
+  kpiOverride?: Array<{ label: string; value: string; delta: string; positive: boolean }>;
+}
+
+export function StoreAnalyticsDashboard({
+  brandName = "Ember Admin",
+  sectionTitle = "Analytics",
+  accentColor = "#2563eb",
+  darkMode = false,
+  kpiOverride,
+}: StoreAnalyticsProps) {
   const [range, setRange] = useState<TimeRange>("30d");
-  const kpis = KPI_DATA[range];
+  const kpis = kpiOverride && range === "30d" ? kpiOverride : KPI_DATA[range];
+  const panelBg = darkMode ? "#141413" : "#eff3fb";
+  const cardBg = darkMode ? "#1c1b18" : "#ffffff";
+  const cardBorder = darkMode ? "#2e2c26" : "#dbe4f0";
+  const textPrimary = darkMode ? "#ede9df" : "#0f172a";
+  const textMuted = darkMode ? "#9c978d" : "#64748b";
 
   return (
     <div
@@ -48,27 +67,29 @@ export function StoreAnalyticsDashboard() {
         gridTemplateColumns: "200px minmax(0, 1fr)",
         borderRadius: "var(--fu-radius-lg)",
         overflow: "hidden",
-        border: "1px solid #1e293b",
-        background: "linear-gradient(145deg, #172554 0%, #1e1b4b 100%)",
-        color: "#0f172a",
+        border: `1px solid ${darkMode ? "#2e2c26" : "#1e293b"}`,
+        background: darkMode
+          ? "linear-gradient(145deg, #161513 0%, #0c0c0b 100%)"
+          : "linear-gradient(145deg, #172554 0%, #1e1b4b 100%)",
+        color: textPrimary,
       }}
     >
-      {/* Indigo-Slate Sidebar */}
+      {/* Sidebar */}
       <aside
         aria-label="Store admin navigation"
         style={{
           padding: "1.15rem 0.9rem",
-          color: "#cbd5e1",
+          color: darkMode ? "#a8a298" : "#cbd5e1",
           display: "flex",
           flexDirection: "column",
           gap: "0.35rem",
         }}
       >
-        <div style={{ fontWeight: 700, fontSize: "1rem", color: "#ffffff", marginBottom: "0.85rem" }}>
-          Ember Admin
+        <div style={{ fontWeight: 700, fontSize: "0.95rem", color: "#ffffff", marginBottom: "0.85rem", fontFamily: "var(--fu-font-serif)" }}>
+          {brandName}
         </div>
-        {["Overview", "Orders", "Products", "Customers", "Analytics", "Subscriptions", "Coupons", "Settings"].map((nav) => {
-          const active = nav === "Analytics";
+        {["Overview", "Orders", "Products", "Customers", sectionTitle, "Reports", "Settings"].map((nav) => {
+          const active = nav === sectionTitle;
           return (
             <div
               key={nav}
@@ -77,8 +98,8 @@ export function StoreAnalyticsDashboard() {
                 borderRadius: 8,
                 fontSize: "0.8125rem",
                 fontWeight: active ? 600 : 400,
-                backgroundColor: active ? "#2563eb" : "transparent",
-                color: active ? "#ffffff" : "#cbd5e1",
+                backgroundColor: active ? accentColor : "transparent",
+                color: active ? "#111110" : darkMode ? "#a8a298" : "#cbd5e1",
               }}
             >
               {nav}
@@ -90,7 +111,7 @@ export function StoreAnalyticsDashboard() {
       {/* Main Analytics Panel */}
       <div
         style={{
-          backgroundColor: "#eff3fb",
+          backgroundColor: panelBg,
           borderTopLeftRadius: 16,
           borderBottomLeftRadius: 16,
           padding: "1.35rem 1.5rem",
@@ -101,12 +122,14 @@ export function StoreAnalyticsDashboard() {
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
           <div>
-            <div style={{ fontSize: "0.6875rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "#64748b" }}>
-              Store · Analytics
+            <div style={{ fontSize: "0.6875rem", letterSpacing: "0.08em", textTransform: "uppercase", color: textMuted }}>
+              {brandName} · {sectionTitle}
             </div>
-            <h2 style={{ margin: "0.15rem 0 0", fontSize: "1.6rem", fontWeight: 700 }}>Analytics</h2>
+            <h2 style={{ margin: "0.15rem 0 0", fontSize: "1.6rem", fontWeight: 700, fontFamily: "var(--fu-font-serif)" }}>
+              {sectionTitle}
+            </h2>
           </div>
-          <div style={{ display: "inline-flex", backgroundColor: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 8, padding: 2 }}>
+          <div style={{ display: "inline-flex", backgroundColor: cardBg, border: `1px solid ${cardBorder}`, borderRadius: 8, padding: 2 }}>
             {(["7d", "30d", "90d"] as TimeRange[]).map((r) => (
               <button
                 key={r}
@@ -119,8 +142,8 @@ export function StoreAnalyticsDashboard() {
                   cursor: "pointer",
                   fontSize: "0.75rem",
                   fontWeight: 600,
-                  backgroundColor: range === r ? "#1e293b" : "transparent",
-                  color: range === r ? "#ffffff" : "#475569",
+                  backgroundColor: range === r ? accentColor : "transparent",
+                  color: range === r ? "#111110" : textMuted,
                 }}
               >
                 {r}
@@ -135,52 +158,52 @@ export function StoreAnalyticsDashboard() {
             <div
               key={kpi.label}
               style={{
-                backgroundColor: "#ffffff",
-                border: "1px solid #dbe4f0",
+                backgroundColor: cardBg,
+                border: `1px solid ${cardBorder}`,
                 borderRadius: 12,
                 padding: "0.85rem",
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", fontSize: "0.72rem", color: "#64748b" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", fontSize: "0.72rem", color: textMuted }}>
                 <span>{kpi.label}</span>
-                <span style={{ color: kpi.positive ? "#059669" : "#dc2626", fontWeight: 600 }}>
+                <span style={{ color: kpi.positive ? "#10b981" : "#ef4444", fontWeight: 600 }}>
                   {kpi.delta}
                 </span>
               </div>
-              <div style={{ fontSize: "1.25rem", fontWeight: 700, marginTop: "0.35rem" }}>{kpi.value}</div>
+              <div style={{ fontSize: "1.25rem", fontWeight: 700, marginTop: "0.35rem", fontVariantNumeric: "tabular-nums" }}>{kpi.value}</div>
             </div>
           ))}
         </div>
 
         {/* Revenue Chart + Insights */}
         <div style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr", gap: "1rem" }}>
-          <div style={{ backgroundColor: "#ffffff", border: "1px solid #dbe4f0", borderRadius: 12, padding: "1rem" }}>
+          <div style={{ backgroundColor: cardBg, border: `1px solid ${cardBorder}`, borderRadius: 12, padding: "1rem" }}>
             <div style={{ fontWeight: 600, fontSize: "0.875rem", marginBottom: "0.75rem" }}>
-              Revenue per day ({range})
+              Performance per day ({range})
             </div>
             <svg viewBox="0 0 360 125" style={{ width: "100%", height: "125px" }} aria-label="Revenue per day chart">
               <polyline
                 fill="none"
-                stroke="#cbd5e1"
+                stroke={darkMode ? "#3f3e38" : "#cbd5e1"}
                 strokeWidth="2"
                 points="0,100 45,88 90,98 135,76 180,86 225,74 270,92 315,62 360,68"
               />
               <polyline
                 fill="none"
-                stroke="#2563eb"
+                stroke={accentColor}
                 strokeWidth="2.5"
                 points={CHART_POINTS[range]}
               />
             </svg>
           </div>
 
-          <div style={{ backgroundColor: "#ffffff", border: "1px solid #dbe4f0", borderRadius: 12, padding: "1rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-            <div style={{ fontWeight: 600, fontSize: "0.875rem" }}>What stands out</div>
-            <p style={{ margin: 0, fontSize: "0.78rem", color: "#475569", lineHeight: 1.5 }}>
-              Peak conversion occurred on Saturday with 11 paid orders.
+          <div style={{ backgroundColor: cardBg, border: `1px solid ${cardBorder}`, borderRadius: 12, padding: "1rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+            <div style={{ fontWeight: 600, fontSize: "0.875rem" }}>Executive Brief</div>
+            <p style={{ margin: 0, fontSize: "0.78rem", color: textMuted, lineHeight: 1.5 }}>
+              Peak conversion occurred on Saturday with 11 verified settlements.
             </p>
-            <p style={{ margin: 0, fontSize: "0.78rem", color: "#475569", lineHeight: 1.5 }}>
-              Apparel &amp; Accessories grew +22% compared to the previous {range} window.
+            <p style={{ margin: 0, fontSize: "0.78rem", color: textMuted, lineHeight: 1.5 }}>
+              Primary allocation grew +22% compared to the previous {range} window.
             </p>
           </div>
         </div>
