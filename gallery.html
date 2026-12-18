@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FunaUI — Luxury Icon Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ede9df;
+      --surface: #f8f6f1;
+      --tray: #e5dfd3;
+      --text: #1a1a1a;
+      --muted: #777873;
+      --gold: #c9a96e;
+      --border: #cfc8bb;
+      --card-bottom: #b8b0a1;
+      --font-display: "Newsreader", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    html.dark {
+      --bg: #111110;
+      --surface: #1a1a18;
+      --tray: #151513;
+      --text: #ede9df;
+      --muted: #9c978d;
+      --border: #2e2d29;
+      --card-bottom: #22211e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 5rem;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 2.35rem;
+      letter-spacing: -0.025em;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    input, select, button {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+    }
+    input { flex: 1 1 15rem; }
+    button { cursor: pointer; font-weight: 500; }
+    button.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+    .tray {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+      gap: 6px;
+      padding: 6px;
+      border-radius: 16px;
+      background: var(--tray);
+      border: 1px solid var(--border);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 2px solid var(--card-bottom);
+      border-radius: 12px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 120ms ease;
+    }
+    .card:hover { transform: translateY(-1px); }
+    .stage {
+      height: 5.5rem;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .meta {
+      padding: 0.5rem 0.35rem 0.3rem;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.6rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: opacity 180ms ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">FunaUI / 1,000-Icon Manifest</div>
+        <h1>Luxury Icon Gallery</h1>
+      </div>
+      <div style="display:flex;gap:0.5rem;align-items:center;">
+        <span id="stats" style="font-size:0.78rem;color:var(--muted);font-family:var(--font-mono);"></span>
+        <button id="themeBtn" type="button">Toggle Theme</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search icons (e.g. finance-wallet, luxury-crown)..." />
+      <select id="category"><option value="all">All Categories (25)</option></select>
+      <select id="style">
+        <option value="outline">Outline (1.5px)</option>
+        <option value="solid">Solid</option>
+        <option value="duotone">Duotone (#C9A96E + #1A1A1A)</option>
+      </select>
+      <select id="size">
+        <option value="16">16px</option>
+        <option value="24" selected>24px</option>
+        <option value="32">32px</option>
+      </select>
+    </div>
+
+    <div id="grid" class="tray"></div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const catSelect = document.getElementById("category");
+    const styleSelect = document.getElementById("style");
+    const sizeSelect = document.getElementById("size");
+    const stats = document.getElementById("stats");
+    const toast = document.getElementById("toast");
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    let manifest = null;
+
+    async function loadSvg(cat, name, style) {
+      const base = style === "outline" ? `icons/${cat}/${name}.svg` : `icons/${cat}/${style}/${name}.svg`;
+      try {
+        const res = await fetch(base);
+        if (!res.ok) return null;
+        return await res.text();
+      } catch {
+        return null;
+      }
+    }
+
+    async function render() {
+      if (!manifest) return;
+      const q = search.value.trim().toLowerCase();
+      const cat = catSelect.value;
+      const style = styleSelect.value;
+      const px = sizeSelect.value;
+
+      const entries = [];
+      for (const [c, names] of Object.entries(manifest.categories)) {
+        if (cat !== "all" && c !== cat) continue;
+        for (const n of names) {
+          if (!q || n.toLowerCase().includes(q) || c.includes(q)) {
+            entries.push({ cat: c, name: n });
+          }
+        }
+      }
+
+      stats.textContent = `${entries.length} icons shown`;
+      grid.innerHTML = "";
+
+      const slice = entries.slice(0, 120);
+      for (const item of slice) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "card";
+        card.innerHTML = `
+          <div class="stage"><span style="font-size:0.7rem;color:var(--muted)">…</span></div>
+          <div class="meta">${item.name}</div>
+        `;
+        grid.appendChild(card);
+
+        loadSvg(item.cat, item.name, style).then((svg) => {
+          const stage = card.querySelector(".stage");
+          if (svg) {
+            stage.innerHTML = svg;
+            const svgEl = stage.querySelector("svg");
+            if (svgEl) {
+              svgEl.setAttribute("width", px);
+              svgEl.setAttribute("height", px);
+            }
+            card.addEventListener("click", () => {
+              navigator.clipboard?.writeText(svg);
+              showToast(`Copied ${item.name} (${style})`);
+            });
+          } else {
+            stage.innerHTML = `<span style="font-size:0.65rem;color:var(--muted)">pending</span>`;
+          }
+        });
+      }
+    }
+
+    fetch("icons.manifest.json")
+      .then((r) => r.json())
+      .then((data) => {
+        manifest = data;
+        for (const c of Object.keys(data.categories)) {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = `${c} (${data.categories[c].length})`;
+          catSelect.appendChild(opt);
+        }
+        render();
+      });
+
+    search.addEventListener("input", render);
+    catSelect.addEventListener("change", render);
+    styleSelect.addEventListener("change", render);
+    sizeSelect.addEventListener("change", render);
+  </script>
+</body>
+</html>

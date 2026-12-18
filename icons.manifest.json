@@ -1,0 +1,264 @@
+{
+  "version": "1.0.0",
+  "grid": {
+    "viewBox": "0 0 24 24",
+    "padding": 2,
+    "strokeWidth": 1.5,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round"
+  },
+  "styles": ["outline", "solid", "duotone"],
+  "total": 1000,
+  "categories": {
+    "interface": [
+      "interface-search", "interface-close", "interface-check", "interface-plus", "interface-minus",
+      "interface-menu", "interface-more-horizontal", "interface-more-vertical", "interface-settings", "interface-sliders",
+      "interface-filter", "interface-sort", "interface-copy", "interface-paste", "interface-cut",
+      "interface-edit", "interface-trash", "interface-pin", "interface-bookmark", "interface-star",
+      "interface-heart", "interface-share", "interface-download", "interface-upload", "interface-refresh",
+      "interface-sync", "interface-maximize", "interface-minimize", "interface-eye", "interface-eye-off",
+      "interface-grid", "interface-list", "interface-kanban", "interface-sidebar", "interface-bell",
+      "interface-info", "interface-help", "interface-warning", "interface-error", "interface-sparkle"
+    ],
+    "navigation": [
+      "navigation-arrow-up", "navigation-arrow-down", "navigation-arrow-left", "navigation-arrow-right", "navigation-arrow-up-right",
+      "navigation-chevron-up", "navigation-chevron-down", "navigation-chevron-left", "navigation-chevron-right", "navigation-chevrons-left",
+      "navigation-chevrons-right", "navigation-home", "navigation-compass", "navigation-map", "navigation-map-pin",
+      "navigation-route", "navigation-crosshair", "navigation-corner-up-left", "navigation-corner-up-right", "navigation-external-link",
+      "navigation-link", "navigation-unlink", "navigation-move", "navigation-drag-handle", "navigation-layers",
+      "navigation-breadcrumb", "navigation-tabs", "navigation-dock", "navigation-drawer", "navigation-anchor",
+      "navigation-flag", "navigation-signpost", "navigation-turn-left", "navigation-turn-right", "navigation-u-turn",
+      "navigation-orbit", "navigation-radar", "navigation-step-forward", "navigation-step-back", "navigation-portal"
+    ],
+    "finance": [
+      "finance-wallet", "finance-bank", "finance-credit-card", "finance-coin", "finance-coins",
+      "finance-dollar", "finance-euro", "finance-pound", "finance-yen", "finance-bitcoin",
+      "finance-vault", "finance-safe", "finance-receipt", "finance-invoice", "finance-calculator",
+      "finance-ledger", "finance-piggy-bank", "finance-briefcase", "finance-scale", "finance-percent",
+      "finance-trend-up", "finance-trend-down", "finance-candlestick", "finance-pie-chart", "finance-bar-chart",
+      "finance-transfer", "finance-wire", "finance-cheque", "finance-atm", "finance-pos-terminal",
+      "finance-tax", "finance-audit", "finance-dividend", "finance-yield", "finance-collateral",
+      "finance-escrow", "finance-treasury", "finance-gold-bar", "finance-diamond-asset", "finance-portfolio"
+    ],
+    "commerce": [
+      "commerce-bag", "commerce-cart", "commerce-basket", "commerce-tag", "commerce-tags",
+      "commerce-barcode", "commerce-qr-code", "commerce-storefront", "commerce-package", "commerce-box-open",
+      "commerce-truck", "commerce-shipping", "commerce-return", "commerce-gift", "commerce-voucher",
+      "commerce-coupon", "commerce-discount", "commerce-wishlist", "commerce-checkout", "commerce-order",
+      "commerce-inventory", "commerce-warehouse", "commerce-hanger", "commerce-shoe", "commerce-watch",
+      "commerce-ring", "commerce-perfume", "commerce-trophy", "commerce-badge-sale", "commerce-cash-register",
+      "commerce-scale-weight", "commerce-handbag", "commerce-hat", "commerce-eyewear", "commerce-jacket",
+      "commerce-loyalty-card", "commerce-price-list", "commerce-auction", "commerce-handshake", "commerce-verified-seller"
+    ],
+    "security": [
+      "security-lock", "security-unlock", "security-shield", "security-shield-check", "security-shield-alert",
+      "security-key", "security-keyhole", "security-fingerprint", "security-face-id", "security-iris-scan",
+      "security-passkey", "security-otp", "security-firewall", "security-vault-door", "security-cctv",
+      "security-badge-id", "security-passport", "security-certificate", "security-signature", "security-encrypt",
+      "security-decrypt", "security-incognito", "security-vpn", "security-radar-scan", "security-bug-shield",
+      "security-alarm", "security-siren", "security-access-card", "security-pin-pad", "security-two-factor",
+      "security-audit-log", "security-policy", "security-ban", "security-quarantine", "security-safe-box",
+      "security-token-hardware", "security-zero-trust", "security-sentinel", "security-guard", "security-privacy"
+    ],
+    "communication": [
+      "communication-mail", "communication-mail-open", "communication-inbox", "communication-send", "communication-reply",
+      "communication-forward", "communication-chat", "communication-message", "communication-messages", "communication-quote",
+      "communication-phone", "communication-phone-call", "communication-phone-off", "communication-voicemail", "communication-video-call",
+      "communication-megaphone", "communication-broadcast", "communication-rss", "communication-at-sign", "communication-hash",
+      "communication-mention", "communication-thread", "communication-paper-plane", "communication-newsletter", "communication-bulletin",
+      "communication-translate", "communication-globe-chat", "communication-microphone", "communication-mic-off", "communication-speaker",
+      "communication-bell-ring", "communication-notification-dot", "communication-support", "communication-headset", "communication-concierge",
+      "communication-letter", "communication-stamp", "communication-postcard", "communication-fax", "communication-satellite"
+    ],
+    "media": [
+      "media-play", "media-pause", "media-stop", "media-next", "media-previous",
+      "media-fast-forward", "media-rewind", "media-shuffle", "media-repeat", "media-volume-high",
+      "media-volume-low", "media-volume-mute", "media-waveform", "media-equalizer", "media-music-note",
+      "media-vinyl", "media-cassette", "media-headphones", "media-camera", "media-video",
+      "media-film", "media-clapperboard", "media-aperture", "media-focus", "media-image",
+      "media-gallery", "media-crop", "media-brightness", "media-contrast", "media-magic-wand",
+      "media-subtitles", "media-cast", "media-airplay", "media-fullscreen", "media-pip",
+      "media-radio", "media-podcast", "media-studio-mic", "media-turntable", "media-projector"
+    ],
+    "developer": [
+      "developer-code", "developer-terminal", "developer-brackets", "developer-braces", "developer-git-branch",
+      "developer-git-commit", "developer-git-merge", "developer-git-pull-request", "developer-git-fork", "developer-bug",
+      "developer-cpu", "developer-chip", "developer-database", "developer-server", "developer-api",
+      "developer-webhook", "developer-sdk", "developer-package", "developer-container", "developer-docker",
+      "developer-regex", "developer-function", "developer-variable", "developer-constant", "developer-array",
+      "developer-object", "developer-boolean", "developer-command", "developer-shortcut", "developer-console",
+      "developer-inspect", "developer-diff", "developer-schema", "developer-pipeline", "developer-deploy",
+      "developer-rollback", "developer-feature-flag", "developer-benchmark", "developer-profiler", "developer-linter"
+    ],
+    "files": [
+      "files-file", "files-file-text", "files-file-code", "files-file-pdf", "files-file-image",
+      "files-file-video", "files-file-audio", "files-file-csv", "files-file-json", "files-file-zip",
+      "files-file-plus", "files-file-minus", "files-file-check", "files-file-lock", "files-folder",
+      "files-folder-open", "files-folder-plus", "files-folder-lock", "files-folder-archive", "files-clipboard",
+      "files-clipboard-check", "files-notebook", "files-journal", "files-book", "files-book-open",
+      "files-archive", "files-box", "files-drawer", "files-paperclip", "files-staple",
+      "files-printer", "files-scanner", "files-stamp", "files-contract", "files-certificate",
+      "files-dossier", "files-index-card", "files-blueprint", "files-manifest", "files-scroll"
+    ],
+    "analytics": [
+      "analytics-line-chart", "analytics-area-chart", "analytics-bar-chart", "analytics-donut-chart", "analytics-radar-chart",
+      "analytics-scatter-plot", "analytics-heatmap", "analytics-treemap", "analytics-funnel", "analytics-waterfall",
+      "analytics-gauge", "analytics-sparkline", "analytics-kpi", "analytics-metric", "analytics-cohort",
+      "analytics-retention", "analytics-conversion", "analytics-attribution", "analytics-ab-test", "analytics-segment",
+      "analytics-forecast", "analytics-anomaly", "analytics-benchmark", "analytics-pulse", "analytics-activity",
+      "analytics-report", "analytics-dashboard", "analytics-pivot", "analytics-query", "analytics-export",
+      "analytics-snapshot", "analytics-live-stream", "analytics-latency", "analytics-throughput", "analytics-uptime",
+      "analytics-quota", "analytics-threshold", "analytics-scorecard", "analytics-summary", "analytics-insight"
+    ],
+    "cloud": [
+      "cloud-cloud", "cloud-upload", "cloud-download", "cloud-sync", "cloud-offline",
+      "cloud-server", "cloud-cluster", "cloud-node", "cloud-mesh", "cloud-gateway",
+      "cloud-load-balancer", "cloud-cdn", "cloud-edge", "cloud-storage", "cloud-bucket",
+      "cloud-snapshot", "cloud-backup", "cloud-restore", "cloud-region", "cloud-zone",
+      "cloud-dns", "cloud-ssl", "cloud-proxy", "cloud-tunnel", "cloud-serverless",
+      "cloud-lambda", "cloud-queue", "cloud-stream", "cloud-registry", "cloud-telemetry",
+      "cloud-alert", "cloud-autoscale", "cloud-failover", "cloud-vpc", "cloud-subnet",
+      "cloud-router", "cloud-switch", "cloud-rack", "cloud-datacenter", "cloud-satellite"
+    ],
+    "devices": [
+      "devices-desktop", "devices-laptop", "devices-tablet", "devices-smartphone", "devices-watch",
+      "devices-tv", "devices-monitor", "devices-keyboard", "devices-mouse", "devices-trackpad",
+      "devices-stylus", "devices-webcam", "devices-printer", "devices-router", "devices-speaker",
+      "devices-earbuds", "devices-vr-headset", "devices-controller", "devices-usb", "devices-sd-card",
+      "devices-sim-card", "devices-battery-full", "devices-battery-charging", "devices-cpu-tower", "devices-gpu",
+      "devices-hard-drive", "devices-ssd", "devices-projector", "devices-scanner", "devices-drone",
+      "devices-smart-home", "devices-thermostat", "devices-doorbell", "devices-lock-smart", "devices-plug",
+      "devices-power-button", "devices-bluetooth", "devices-wifi", "devices-nfc", "devices-usb-c"
+    ],
+    "design": [
+      "design-pen-tool", "design-brush", "design-pencil", "design-marker", "design-eraser",
+      "design-eyedropper", "design-palette", "design-swatch", "design-ruler", "design-compass-tool",
+      "design-protractor", "design-grid-snap", "design-artboard", "design-frame", "design-vector-node",
+      "design-bezier", "design-boolean-union", "design-boolean-subtract", "design-align-left", "design-align-center",
+      "design-align-right", "design-distribute", "design-group", "design-ungroup", "design-mask",
+      "design-blend", "design-opacity", "design-blur", "design-drop-shadow", "design-typography",
+      "design-font-size", "design-kerning", "design-leading", "design-serif", "design-monogram",
+      "design-stamp-seal", "design-texture", "design-gradient", "design-wireframe", "design-prototype"
+    ],
+    "business": [
+      "business-briefcase", "business-building", "business-headquarters", "business-boardroom", "business-presentation",
+      "business-pitch-deck", "business-contract", "business-signature", "business-handshake", "business-partnership",
+      "business-org-chart", "business-team", "business-executive", "business-badge", "business-calendar",
+      "business-milestone", "business-roadmap", "business-strategy", "business-target", "business-goal",
+      "business-kpi-star", "business-award", "business-trophy", "business-medal", "business-crown",
+      "business-keynote", "business-conference", "business-id-card", "business-reception", "business-concierge",
+      "business-merger", "business-equity", "business-ipo", "business-franchise", "business-licensing",
+      "business-compliance", "business-governance", "business-advisory", "business-consulting", "business-atelier"
+    ],
+    "healthcare": [
+      "healthcare-heart-pulse", "healthcare-stethoscope", "healthcare-syringe", "healthcare-pill", "healthcare-capsule",
+      "healthcare-first-aid", "healthcare-hospital", "healthcare-clinic", "healthcare-ambulance", "healthcare-dna",
+      "healthcare-microscope", "healthcare-test-tube", "healthcare-petri-dish", "healthcare-thermometer", "healthcare-bandage",
+      "healthcare-crutch", "healthcare-wheelchair", "healthcare-tooth", "healthcare-eye-exam", "healthcare-ear",
+      "healthcare-brain", "healthcare-lungs", "healthcare-bone", "healthcare-blood-drop", "healthcare-iv-bag",
+      "healthcare-monitor-ecg", "healthcare-x-ray", "healthcare-clipboard-rx", "healthcare-pharmacy", "healthcare-mask",
+      "healthcare-gloves", "healthcare-sanitizer", "healthcare-scale-bmi", "healthcare-sleep", "healthcare-meditation",
+      "healthcare-nutrition", "healthcare-apple-health", "healthcare-telehealth", "healthcare-roster", "healthcare-triage"
+    ],
+    "education": [
+      "education-graduation-cap", "education-diploma", "education-book-stack", "education-library", "education-classroom",
+      "education-chalkboard", "education-lectern", "education-microscope", "education-telescope", "education-atom",
+      "education-flask", "education-globe", "education-atlas", "education-compass", "education-abacus",
+      "education-calculator", "education-backpack", "education-locker", "education-pencil-case", "education-highlighter",
+      "education-bookmark", "education-flashcard", "education-quiz", "education-exam", "education-grade-a",
+      "education-certificate", "education-scholarship", "education-tutor", "education-study-lamp", "education-notebook",
+      "education-thesis", "education-research", "education-seminar", "education-workshop", "education-course",
+      "education-lesson", "education-audio-book", "education-e-learning", "education-campus", "education-bell"
+    ],
+    "travel": [
+      "travel-airplane", "travel-boarding-pass", "travel-passport", "travel-suitcase", "travel-carry-on",
+      "travel-hotel", "travel-keycard", "travel-concierge-bell", "travel-bed", "travel-villa",
+      "travel-yacht", "travel-cruise-ship", "travel-train", "travel-metro", "travel-car",
+      "travel-taxi", "travel-chauffeur", "travel-bicycle", "travel-scooter", "travel-helicopter",
+      "travel-private-jet", "travel-airport-lounge", "travel-customs", "travel-luggage-tag", "travel-map-folded",
+      "travel-compass", "travel-binoculars", "travel-camera-travel", "travel-sunglasses", "travel-umbrella-beach",
+      "travel-palm-tree", "travel-mountain", "travel-tent", "travel-campfire", "travel-hiking-boot",
+      "travel-cable-car", "travel-ferry", "travel-bridge", "travel-monument", "travel-postmark"
+    ],
+    "weather": [
+      "weather-sun", "weather-sunrise", "weather-sunset", "weather-moon", "weather-crescent",
+      "weather-cloud", "weather-partly-cloudy", "weather-overcast", "weather-rain", "weather-heavy-rain",
+      "weather-drizzle", "weather-thunderstorm", "weather-lightning", "weather-snow", "weather-snowflake",
+      "weather-sleet", "weather-hail", "weather-wind", "weather-breeze", "weather-tornado",
+      "weather-hurricane", "weather-fog", "weather-mist", "weather-haze", "weather-rainbow",
+      "weather-thermometer-hot", "weather-thermometer-cold", "weather-humidity", "weather-dew-point", "weather-barometer",
+      "weather-uv-index", "weather-air-quality", "weather-pollen", "weather-solar-flare", "weather-aurora",
+      "weather-eclipse", "weather-starry-night", "weather-frost", "weather-heatwave", "weather-umbrella"
+    ],
+    "nature": [
+      "nature-leaf", "nature-oak-leaf", "nature-maple-leaf", "nature-tree", "nature-pine",
+      "nature-forest", "nature-seedling", "nature-sprout", "nature-flower", "nature-rose",
+      "nature-lotus", "nature-cactus", "nature-fern", "nature-bamboo", "nature-feather",
+      "nature-bird", "nature-butterfly", "nature-bee", "nature-fish", "nature-whale",
+      "nature-paw", "nature-deer", "nature-owl", "nature-fox", "nature-river",
+      "nature-waterfall", "nature-wave", "nature-mountain-peak", "nature-volcano", "nature-island",
+      "nature-crystal", "nature-stone", "nature-shell", "nature-coral", "nature-acorn",
+      "nature-pinecone", "nature-mushroom", "nature-clover", "nature-vine", "nature-horizon"
+    ],
+    "food": [
+      "food-coffee", "food-espresso", "food-tea", "food-wine-glass", "food-champagne",
+      "food-cocktail", "food-beer", "food-bottle", "food-water-glass", "food-croissant",
+      "food-bread", "food-baguette", "food-cake", "food-pie", "food-cookie",
+      "food-chocolate", "food-ice-cream", "food-apple", "food-lemon", "food-cherry",
+      "food-grape", "food-avocado", "food-olive", "food-mushroom", "food-carrot",
+      "food-chili", "food-cheese", "food-egg", "food-steak", "food-fish-dish",
+      "food-sushi", "food-ramen", "food-pasta", "food-pizza", "food-burger",
+      "food-salad", "food-plate", "food-cutlery", "food-chef-hat", "food-cloche"
+    ],
+    "sports": [
+      "sports-trophy", "sports-medal", "sports-podium", "sports-stopwatch", "sports-whistle",
+      "sports-soccer", "sports-basketball", "sports-tennis", "sports-golf", "sports-baseball",
+      "sports-football", "sports-volleyball", "sports-rugby", "sports-cricket", "sports-hockey",
+      "sports-boxing-glove", "sports-dumbbell", "sports-kettlebell", "sports-barbell", "sports-running",
+      "sports-cycling", "sports-swimming", "sports-rowing", "sports-skiing", "sports-snowboard",
+      "sports-surfing", "sports-climbing", "sports-archery", "sports-fencing", "sports-equestrian",
+      "sports-formula-car", "sports-helmet", "sports-stadium", "sports-scoreboard", "sports-target",
+      "sports-yoga", "sports-pilates", "sports-jump-rope", "sports-heart-rate", "sports-finish-line"
+    ],
+    "gaming": [
+      "gaming-gamepad", "gaming-joystick", "gaming-d-pad", "gaming-arcade", "gaming-vr-goggles",
+      "gaming-dice-d6", "gaming-dice-d20", "gaming-chess-king", "gaming-chess-queen", "gaming-chess-knight",
+      "gaming-playing-card", "gaming-spade", "gaming-club", "gaming-diamond", "gaming-sword",
+      "gaming-shield-crest", "gaming-bow-arrow", "gaming-wand", "gaming-potion", "gaming-scroll",
+      "gaming-treasure-chest", "gaming-key-dungeon", "gaming-crown-pixel", "gaming-gem", "gaming-coin-token",
+      "gaming-heart-life", "gaming-mana", "gaming-skull", "gaming-ghost", "gaming-alien",
+      "gaming-rocket", "gaming-portal-gate", "gaming-trophy-achievement", "gaming-leaderboard", "gaming-headset-mic",
+      "gaming-keyboard-rgb", "gaming-mouse-pro", "gaming-save-disk", "gaming-checkpoint", "gaming-boss-door"
+    ],
+    "architecture": [
+      "architecture-column", "architecture-arch", "architecture-dome", "architecture-facade", "architecture-staircase",
+      "architecture-spiral-stair", "architecture-balcony", "architecture-terrace", "architecture-courtyard", "architecture-atrium",
+      "architecture-pavilion", "architecture-villa", "architecture-penthouse", "architecture-skyscraper", "architecture-museum",
+      "architecture-gallery", "architecture-monolith", "architecture-bridge", "architecture-tower", "architecture-lighthouse",
+      "architecture-floorplan", "architecture-elevation", "architecture-section", "architecture-blueprint", "architecture-plinth",
+      "architecture-pedestal", "architecture-window-arched", "architecture-skylight", "architecture-doorway", "architecture-gate",
+      "architecture-pillar", "architecture-vault-ceiling", "architecture-cantilever", "architecture-grid-modular", "architecture-courtyard-pool",
+      "architecture-hearth", "architecture-pergola", "architecture-colonnade", "architecture-rotunda", "architecture-obelisk"
+    ],
+    "luxury": [
+      "luxury-diamond", "luxury-crown", "luxury-tiara", "luxury-signet-ring", "luxury-watch-mechanical",
+      "luxury-tourbillon", "luxury-cufflinks", "luxury-fountain-pen", "luxury-wax-seal", "luxury-monogram-crest",
+      "luxury-perfume-flacon", "luxury-champagne-flute", "luxury-caviar-tin", "luxury-pearl-necklace", "luxury-brooch",
+      "luxury-silk-scarf", "luxury-leather-trunk", "luxury-hatbox", "luxury-vip-card", "luxury-velvet-rope",
+      "luxury-valet-key", "luxury-concierge-bell", "luxury-chandelier", "luxury-marble-bust", "luxury-velvet-cushion",
+      "luxury-gold-ingot", "luxury-compass-rose", "luxury-hour-glass", "luxury-opera-glasses", "luxury-pocket-watch",
+      "luxury-crystal-decanter", "luxury-cigar-cutter", "luxury-key-ornate", "luxury-mirror-frame", "luxury-pedestal-display",
+      "luxury-atelier-tag", "luxury-edition-stamp", "luxury-archive-box", "luxury-velvet-case", "luxury-laurel-wreath"
+    ],
+    "accessibility": [
+      "accessibility-universal", "accessibility-wheelchair", "accessibility-braille", "accessibility-captions", "accessibility-audio-description",
+      "accessibility-sign-language", "accessibility-hearing-aid", "accessibility-eye-contrast", "accessibility-font-scale", "accessibility-line-height",
+      "accessibility-focus-ring", "accessibility-keyboard-nav", "accessibility-tab-order", "accessibility-screen-reader", "accessibility-voice-control",
+      "accessibility-reduced-motion", "accessibility-high-contrast", "accessibility-color-blind", "accessibility-dyslexia-font", "accessibility-reading-guide",
+      "accessibility-magnifier", "accessibility-zoom-in", "accessibility-zoom-out", "accessibility-touch-target", "accessibility-one-handed",
+      "accessibility-switch-control", "accessibility-eye-tracking", "accessibility-head-tracking", "accessibility-dwell-click", "accessibility-haptic-feedback",
+      "accessibility-sound-cue", "accessibility-visual-alert", "accessibility-pause-animation", "accessibility-skip-link", "accessibility-landmark",
+      "accessibility-heading-tree", "accessibility-alt-text", "accessibility-aria-label", "accessibility-wcag-badge", "accessibility-audit-pass"
+    ]
+  }
+}
