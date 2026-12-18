@@ -5,3 +5,5 @@ export * from "./components/HolographicCard";
 export * from "./components/DetentKnob";
 export * from "./components/LogoTraceLoader";
 export * from "./components/ReceiptPrinter";
+export * from "./components/GlassCard";
+export * from "./components/FloatingDock";

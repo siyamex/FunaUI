@@ -20,8 +20,8 @@ describe("@funaui/themes", () => {
   it("serializes theme tokens into CSS custom properties", () => {
     const css = themeToCssString(themes.atelier.light, ":root");
     expect(css).toContain(":root {");
-    expect(css).toContain("--fu-primary: #141312;");
-    expect(css).toContain("--fu-accent: #8c6d46;");
-    expect(css).toContain("--fu-radius: 0.375rem;");
+    expect(css).toContain("--fu-primary: #111110;");
+    expect(css).toContain("--fu-accent: #b49a70;");
+    expect(css).toContain("--fu-radius: 0.5rem;");
   });
 });

@@ -4,40 +4,20 @@ Last updated: 2026-12-18
 
 ## Completed Packages
 
-- `@funaui/core` — Design tokens (`--fu-*`), base CSS, `cn()`, reduced-motion & keyboard helpers
-- `@funaui/themes` — Theme presets (`default`, `ocean`, `sunset`, `monochrome`, `high-contrast`) + runtime applier
-- `@funaui/icons` — Original 24×24 SVG icon system (32 icons, outline & filled variants, accessible `Icon` wrapper)
-- `@funaui/motion` — Reduced-motion-aware primitives (`FadeIn`, `SlideIn`, `ScaleIn`, `Stagger`) and presets
-- `@funaui/react` — 18 production UI components (`Button`, `IconButton`, `Badge`, `Card`, `Input`, `Textarea`, `Checkbox`, `Switch`, `Select`, `Dialog`, `Tabs`, `Tooltip`, `Toast`, `Spinner`, `Skeleton`, `Divider`, `Stack`, `Container`)
-- `@funaui/lab` — 7 experimental interactive components (`MagneticButton`, `TactileButton`, `HoldToConfirm`, `HolographicCard`, `DetentKnob`, `LogoTraceLoader`, `ReceiptPrinter`)
+- `@funaui/core` — Brand tokens (`#111110`, `#EDE9DF`, `#B49A70`, `#777873`, `#24231F`, `#D8D1C4`), Apple Liquid Glass tokens & `.fu-glass` material layer, `cn()`, reduced-motion & keyboard helpers
+- `@funaui/themes` — 5 art-directed theme presets (`atelier`, `monochrome`, `obsidian`, `bronze`, `high-contrast`) + CSS/JSON export
+- `@funaui/icons` — Original 24×24 SVG icon system (32 icons, `thin`/`regular`/`bold` weights, `outline`/`filled` variants, `ICON_SPEC.md`, `validateIconRegistry()`)
+- `@funaui/motion` — Reduced-motion-aware primitives (`FadeIn`, `SlideIn`, `ScaleIn`, `Stagger`) and 6 presets
+- `@funaui/react` — 24 production UI components (`Button`, `IconButton`, `Badge`, `Card`, `Avatar`, `AvatarGroup`, `Progress`, `Kbd`, `Accordion`, `Breadcrumb`, `Input`, `Textarea`, `Checkbox`, `Switch`, `Select`, `Dialog`, `Tabs`, `Tooltip`, `Toast`, `Spinner`, `Skeleton`, `Divider`, `Stack`, `Container`) with `editorial`, `monochrome`, `precision`, `luxury`, and `glass` treatments
+- `@funaui/lab` — 9 experimental interactive components (`MagneticButton`, `TactileButton`, `HoldToConfirm`, `HolographicCard`, `GlassCard`, `FloatingDock`, `DetentKnob`, `LogoTraceLoader`, `ReceiptPrinter`)
+- `@funaui/templates` — 6 interactive dashboard & navigation templates (`SavedLibraryDashboard`, `CareTeamDashboard`, `ServicesMegaMenuTemplate`, `SalesCrmTasksDashboard`, `StoreAnalyticsDashboard`, `TeamWorkspaceBentoDashboard`)
 - `@funaui/cli` — CLI tool (`init`, `add`, `list`, `--dry-run`)
 
 ## Applications
 
-- `apps/docs` — Next.js documentation platform, component playground, experimental lab showcase, icon explorer, and theme customizer.
+- `apps/docs` — Next.js documentation platform, `/playground`, `/lab`, `/icons`, `/motion`, `/templates`, `/themes` (Theme Studio), and `/cli`.
 
-## Implemented Components
+## Verification
 
-### Core UI (`@funaui/react`)
-- `Button`, `IconButton`, `Badge`, `Card` (with Header, Title, Description, Content, Footer)
-- `Input`, `Textarea`, `Checkbox`, `Switch`, `Select`
-- `Dialog` (Focus trap, Escape, Backdrop click, Aria attributes)
-- `Tabs` (Keyboard arrow navigation, controlled/uncontrolled)
-- `Tooltip`, `Toast` (`ToastProvider` + `useToast`)
-- `Spinner`, `Skeleton`, `Divider`, `Stack`, `Container`
-
-### Experimental Lab (`@funaui/lab`)
-- `MagneticButton`, `TactileButton`, `HoldToConfirm`
-- `HolographicCard`, `DetentKnob`, `LogoTraceLoader`, `ReceiptPrinter`
-
-## Components Awaiting Implementation (Next Phases)
-
-- Phase 2 expansion: `DataTable`, `DatePicker`, `Combobox`, `DropdownMenu`, `Popover`, `Accordion`, `Pagination`, `Breadcrumb`, `Progress`, `Avatar`
-- Phase 3 expansion: `CassettePlayer`, `VinylPlayer`, `AnimatedSignature`, `IridescentFoil`, `InteractivePlayingCard`, `ContactlessPayment`
-- Phase 6: `@funaui/blocks` & `@funaui/templates`
-- Phase 6/8: `@funaui/charts`, `@funaui/forms`, `@funaui/hooks`
-
-## Test Coverage & Verification
-
-- Unit + `axe-core` accessibility tests in `@funaui/core`, `@funaui/icons`, `@funaui/react`, `@funaui/lab`, `@funaui/cli`.
-- Full monorepo `pnpm build`, `pnpm typecheck`, and `pnpm test` verified.
+- `pnpm build`, `pnpm typecheck`, and `pnpm test` (Vitest + `axe-core` accessibility audits) verified across all packages.
+- GitHub Actions CI configured at `.github/workflows/ci.yml`.

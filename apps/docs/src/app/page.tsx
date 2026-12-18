@@ -3,10 +3,19 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Avatar,
+  AvatarGroup,
+  Breadcrumb,
   Button,
   Checkbox,
   Divider,
   Input,
+  Kbd,
+  Progress,
   Select,
   Stack,
   Switch,
@@ -18,6 +27,8 @@ import {
 } from "@funaui/react";
 import {
   DetentKnob,
+  FloatingDock,
+  GlassCard,
   HoldToConfirm,
   HolographicCard,
   LogoTraceLoader,
@@ -35,24 +46,23 @@ export default function HomePage() {
 
   return (
     <Stack gap="4.5rem">
-      {/* Editorial Masthead */}
+      {/* Editorial Masthead (Spec §34) */}
       <SlideIn>
         <section style={{ paddingTop: "0.75rem" }}>
           <div className="fu-eyebrow" style={{ marginBottom: "1rem" }}>
-            00 / Architectural Design System &amp; Interface Atelier
+            FUNAUI / DIGITAL CRAFT &amp; DESIGN SYSTEMS
           </div>
           <h1
             className="fu-display-serif"
             style={{
-              fontSize: "clamp(2.4rem, 5vw, 3.85rem)",
-              lineHeight: 1.04,
+              fontSize: "clamp(2.6rem, 5.4vw, 4.1rem)",
+              lineHeight: 1.02,
               margin: "0 0 1.25rem",
               maxWidth: "46rem",
             }}
           >
-            Everything you need to build{" "}
-            <em style={{ fontStyle: "italic", color: "var(--fu-accent)" }}>exceptional</em>{" "}
-            interfaces.
+            Interfaces,{" "}
+            <em style={{ fontStyle: "italic", color: "var(--fu-accent)" }}>elevated.</em>
           </h1>
           <p
             style={{
@@ -63,8 +73,8 @@ export default function HomePage() {
               margin: "0 0 2rem",
             }}
           >
-            A comprehensive open-source UI ecosystem. Beautiful components, expressive
-            interactions, powerful animations and thoughtfully crafted design resources.
+            A meticulously crafted open-source collection of components, icons and
+            interactions for those who believe every detail matters.
           </p>
           <Stack direction="row" gap="0.75rem" wrap align="center">
             <Link href="/components">
@@ -74,7 +84,7 @@ export default function HomePage() {
             </Link>
             <Link href="/lab">
               <Button variant="outline" size="lg">
-                Explore Experimental Lab
+                Explore FunaUI Lab
               </Button>
             </Link>
             <Link href="/icons">
@@ -82,7 +92,7 @@ export default function HomePage() {
                 Browse Icons
               </Button>
             </Link>
-            <a href="https://github.com/funaui/funaui" target="_blank" rel="noreferrer">
+            <a href="https://github.com/siyamex/FunaUI" target="_blank" rel="noreferrer">
               <Button variant="ghost" size="lg" rightIcon={<Icon name="external-link" size={15} weight="thin" />}>
                 GitHub
               </Button>
@@ -93,38 +103,91 @@ export default function HomePage() {
 
       <Divider />
 
-      {/* 01 · Component Art Direction */}
+      {/* 01 · Apple Liquid Glass Atelier */}
+      <section className="docs-canvas-glass">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "1.75rem", flexWrap: "wrap", gap: "1rem" }}>
+          <div>
+            <div className="fu-eyebrow">01 / Apple Liquid Glass Material</div>
+            <h2 className="fu-display-serif" style={{ margin: "0.35rem 0 0", fontSize: "2rem", color: "#ede9df" }}>
+              Specular Rim Lighting &amp; Calibrated Translucency
+            </h2>
+          </div>
+          <Link href="/lab">
+            <Button treatment="glass" size="sm">Inspect Glass Lab →</Button>
+          </Link>
+        </div>
+
+        <div className="docs-asymmetric-2" style={{ alignItems: "center" }}>
+          <GlassCard>
+            <div className="fu-eyebrow" style={{ marginBottom: "0.45rem" }}>Optical Surface</div>
+            <h3 className="fu-display-serif" style={{ margin: "0 0 0.5rem", fontSize: "1.45rem", color: "#ffffff" }}>
+              Liquid Glass Card
+            </h3>
+            <p style={{ margin: "0 0 1.25rem", fontSize: "0.875rem", color: "rgba(237, 233, 223, 0.82)", lineHeight: 1.6 }}>
+              1px directional specular rim mask, 22px saturated backdrop blur, and pointer-tracked surface reflection.
+            </p>
+            <Stack direction="row" gap="0.65rem" wrap align="center">
+              <Button treatment="glass" size="sm">Glass Action</Button>
+              <AvatarGroup>
+                <Avatar fallback="SA" size="sm" />
+                <Avatar fallback="EL" size="sm" />
+                <Avatar fallback="MK" size="sm" />
+              </AvatarGroup>
+              <Kbd>⌘K</Kbd>
+            </Stack>
+          </GlassCard>
+
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1.25rem" }}>
+            <FloatingDock
+              items={[
+                { id: "home", label: "Home", icon: <Icon name="home" size={18} />, onClick: () => toast({ title: "Dock: Home" }) },
+                { id: "layers", label: "Components", icon: <Icon name="layers" size={18} />, onClick: () => toast({ title: "Dock: Components" }) },
+                { id: "sparkle", label: "Lab", icon: <Icon name="sparkle" size={18} />, onClick: () => toast({ title: "Dock: Experimental Lab" }) },
+                { id: "palette", label: "Studio", icon: <Icon name="palette" size={18} />, onClick: () => toast({ title: "Dock: Theme Studio" }) },
+                { id: "terminal", label: "CLI", icon: <Icon name="terminal" size={18} />, onClick: () => toast({ title: "Dock: CLI" }) },
+              ]}
+            />
+            <span style={{ fontSize: "0.75rem", fontFamily: "var(--fu-font-mono)", opacity: 0.8 }}>
+              Hover dock items for proximity magnification
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* 02 · Component Art Direction */}
       <section>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "1.5rem", flexWrap: "wrap", gap: "1rem" }}>
           <div>
-            <div className="fu-eyebrow">01 / Component Families</div>
+            <div className="fu-eyebrow">02 / Component Families</div>
             <h2 className="fu-display-serif" style={{ margin: "0.35rem 0 0", fontSize: "2rem" }}>
               Deliberate Proportions &amp; Visual Treatments
             </h2>
           </div>
           <Link href="/components">
-            <Button treatment="editorial" size="sm">View all 18 primitives →</Button>
+            <Button treatment="editorial" size="sm">View all 24 primitives →</Button>
           </Link>
         </div>
 
         <div className="docs-asymmetric-2">
-          {/* Light Editorial Canvas */}
           <div className="docs-canvas-editorial">
-            <div className="fu-eyebrow" style={{ marginBottom: "1rem", color: "var(--fu-muted-foreground)" }}>
-              Canvas A · Editorial &amp; Luxury Treatments
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem", flexWrap: "wrap", gap: "0.5rem" }}>
+              <span className="fu-eyebrow" style={{ color: "var(--fu-muted-foreground)" }}>
+                Canvas A · Editorial &amp; Luxury
+              </span>
+              <Breadcrumb items={[{ label: "Atelier", href: "/" }, { label: "Components" }]} />
             </div>
             <Stack gap="1.25rem">
               <Stack direction="row" gap="0.75rem" wrap align="center">
-                <Button treatment="luxury">Luxury Bronze</Button>
+                <Button treatment="luxury">Luxury Champagne</Button>
                 <Button treatment="monochrome">Monochrome</Button>
                 <Button treatment="precision">Precision 01</Button>
                 <Button treatment="editorial">Editorial Link</Button>
               </Stack>
-              <Divider />
+              <Progress value={72} label="System readiness" />
               <Tabs defaultValue="account">
                 <TabsList>
                   <TabsTrigger value="account">Atelier</TabsTrigger>
-                  <TabsTrigger value="preferences">Accessibility</TabsTrigger>
+                  <TabsTrigger value="accessibility">Accessibility</TabsTrigger>
                 </TabsList>
                 <TabsContent value="account">
                   <Stack gap="0.85rem">
@@ -140,16 +203,26 @@ export default function HomePage() {
                     />
                   </Stack>
                 </TabsContent>
-                <TabsContent value="preferences">
-                  <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--fu-muted-foreground)", lineHeight: 1.6 }}>
-                    Keyboard arrow navigation, WCAG 2.2 AA contrast targets, and automatic reduced-motion compliance.
-                  </p>
+                <TabsContent value="accessibility">
+                  <Accordion defaultValue="wcag">
+                    <AccordionItem value="wcag">
+                      <AccordionTrigger>WCAG 2.2 AA &amp; Keyboard Navigation</AccordionTrigger>
+                      <AccordionContent>
+                        Every interactive primitive supports keyboard traversal, ARIA semantics, and focus-visible rings.
+                      </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="motion">
+                      <AccordionTrigger>Reduced Motion Compliance</AccordionTrigger>
+                      <AccordionContent>
+                        Honors prefers-reduced-motion at both CSS token and React runtime levels.
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
                 </TabsContent>
               </Tabs>
             </Stack>
           </div>
 
-          {/* Technical Neutral Canvas */}
           <div className="docs-canvas-technical">
             <div className="fu-eyebrow" style={{ marginBottom: "1rem", color: "var(--fu-muted-foreground)" }}>
               Canvas B · Technical Controls
@@ -178,12 +251,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 · Experimental Lab on Dark Obsidian Canvas */}
+      {/* 03 · Experimental Lab on Dark Obsidian Canvas */}
       <section className="docs-canvas-obsidian">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "2rem", flexWrap: "wrap", gap: "1rem" }}>
           <div>
-            <div className="fu-eyebrow">02 / Experimental Atelier</div>
-            <h2 className="fu-display-serif" style={{ margin: "0.35rem 0 0", fontSize: "2rem", color: "#f2efe9" }}>
+            <div className="fu-eyebrow">03 / Experimental Atelier</div>
+            <h2 className="fu-display-serif" style={{ margin: "0.35rem 0 0", fontSize: "2rem", color: "#ede9df" }}>
               Tactile Physics &amp; Mechanical Craft
             </h2>
           </div>
@@ -233,10 +306,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 03 · Original Iconography & CLI */}
+      {/* 04 · Original Iconography & Templates */}
       <section className="docs-asymmetric-2" style={{ borderTop: "1px solid var(--fu-border)", paddingTop: "2.5rem" }}>
         <div>
-          <div className="fu-eyebrow">03 / Original Iconography</div>
+          <div className="fu-eyebrow">04 / Original Iconography</div>
           <h2 className="fu-display-serif" style={{ margin: "0.35rem 0 0.75rem", fontSize: "1.85rem" }}>
             {ICON_REGISTRY.length} Hand-Crafted Vectors
           </h2>
@@ -269,18 +342,21 @@ export default function HomePage() {
         </div>
 
         <div>
-          <div className="fu-eyebrow">04 / Developer Experience</div>
+          <div className="fu-eyebrow">05 / Templates &amp; CLI</div>
           <h2 className="fu-display-serif" style={{ margin: "0.35rem 0 0.75rem", fontSize: "1.85rem" }}>
-            Zero Lock-In CLI
+            Zero Lock-In Ecosystem
           </h2>
           <pre className="docs-code-block">{`npx @funaui/cli init\nnpx @funaui/cli add button dialog\nnpx @funaui/cli list`}</pre>
-          <div style={{ marginTop: "1rem" }}>
+          <Stack direction="row" gap="0.75rem" style={{ marginTop: "1rem" }} wrap>
+            <Link href="/templates">
+              <Button variant="outline" size="sm">Browse 6 Templates</Button>
+            </Link>
             <Link href="/playground">
               <Button variant="outline" size="sm" leftIcon={<Icon name="sliders" size={14} />}>
-                Launch Interactive Playground
+                Interactive Playground
               </Button>
             </Link>
-          </div>
+          </Stack>
         </div>
       </section>
     </Stack>

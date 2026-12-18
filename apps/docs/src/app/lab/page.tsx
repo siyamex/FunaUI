@@ -13,6 +13,8 @@ import {
 } from "@funaui/react";
 import {
   DetentKnob,
+  FloatingDock,
+  GlassCard,
   HoldToConfirm,
   HolographicCard,
   LogoTraceLoader,
@@ -20,6 +22,7 @@ import {
   ReceiptPrinter,
   TactileButton,
 } from "@funaui/lab";
+import { Icon } from "@funaui/icons";
 
 export default function LabPage() {
   const { toast } = useToast();
@@ -113,6 +116,30 @@ export default function LabPage() {
           </CardContent>
         </Card>
       </div>
+
+      <section className="docs-canvas-glass">
+        <div className="fu-eyebrow" style={{ marginBottom: "0.75rem" }}>Apple Liquid Glass</div>
+        <div className="docs-asymmetric-2" style={{ alignItems: "center" }}>
+          <GlassCard>
+            <h3 className="fu-display-serif" style={{ margin: "0 0 0.45rem", fontSize: "1.35rem" }}>
+              GlassCard
+            </h3>
+            <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--fu-muted-foreground)" }}>
+              Specular 1px rim gradient mask with 22px saturated backdrop blur and pointer reflection.
+            </p>
+          </GlassCard>
+          <div style={{ display: "flex", justifyContent: "center" }}>
+            <FloatingDock
+              items={[
+                { id: "home", label: "Home", icon: <Icon name="home" size={18} /> },
+                { id: "layers", label: "Layers", icon: <Icon name="layers" size={18} /> },
+                { id: "sparkle", label: "Sparkle", icon: <Icon name="sparkle" size={18} /> },
+                { id: "palette", label: "Palette", icon: <Icon name="palette" size={18} /> },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
     </Stack>
   );
 }

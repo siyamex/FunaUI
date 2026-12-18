@@ -1,7 +1,7 @@
 import React from "react";
 import { cn } from "@funaui/core";
 
-export type CardTreatment = "default" | "editorial" | "monochrome" | "precision" | "luxury";
+export type CardTreatment = "default" | "editorial" | "monochrome" | "precision" | "luxury" | "glass";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   interactive?: boolean;

@@ -157,6 +157,20 @@
   background-color: var(--fu-accent-hover);
 }
 
+.fu-btn--treatment-glass {
+  background: var(--fu-glass-bg);
+  backdrop-filter: var(--fu-glass-blur);
+  -webkit-backdrop-filter: var(--fu-glass-blur);
+  border: 1px solid var(--fu-glass-border);
+  color: var(--fu-foreground);
+  box-shadow: var(--fu-glass-shadow), inset 0 1px 0 var(--fu-glass-specular);
+  border-radius: var(--fu-radius-full);
+}
+.fu-btn--treatment-glass:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--fu-glass-bg) 85%, #ffffff 15%);
+  transform: translateY(-1px);
+}
+
 /* Badge */
 .fu-badge {
   display: inline-flex;
@@ -245,6 +259,34 @@
 .fu-card--treatment-luxury {
   border-color: color-mix(in srgb, var(--fu-accent) 45%, var(--fu-border));
   box-shadow: var(--fu-shadow-md);
+}
+
+.fu-card--treatment-glass {
+  position: relative;
+  background: var(--fu-glass-bg);
+  backdrop-filter: var(--fu-glass-blur);
+  -webkit-backdrop-filter: var(--fu-glass-blur);
+  border: 1px solid var(--fu-glass-border);
+  border-radius: var(--fu-radius-xl);
+  box-shadow: var(--fu-glass-shadow);
+  overflow: hidden;
+}
+.fu-card--treatment-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--fu-glass-specular) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .fu-card__header {

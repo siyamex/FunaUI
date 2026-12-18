@@ -146,6 +146,24 @@ a {
   padding: 2.25rem;
 }
 
+.docs-canvas-glass {
+  position: relative;
+  border-radius: var(--fu-radius-lg);
+  padding: 2.5rem;
+  border: 1px solid var(--fu-border-strong);
+  background:
+    radial-gradient(circle at 18% 22%, rgba(180, 154, 112, 0.34), transparent 52%),
+    radial-gradient(circle at 82% 76%, rgba(58, 90, 120, 0.28), transparent 54%),
+    linear-gradient(135deg, #24231f 0%, #111110 100%);
+  color: #ede9df;
+  --fu-foreground: #ede9df;
+  --fu-muted-foreground: #c4beb2;
+  --fu-glass-bg: rgba(255, 255, 255, 0.11);
+  --fu-glass-border: rgba(255, 255, 255, 0.32);
+  --fu-glass-specular: rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+}
+
 .docs-asymmetric-2 {
   display: grid;
   grid-template-columns: 1.25fr 1fr;

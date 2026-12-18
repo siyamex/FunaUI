@@ -28,6 +28,7 @@ export default function ThemesPage() {
   };
 
   const cssOutput = `${themeToCssString(currentTheme.light, ":root")}\n\n${themeToCssString(currentTheme.dark, ".dark")}`;
+  const jsonOutput = JSON.stringify(currentTheme, null, 2);
 
   return (
     <Stack gap="2rem">
@@ -74,11 +75,11 @@ export default function ThemesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Exported CSS Variables ({currentTheme.label})</CardTitle>
+          <CardTitle>Exported Tokens ({currentTheme.label})</CardTitle>
         </CardHeader>
         <CardContent>
           <pre className="docs-code-block">{cssOutput}</pre>
-          <div style={{ marginTop: "0.75rem" }}>
+          <Stack direction="row" gap="0.65rem" style={{ marginTop: "0.75rem" }}>
             <Button
               size="sm"
               variant="secondary"
@@ -90,7 +91,18 @@ export default function ThemesPage() {
             >
               Copy CSS
             </Button>
-          </div>
+            <Button
+              size="sm"
+              variant="outline"
+              leftIcon={<Icon name="code" size={14} />}
+              onClick={() => {
+                navigator.clipboard?.writeText(jsonOutput);
+                toast({ title: "Copied JSON tokens", variant: "success" });
+              }}
+            >
+              Copy JSON
+            </Button>
+          </Stack>
         </CardContent>
       </Card>
     </Stack>

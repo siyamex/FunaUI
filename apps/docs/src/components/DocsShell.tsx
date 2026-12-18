@@ -24,8 +24,8 @@ const NAV_GROUPS = [
     title: "Getting Started",
     items: [
       { label: "Overview", href: "/" },
-      { label: "Components", href: "/components", badge: "18" },
-      { label: "Experimental Lab", href: "/lab", badge: "7" },
+      { label: "Components", href: "/components", badge: "24" },
+      { label: "Experimental Lab", href: "/lab", badge: "9" },
       { label: "Templates", href: "/templates", badge: "6" },
       { label: "Playground", href: "/playground" },
     ],
@@ -35,7 +35,7 @@ const NAV_GROUPS = [
     items: [
       { label: "Icon Explorer", href: "/icons", badge: "32" },
       { label: "Motion", href: "/motion" },
-      { label: "Theme Builder", href: "/themes" },
+      { label: "Theme Studio", href: "/themes" },
       { label: "CLI", href: "/cli" },
     ],
   },
@@ -243,7 +243,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
               gap: "1rem",
             }}
           >
-            <span>FunaUI — Build beautifully. Interact naturally. Create without limits.</span>
+            <span>FunaUI — Interfaces, elevated.</span>
             <span>MIT License · TypeScript + React + CSS Variables</span>
           </div>
         </footer>
