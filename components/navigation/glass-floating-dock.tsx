@@ -23,7 +23,11 @@ export interface GlassFloatingDockProps {
 }
 
 export function GlassFloatingDock({
-  items,
+  items = [
+    { id: "overview", label: "Overview" },
+    { id: "tokens", label: "Tokens", badge: "12" },
+    { id: "icons", label: "Icons" },
+  ],
   activeId,
   defaultActiveId,
   onSelect,

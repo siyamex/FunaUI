@@ -23,7 +23,10 @@ export interface VerticalIndexTabsProps {
 }
 
 export function VerticalIndexTabs({
-  items,
+  items = [
+    { id: "atelier", index: "01", label: "Atelier", content: "Editorial surface & typography." },
+    { id: "materials", index: "02", label: "Materials", content: "Obsidian, ivory, and liquid glass." },
+  ],
   activeId,
   defaultActiveId,
   onChange,
@@ -58,7 +61,8 @@ export function VerticalIndexTabs({
     if (next !== undefined) {
       e.preventDefault();
       refs.current[next]?.focus();
-      select(items[next].id);
+      const nextItem = items[next];
+      if (nextItem) select(nextItem.id);
     }
   };
 

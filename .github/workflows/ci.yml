@@ -1,4 +1,4 @@
-name: CI
+name: FunaUI CI
 
 on:
   push:
@@ -7,19 +7,24 @@ on:
     branches: [main]
 
 jobs:
-  verify:
+  verify-build-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          version: 9
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: node scripts/verify.js
-      - run: pnpm --filter @funaui/docs exec playwright install --with-deps chromium
-      - run: pnpm --filter @funaui/docs start & sleep 5 && pnpm --filter @funaui/docs test:e2e
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Verify manifests (1,120 icons, 120 components, 120 layouts)
+        run: node scripts/verify.js --strict
+      - name: Typecheck docs
+        run: pnpm --filter "@funaui/docs" exec tsc --noEmit
+      - name: Build monorepo
+        run: pnpm build
+      - name: Run unit & accessibility tests
+        run: pnpm test

@@ -17,7 +17,7 @@ export function FeaturesBentoAsymmetric({ variant = "atelier-ivory" }: { variant
         <div className="fu-layout-bento">
           <Card>
             <CardHeader>
-              <Badge variant="outline">Core Pillar</Badge>
+              <Badge>Core Pillar</Badge>
               <CardTitle style={{ fontFamily: "var(--fu-font-serif)", fontSize: "1.5rem", marginTop: "0.75rem" }}>
                 Token-Driven Theming
               </CardTitle>

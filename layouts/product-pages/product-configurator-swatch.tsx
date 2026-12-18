@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Separator } from "@funaui/react";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Divider } from "@funaui/react";
 import { AtelierNavbar } from "../../components/navigation/atelier-navbar";
 import type { LayoutVariant } from "../hero/hero-editorial-serif";
 import "../layouts.css";
@@ -37,7 +37,7 @@ export function ProductConfiguratorSwatch({ variant = "atelier-ivory" }: Product
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem" }}>
           <div style={{ maxWidth: "46rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.65rem", flexWrap: "wrap" }}>
-              <Badge variant="outline">Product Configurator Swatch</Badge>
+              <Badge>Product Configurator Swatch</Badge>
               <span className="fu-layout-eyebrow">Flagship Edition</span>
             </div>
             <h2 className="fu-layout-display" style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)" }}>
@@ -47,12 +47,12 @@ export function ProductConfiguratorSwatch({ variant = "atelier-ivory" }: Product
               40mm Grade 5 brushed titanium case, sapphire exhibition back, 72-hour power reserve.
             </p>
           </div>
-          <Button variant={variant === "obsidian-gold" ? "outline" : "default"}>
+          <Button variant={variant === "obsidian-gold" ? "outline" : "primary"}>
             Explore Product Pages
           </Button>
         </div>
 
-        <Separator />
+        <Divider />
 
         <div className="fu-layout-grid-3">
           {items.map((item, idx) => (
@@ -76,7 +76,7 @@ export function ProductConfiguratorSwatch({ variant = "atelier-ivory" }: Product
                 <div>
                   <Button
                     size="sm"
-                    variant={selectedIdx === idx ? "default" : "ghost"}
+                    variant={selectedIdx === idx ? "primary" : "ghost"}
                     onClick={() => setSelectedIdx(idx)}
                   >
                     {selectedIdx === idx ? "Selected" : "Select"}

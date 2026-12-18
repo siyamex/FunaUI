@@ -27,7 +27,15 @@ export interface ObsidianSidebarProps {
 
 export function ObsidianSidebar({
   header = "Atelier",
-  sections,
+  sections = [
+    {
+      title: "Workspace",
+      items: [
+        { id: "dashboard", label: "Dashboard", badge: "01" },
+        { id: "vault", label: "Private Vault", badge: "02" },
+      ],
+    },
+  ],
   activeId,
   defaultActiveId,
   onSelect,

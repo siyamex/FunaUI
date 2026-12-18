@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Separator } from "@funaui/react";
+import { Divider } from "@funaui/react";
 import type { LayoutVariant } from "../hero/hero-editorial-serif";
 import "../layouts.css";
 
@@ -32,7 +32,7 @@ export function FeaturesThreeColumnHairline({ variant = "atelier-ivory" }: { var
           </h2>
         </div>
 
-        <Separator />
+        <Divider />
 
         <div className="fu-layout-grid-3">
           {pillars.map((item) => (

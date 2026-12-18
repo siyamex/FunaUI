@@ -21,7 +21,11 @@ export interface EditorialBreadcrumbProps {
 }
 
 export function EditorialBreadcrumb({
-  items,
+  items = [
+    { id: "maison", label: "Maison" },
+    { id: "archive", label: "Archive" },
+    { id: "lookbook", label: "Autumn Lookbook" },
+  ],
   onNavigate,
   separator = "/",
   variant = "outline",

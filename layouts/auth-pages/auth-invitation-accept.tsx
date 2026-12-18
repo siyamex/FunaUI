@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Separator } from "@funaui/react";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Divider } from "@funaui/react";
 import { AtelierNavbar } from "../../components/navigation/atelier-navbar";
 import type { LayoutVariant } from "../hero/hero-editorial-serif";
 import "../layouts.css";
@@ -37,7 +37,7 @@ export function AuthInvitationAccept({ variant = "atelier-ivory" }: AuthInvitati
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem" }}>
           <div style={{ maxWidth: "46rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.65rem", flexWrap: "wrap" }}>
-              <Badge variant="outline">Auth Invitation Accept</Badge>
+              <Badge>Auth Invitation Accept</Badge>
               <span className="fu-layout-eyebrow">Private Access</span>
             </div>
             <h2 className="fu-layout-display" style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)" }}>
@@ -47,12 +47,12 @@ export function AuthInvitationAccept({ variant = "atelier-ivory" }: AuthInvitati
               Protected by passkey biometrics, hardware keys, and zero-trust session policies.
             </p>
           </div>
-          <Button variant={variant === "obsidian-gold" ? "outline" : "default"}>
+          <Button variant={variant === "obsidian-gold" ? "outline" : "primary"}>
             Explore Auth Pages
           </Button>
         </div>
 
-        <Separator />
+        <Divider />
 
         <div className="fu-layout-grid-3">
           {items.map((item, idx) => (
@@ -76,7 +76,7 @@ export function AuthInvitationAccept({ variant = "atelier-ivory" }: AuthInvitati
                 <div>
                   <Button
                     size="sm"
-                    variant={selectedIdx === idx ? "default" : "ghost"}
+                    variant={selectedIdx === idx ? "primary" : "ghost"}
                     onClick={() => setSelectedIdx(idx)}
                   >
                     {selectedIdx === idx ? "Selected" : "Select"}

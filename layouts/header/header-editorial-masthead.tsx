@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Separator } from "@funaui/react";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Divider } from "@funaui/react";
 import { AtelierNavbar } from "../../components/navigation/atelier-navbar";
 import type { LayoutVariant } from "../hero/hero-editorial-serif";
 import "../layouts.css";
@@ -46,7 +46,7 @@ export function HeaderEditorialMasthead({ variant = "atelier-ivory" }: HeaderEdi
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem" }}>
           <div style={{ maxWidth: "46rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.65rem", flexWrap: "wrap" }}>
-              <Badge variant="outline">Header Editorial Masthead</Badge>
+              <Badge>Header Editorial Masthead</Badge>
               <span className="fu-layout-eyebrow">Navigation Architecture</span>
             </div>
             <h2 className="fu-layout-display" style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)" }}>
@@ -56,12 +56,12 @@ export function HeaderEditorialMasthead({ variant = "atelier-ivory" }: HeaderEdi
               Adaptive headers with command search, mega menus, and mobile drawer fallbacks.
             </p>
           </div>
-          <Button variant={variant === "obsidian-gold" ? "outline" : "default"}>
+          <Button variant={variant === "obsidian-gold" ? "outline" : "primary"}>
             Explore Header
           </Button>
         </div>
 
-        <Separator />
+        <Divider />
 
         <div className="fu-layout-grid-3">
           {items.map((item, idx) => (
@@ -85,7 +85,7 @@ export function HeaderEditorialMasthead({ variant = "atelier-ivory" }: HeaderEdi
                 <div>
                   <Button
                     size="sm"
-                    variant={selectedIdx === idx ? "default" : "ghost"}
+                    variant={selectedIdx === idx ? "primary" : "ghost"}
                     onClick={() => setSelectedIdx(idx)}
                   >
                     {selectedIdx === idx ? "Selected" : "Select"}

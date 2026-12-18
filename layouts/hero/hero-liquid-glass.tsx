@@ -11,7 +11,7 @@ export function HeroLiquidGlass({ variant = "liquid-glass" }: { variant?: Layout
         className="fu-layout-inner"
         style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "2rem" }}
       >
-        <Badge variant="outline">Frosted Optical Surface</Badge>
+        <Badge>Frosted Optical Surface</Badge>
         <h1 className="fu-layout-display" style={{ maxWidth: "46rem" }}>
           Translucent depth with razor-sharp legibility.
         </h1>

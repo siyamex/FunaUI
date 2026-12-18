@@ -29,7 +29,7 @@ export function HeroLuxuryLookbook({ variant = "atelier-ivory" }: { variant?: La
                   {["Double-Breasted Cashmere", "Silk-Lined Trench", "Atelier Wool Trouser"].map((piece) => (
                     <Card key={piece}>
                       <CardContent style={{ padding: "1.25rem" }}>
-                        <Badge variant="outline">Look 01</Badge>
+                        <Badge>Look 01</Badge>
                         <div style={{ fontFamily: "var(--fu-font-serif)", fontSize: "1.25rem", marginTop: "0.65rem" }}>
                           {piece}
                         </div>

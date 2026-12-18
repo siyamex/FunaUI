@@ -19,9 +19,15 @@
 }
 
 .fu-layout[data-variant="obsidian-gold"] {
-  background: var(--fu-primary);
-  color: var(--fu-primary-foreground);
-  border: 1px solid var(--fu-border-strong);
+  background: #111110;
+  color: #ede9df;
+  border: 1px solid #34332f;
+  --fu-foreground: #ede9df;
+  --fu-muted-foreground: #b5afa3;
+  --fu-surface-elevated: #1c1b18;
+  --fu-border: #34332f;
+  --fu-primary: #ede9df;
+  --fu-primary-foreground: #111110;
 }
 
 .fu-layout[data-variant="liquid-glass"] {

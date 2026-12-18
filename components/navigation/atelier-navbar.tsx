@@ -26,7 +26,11 @@ export interface AtelierNavbarProps {
 
 export function AtelierNavbar({
   brand = "FunaUI",
-  items,
+  items = [
+    { id: "collections", label: "Collections" },
+    { id: "atelier", label: "Atelier" },
+    { id: "journal", label: "Journal" },
+  ],
   activeId,
   defaultActiveId,
   onSelect,

@@ -110,6 +110,20 @@ a {
   }
 }
 
+@media (max-width: 480px) {
+  .docs-dock-nav {
+    gap: 0.1rem;
+    padding: 0.28rem 0.35rem;
+  }
+  .docs-dock-nav a,
+  .docs-dock-nav button {
+    padding: 0 0.42rem !important;
+    width: auto !important;
+    min-width: 1.9rem;
+    height: 2rem !important;
+  }
+}
+
 /* Presentation Canvases */
 .docs-canvas-editorial {
   background-color: var(--fu-card);

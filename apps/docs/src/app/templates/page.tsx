@@ -9,6 +9,7 @@ import {
   type TemplateCategory,
 } from "@funaui/templates";
 import { MANIFEST_LAYOUT_GROUPS, MANIFEST_LAYOUTS } from "@/data/manifests";
+import { MANIFEST_LAYOUT_MAP } from "@/data/manifestRegistry";
 
 type ViewportMode = "1440" | "1280" | "768" | "375";
 
@@ -39,6 +40,7 @@ export default function TemplatesPage() {
   const [showCodeId, setShowCodeId] = useState<string | null>(null);
   const [layoutGroup, setLayoutGroup] = useState<string>("all");
   const [layoutVariant, setLayoutVariant] = useState<"atelier-ivory" | "obsidian-gold" | "liquid-glass">("atelier-ivory");
+  const [layoutPage, setLayoutPage] = useState(1);
 
   useEffect(() => {
     if (!focusedId) return;
@@ -353,74 +355,68 @@ export default function Page() {
             </div>
 
             <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-              <Button size="sm" variant={layoutGroup === "all" ? "primary" : "outline"} onClick={() => setLayoutGroup("all")}>
+              <Button size="sm" variant={layoutGroup === "all" ? "primary" : "outline"} onClick={() => { setLayoutGroup("all"); setLayoutPage(1); }}>
                 All ({MANIFEST_LAYOUTS.length})
               </Button>
               {MANIFEST_LAYOUT_GROUPS.map((g) => (
-                <Button key={g} size="sm" variant={layoutGroup === g ? "primary" : "outline"} onClick={() => setLayoutGroup(g)}>
+                <Button key={g} size="sm" variant={layoutGroup === g ? "primary" : "outline"} onClick={() => { setLayoutGroup(g); setLayoutPage(1); }}>
                   {g}
                 </Button>
               ))}
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1rem" }}>
-              {filteredLayouts.map((lay) => {
-                const isDark = layoutVariant === "obsidian-gold" || layoutVariant === "liquid-glass";
+            <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+              {filteredLayouts.slice((layoutPage - 1) * 6, layoutPage * 6).map((lay) => {
+                const LayComp = MANIFEST_LAYOUT_MAP[lay.name];
                 return (
-                  <div
-                    key={lay.name}
-                    style={{
-                      borderRadius: "var(--fu-radius-lg)",
-                      padding: "1.15rem",
-                      background:
-                        layoutVariant === "obsidian-gold"
-                          ? "var(--fu-primary)"
-                          : layoutVariant === "liquid-glass"
-                            ? "var(--fu-glass-bg)"
-                            : "var(--fu-surface-elevated)",
-                      color: layoutVariant === "obsidian-gold" ? "var(--fu-primary-foreground)" : "var(--fu-foreground)",
-                      border: "1px solid var(--fu-border)",
-                      backdropFilter: layoutVariant === "liquid-glass" ? "var(--fu-glass-blur)" : undefined,
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      gap: "0.75rem",
-                    }}
-                  >
-                    <div>
-                      <div style={{ fontFamily: "var(--fu-font-mono)", fontSize: "0.65rem", textTransform: "uppercase", color: "var(--fu-accent)" }}>
-                        {lay.category}
-                      </div>
-                      <div className="fu-display-serif" style={{ fontSize: "1.15rem", marginTop: "0.25rem" }}>
-                        {lay.name}
-                      </div>
-                      <div style={{ fontSize: "0.74rem", opacity: isDark ? 0.78 : 0.7, marginTop: "0.35rem" }}>
-                        Responsive: {lay.responsive.join(" · ")}
-                      </div>
+                  <div key={lay.name} style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                      <span style={{ fontFamily: "var(--fu-font-mono)", fontSize: "0.72rem", textTransform: "uppercase", color: "var(--fu-accent)" }}>
+                        {lay.category} / {lay.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const p = `layouts/${lay.category}/${lay.name}.tsx`;
+                          navigator.clipboard?.writeText(p);
+                          toast({ title: "Copied layout path", description: p, variant: "success" });
+                        }}
+                        style={{
+                          border: "1px solid var(--fu-border)",
+                          background: "transparent",
+                          color: "inherit",
+                          borderRadius: "var(--fu-radius-sm)",
+                          padding: "0.25rem 0.6rem",
+                          fontSize: "0.72rem",
+                          cursor: "pointer",
+                        }}
+                      >
+                        Copy Path
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const p = `layouts/${lay.category}/${lay.name}.tsx`;
-                        navigator.clipboard?.writeText(p);
-                        toast({ title: "Copied layout path", description: p, variant: "success" });
-                      }}
-                      style={{
-                        alignSelf: "flex-start",
-                        border: "1px solid var(--fu-border)",
-                        background: "transparent",
-                        color: "inherit",
-                        borderRadius: "var(--fu-radius-sm)",
-                        padding: "0.25rem 0.6rem",
-                        fontSize: "0.72rem",
-                        cursor: "pointer",
-                      }}
-                    >
-                      Copy Path
-                    </button>
+                    {LayComp ? <LayComp variant={layoutVariant} /> : null}
                   </div>
                 );
               })}
+            </div>
+
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
+              <span style={{ fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>
+                Showing {Math.min((layoutPage - 1) * 6 + 1, filteredLayouts.length)}–{Math.min(layoutPage * 6, filteredLayouts.length)} of {filteredLayouts.length} live manifest layouts
+              </span>
+              <Stack direction="row" gap="0.5rem">
+                <Button size="sm" variant="outline" disabled={layoutPage <= 1} onClick={() => setLayoutPage((p) => Math.max(1, p - 1))}>
+                  ← Previous
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={layoutPage >= Math.ceil(filteredLayouts.length / 6)}
+                  onClick={() => setLayoutPage((p) => p + 1)}
+                >
+                  Next →
+                </Button>
+              </Stack>
             </div>
           </Stack>
         </TabsContent>

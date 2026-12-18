@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Button, Separator } from "@funaui/react";
+import { Button, Divider } from "@funaui/react";
 import type { LayoutVariant } from "./hero-editorial-serif";
 import "../layouts.css";
 
@@ -39,7 +39,7 @@ export function HeroMinimalMonogram({ variant = "atelier-ivory" }: { variant?: L
           bespoke digital products.
         </p>
 
-        <Separator style={{ maxWidth: "12rem" }} />
+        <Divider style={{ maxWidth: "12rem" }} />
 
         <div style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap", justifyContent: "center" }}>
           <Button size="lg">Enter Workspace</Button>

@@ -19,6 +19,7 @@ import {
   type ComponentCategory,
 } from "@/data/componentCatalog";
 import { MANIFEST_COMPONENT_GROUPS, MANIFEST_COMPONENTS } from "@/data/manifests";
+import { MANIFEST_COMPONENT_MAP } from "@/data/manifestRegistry";
 
 const PAGE_SIZE = 24;
 
@@ -32,6 +33,7 @@ export default function ComponentsPage() {
   const [manifestVariant, setManifestVariant] = useState<"outline" | "obsidian" | "champagne" | "glass">("outline");
   const [manifestDisabled, setManifestDisabled] = useState(false);
   const [manifestLoading, setManifestLoading] = useState(false);
+  const [manifestPage, setManifestPage] = useState(1);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -256,7 +258,7 @@ export default function ComponentsPage() {
               <Button
                 size="sm"
                 variant={manifestGroup === "all" ? "primary" : "outline"}
-                onClick={() => setManifestGroup("all")}
+                onClick={() => { setManifestGroup("all"); setManifestPage(1); }}
               >
                 All ({MANIFEST_COMPONENTS.length})
               </Button>
@@ -265,7 +267,7 @@ export default function ComponentsPage() {
                   key={g}
                   size="sm"
                   variant={manifestGroup === g ? "primary" : "outline"}
-                  onClick={() => setManifestGroup(g)}
+                  onClick={() => { setManifestGroup(g); setManifestPage(1); }}
                 >
                   {g}
                 </Button>
@@ -275,67 +277,77 @@ export default function ComponentsPage() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))",
                 gap: "1rem",
               }}
             >
-              {filteredManifest.map((comp) => (
-                <div
-                  key={comp.name}
-                  style={{
-                    ...getManifestStyle(),
-                    borderRadius: "var(--fu-radius-lg)",
-                    padding: "1.05rem 1.15rem",
-                    opacity: manifestDisabled ? 0.52 : 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    gap: "0.75rem",
-                  }}
+              {filteredManifest.slice((manifestPage - 1) * 12, manifestPage * 12).map((comp) => {
+                const Comp = MANIFEST_COMPONENT_MAP[comp.name];
+                return (
+                  <div
+                    key={comp.name}
+                    style={{
+                      ...getManifestStyle(),
+                      borderRadius: "var(--fu-radius-lg)",
+                      padding: "1rem",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "0.75rem",
+                    }}
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
+                      <span style={{ fontFamily: "var(--fu-font-mono)", fontSize: "0.68rem", textTransform: "uppercase", color: "var(--fu-accent)" }}>
+                        {comp.category} / {comp.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const pathStr = `components/${comp.category}/${comp.name}.tsx`;
+                          navigator.clipboard?.writeText(pathStr);
+                          toast({ title: "Copied component path", description: pathStr, variant: "success" });
+                        }}
+                        style={{
+                          border: "1px solid var(--fu-border)",
+                          background: "transparent",
+                          color: "inherit",
+                          borderRadius: "var(--fu-radius-sm)",
+                          padding: "0.2rem 0.5rem",
+                          fontSize: "0.68rem",
+                          cursor: "pointer",
+                        }}
+                      >
+                        Copy Path
+                      </button>
+                    </div>
+                    {Comp ? (
+                      <Comp
+                        variant={manifestVariant}
+                        disabled={manifestDisabled}
+                        loading={manifestLoading}
+                      />
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
+              <span style={{ fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>
+                Showing {Math.min((manifestPage - 1) * 12 + 1, filteredManifest.length)}–{Math.min(manifestPage * 12, filteredManifest.length)} of {filteredManifest.length} live manifest components
+              </span>
+              <Stack direction="row" gap="0.5rem">
+                <Button size="sm" variant="outline" disabled={manifestPage <= 1} onClick={() => setManifestPage((p) => Math.max(1, p - 1))}>
+                  ← Previous
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={manifestPage >= Math.ceil(filteredManifest.length / 12)}
+                  onClick={() => setManifestPage((p) => p + 1)}
                 >
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: "var(--fu-font-mono)",
-                        fontSize: "0.65rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.1em",
-                        opacity: 0.72,
-                      }}
-                    >
-                      {comp.category}
-                    </div>
-                    <div className="fu-display-serif" style={{ fontSize: "1.12rem", marginTop: "0.2rem" }}>
-                      {comp.name}
-                    </div>
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
-                    <span style={{ fontFamily: "var(--fu-font-mono)", fontSize: "0.68rem", color: "var(--fu-accent)" }}>
-                      {manifestLoading ? "loading..." : `${comp.variants.length} variants`}
-                    </span>
-                    <button
-                      type="button"
-                      disabled={manifestDisabled}
-                      onClick={() => {
-                        const pathStr = `components/${comp.category}/${comp.name}.tsx`;
-                        navigator.clipboard?.writeText(pathStr);
-                        toast({ title: "Copied component path", description: pathStr, variant: "success" });
-                      }}
-                      style={{
-                        border: "1px solid var(--fu-border)",
-                        background: "transparent",
-                        color: "inherit",
-                        borderRadius: "var(--fu-radius-sm)",
-                        padding: "0.22rem 0.55rem",
-                        fontSize: "0.7rem",
-                        cursor: manifestDisabled ? "not-allowed" : "pointer",
-                      }}
-                    >
-                      Copy Path
-                    </button>
-                  </div>
-                </div>
-              ))}
+                  Next →
+                </Button>
+              </Stack>
             </div>
           </Stack>
         </TabsContent>

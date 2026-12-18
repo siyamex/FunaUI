@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Button, Separator } from "@funaui/react";
+import { Badge, Button, Divider } from "@funaui/react";
 import { AtelierNavbar } from "../../components/navigation/atelier-navbar";
 import "../layouts.css";
 
@@ -26,7 +26,7 @@ export function HeroEditorialSerif({ variant = "atelier-ivory" }: HeroEditorialS
 
         <div style={{ maxWidth: "48rem", display: "flex", flexDirection: "column", gap: "1.5rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
-            <Badge variant="outline">Autumn / Winter Edition</Badge>
+            <Badge>Autumn / Winter Edition</Badge>
             <span className="fu-layout-eyebrow">Geneva · Paris · Kyoto</span>
           </div>
 
@@ -45,7 +45,7 @@ export function HeroEditorialSerif({ variant = "atelier-ivory" }: HeroEditorialS
           </div>
         </div>
 
-        <Separator />
+        <Divider />
 
         <div className="fu-layout-grid-3">
           <div>

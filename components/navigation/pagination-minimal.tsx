@@ -15,7 +15,7 @@ export interface PaginationMinimalProps {
 }
 
 export function PaginationMinimal({
-  totalPages,
+  totalPages = 4,
   page,
   defaultPage = 1,
   onPageChange,

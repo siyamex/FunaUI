@@ -25,7 +25,11 @@ export interface CollapsibleRailProps {
 }
 
 export function CollapsibleRail({
-  items,
+  items = [
+    { id: "overview", label: "Overview", shortLabel: "OV" },
+    { id: "clients", label: "Clients", shortLabel: "CL" },
+    { id: "archive", label: "Archive", shortLabel: "AR" },
+  ],
   activeId,
   defaultActiveId,
   collapsed,

@@ -21,7 +21,11 @@ export interface SegmentedPillBarProps {
 }
 
 export function SegmentedPillBar({
-  options,
+  options = [
+    { id: "monthly", label: "Monthly" },
+    { id: "annual", label: "Annual" },
+    { id: "private", label: "Private" },
+  ],
   value,
   defaultValue,
   onChange,
@@ -53,7 +57,8 @@ export function SegmentedPillBar({
     if (next !== undefined) {
       e.preventDefault();
       refs.current[next]?.focus();
-      select(options[next].id);
+      const nextOpt = options[next];
+      if (nextOpt) select(nextOpt.id);
     }
   };
 

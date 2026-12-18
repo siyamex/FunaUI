@@ -22,7 +22,10 @@ export interface ChampagneTabsProps {
 }
 
 export function ChampagneTabs({
-  tabs,
+  tabs = [
+    { id: "specs", label: "Specifications", content: "Token-driven specification panel." },
+    { id: "provenance", label: "Provenance", content: "Crafted in Geneva & Paris." },
+  ],
   activeId,
   defaultActiveId,
   onChange,
@@ -57,7 +60,8 @@ export function ChampagneTabs({
     if (next !== undefined) {
       e.preventDefault();
       refs.current[next]?.focus();
-      select(tabs[next].id);
+      const nextTab = tabs[next];
+      if (nextTab) select(nextTab.id);
     }
   };
 

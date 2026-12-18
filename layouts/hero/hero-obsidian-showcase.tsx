@@ -11,7 +11,7 @@ export function HeroObsidianShowcase({ variant = "obsidian-gold" }: { variant?: 
     <section className="fu-layout fu-layout-fade" data-variant={variant} aria-label="Obsidian Showcase Hero">
       <div className="fu-layout-inner" style={{ display: "flex", flexDirection: "column", gap: "2.5rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
-          <Badge variant="outline">Obsidian &amp; Champagne</Badge>
+          <Badge>Obsidian &amp; Champagne</Badge>
           <SegmentedPillBar
             variant="obsidian"
             value={tier}

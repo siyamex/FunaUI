@@ -16,7 +16,7 @@ export function HeroVideoBackdrop({ variant = "obsidian-gold" }: { variant?: Lay
     <section className="fu-layout fu-layout-fade" data-variant={variant} aria-label="Video Backdrop Hero">
       <div className="fu-layout-inner" style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
-          <Badge variant="outline">Film Reel 0{reel}</Badge>
+          <Badge>Film Reel 0{reel}</Badge>
           <PaginationMinimal totalPages={3} page={reel} onPageChange={setReel} variant="glass" />
         </div>
 

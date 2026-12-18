@@ -22,7 +22,11 @@ export interface GoldRingStepperProps {
 }
 
 export function GoldRingStepper({
-  steps,
+  steps = [
+    { id: "consult", title: "Consultation", subtitle: "Complete" },
+    { id: "fitting", title: "Fitting", subtitle: "In Progress" },
+    { id: "delivery", title: "Delivery", subtitle: "Scheduled" },
+  ],
   currentStep,
   defaultStep = 0,
   onStepChange,
