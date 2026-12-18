@@ -29,7 +29,7 @@ const DOCK_ITEMS = [
 
 const SEARCH_ENTRIES = [
   { title: "Overview", href: "/", category: "Gallery" },
-  { title: "Core Components (24)", href: "/components", category: "Components" },
+  { title: "Component Gallery (520+)", href: "/components", category: "Components" },
   { title: "Experimental Lab (9)", href: "/lab", category: "Lab" },
   { title: "Dashboard Templates (54)", href: "/templates", category: "Templates" },
   { title: "Icon Explorer (1,000+)", href: "/icons", category: "Icons" },

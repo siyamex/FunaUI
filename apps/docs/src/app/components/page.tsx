@@ -1,168 +1,167 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   Badge,
   Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Checkbox,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   Input,
   Select,
-  Skeleton,
-  Spinner,
   Stack,
-  Switch,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-  Tooltip,
   useToast,
 } from "@funaui/react";
 import { Icon } from "@funaui/icons";
+import {
+  COMPONENT_CATALOG,
+  type ComponentCategory,
+} from "@/data/componentCatalog";
+
+const PAGE_SIZE = 24;
 
 export default function ComponentsPage() {
-  const [dialogOpen, setDialogOpen] = useState(false);
   const { toast } = useToast();
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<"All" | ComponentCategory>("All");
+  const [page, setPage] = useState(1);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return COMPONENT_CATALOG.filter((entry) => {
+      if (category !== "All" && entry.category !== category) return false;
+      if (!q) return true;
+      return (
+        entry.name.toLowerCase().includes(q) ||
+        entry.category.toLowerCase().includes(q) ||
+        entry.style.toLowerCase().includes(q)
+      );
+    });
+  }, [category, query]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pageItems = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   return (
-    <Stack gap="2.5rem">
-      <div>
-        <Badge variant="primary" size="sm">@funaui/react</Badge>
-        <h1 style={{ margin: "0.5rem 0 0.4rem", fontSize: "2rem", fontWeight: 800, letterSpacing: "-0.02em" }}>
-          Core UI Components
-        </h1>
-        <p style={{ margin: 0, color: "var(--fu-muted-foreground)" }}>
-          Accessible, tree-shakeable React components powered by @funaui/core CSS tokens.
+    <Stack gap="2rem">
+      <header>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.6rem" }}>
+          <h1 className="fu-display-serif" style={{ margin: 0, fontSize: "2.15rem" }}>
+            Component Gallery
+          </h1>
+          <Badge size="sm">{COMPONENT_CATALOG.length}+ Live Components</Badge>
+        </div>
+        <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--fu-muted-foreground)", maxWidth: "38rem" }}>
+          Browse {COMPONENT_CATALOG.length} live-rendered UI components, variants, and luxury treatments. Click any card&apos;s copy button to grab production JSX.
         </p>
+      </header>
+
+      <Stack direction="row" gap="1rem" wrap align="flex-end">
+        <div style={{ flex: "1 1 16rem" }}>
+          <Input
+            label="Search components"
+            placeholder="Search (e.g. glass, luxury, badge, slider, vip, input)..."
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
+          />
+        </div>
+        <div style={{ width: "14rem" }}>
+          <Select
+            label="Category"
+            value={category}
+            onValueChange={(v) => {
+              setCategory(v as "All" | ComponentCategory);
+              setPage(1);
+            }}
+            options={[
+              { value: "All", label: `All (${COMPONENT_CATALOG.length})` },
+              { value: "Buttons", label: "Buttons" },
+              { value: "Glass & Cards", label: "Glass & Cards" },
+              { value: "Forms & Inputs", label: "Forms & Inputs" },
+              { value: "Badges & Tags", label: "Badges & Tags" },
+              { value: "Controls & Sliders", label: "Controls & Sliders" },
+              { value: "Loaders & Progress", label: "Loaders & Progress" },
+              { value: "Data & KPIs", label: "Data & KPIs" },
+              { value: "Lab & Luxury", label: "Lab & Luxury" },
+            ]}
+          />
+        </div>
+      </Stack>
+
+      <div className="fu-bento-tray docs-bento-3">
+        {pageItems.map((item) => {
+          const isDarkStage = item.style === "glass" || item.category === "Lab & Luxury" || item.style === "neon";
+          return (
+            <div key={item.id} className="fu-gallery-card">
+              <div
+                className="fu-specimen-stage"
+                style={{
+                  height: "10.5rem",
+                  backgroundColor: isDarkStage ? "#0f1014" : undefined,
+                  borderColor: isDarkStage ? "#23252e" : undefined,
+                  color: isDarkStage ? "#f4f4f5" : undefined,
+                }}
+              >
+                {item.render()}
+              </div>
+              <div className="fu-specimen-meta">
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
+                  <span style={{ fontSize: "0.78rem", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {item.name}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={`Copy JSX for ${item.name}`}
+                    onClick={() => {
+                      navigator.clipboard?.writeText(item.code);
+                      toast({ title: `Copied ${item.name}`, variant: "success" });
+                    }}
+                    style={{
+                      border: "none",
+                      background: "transparent",
+                      color: "var(--fu-muted-foreground)",
+                      cursor: "pointer",
+                      padding: "0.15rem",
+                      display: "inline-flex",
+                    }}
+                  >
+                    <Icon name="copy" size={14} />
+                  </button>
+                </div>
+                <div style={{ fontSize: "0.6875rem", color: "var(--fu-muted-foreground)", marginTop: "0.15rem" }}>
+                  {item.category} · {item.style}
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
-      {/* Button */}
-      <Card id="button">
-        <CardHeader>
-          <CardTitle>Button</CardTitle>
-          <CardDescription>Primary, secondary, outline, ghost, and danger variants with loading states.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Tabs defaultValue="preview">
-            <TabsList>
-              <TabsTrigger value="preview">Preview</TabsTrigger>
-              <TabsTrigger value="code">Code</TabsTrigger>
-              <TabsTrigger value="api">API</TabsTrigger>
-              <TabsTrigger value="a11y">Accessibility</TabsTrigger>
-            </TabsList>
-            <TabsContent value="preview">
-              <Stack direction="row" gap="0.65rem" wrap align="center">
-                <Button variant="primary">Primary</Button>
-                <Button variant="secondary">Secondary</Button>
-                <Button variant="outline">Outline</Button>
-                <Button variant="ghost">Ghost</Button>
-                <Button variant="danger">Danger</Button>
-                <Button loading>Loading</Button>
-                <Button disabled>Disabled</Button>
-              </Stack>
-            </TabsContent>
-            <TabsContent value="code">
-              <pre className="docs-code-block">{`import { Button } from "@funaui/react";\n\n<Button variant="primary" size="md">Save Changes</Button>\n<Button loading>Saving...</Button>`}</pre>
-            </TabsContent>
-            <TabsContent value="api">
-              <pre className="docs-code-block">{`variant?: "primary" | "secondary" | "outline" | "ghost" | "danger"\nsize?: "sm" | "md" | "lg"\nloading?: boolean\nleftIcon?: ReactNode\nrightIcon?: ReactNode`}</pre>
-            </TabsContent>
-            <TabsContent value="a11y">
-              <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--fu-muted-foreground)" }}>
-                Uses native &lt;button&gt; with type=&quot;button&quot; default, aria-busy when loading, and :focus-visible outline ring.
-              </p>
-            </TabsContent>
-          </Tabs>
-        </CardContent>
-      </Card>
-
-      {/* Forms */}
-      <Card id="forms">
-        <CardHeader>
-          <CardTitle>Form Controls</CardTitle>
-          <CardDescription>Input, Select, Switch, and Checkbox with accessible labels and error states.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="docs-grid-2">
-            <Stack gap="0.85rem">
-              <Input label="Email address" placeholder="you@example.com" helperText="We never share your email." />
-              <Input label="API Key" error="Invalid token format" defaultValue="fu_invalid" />
-            </Stack>
-            <Stack gap="0.85rem">
-              <Select
-                label="Region"
-                options={[
-                  { value: "us", label: "US East (Virginia)" },
-                  { value: "eu", label: "EU Central (Frankfurt)" },
-                  { value: "ap", label: "AP South (Tokyo)" },
-                ]}
-              />
-              <Switch label="Enable automatic backups" defaultChecked />
-              <Checkbox label="Accept MIT license terms" defaultChecked />
-            </Stack>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Overlays & Feedback */}
-      <Card id="overlays">
-        <CardHeader>
-          <CardTitle>Overlays &amp; Feedback</CardTitle>
-          <CardDescription>Dialog (Escape + focus restore), Tooltip, Toast, Spinner, and Skeleton.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Stack direction="row" gap="0.75rem" wrap align="center">
-            <Button onClick={() => setDialogOpen(true)}>Open Dialog</Button>
-            <Button
-              variant="secondary"
-              onClick={() =>
-                toast({
-                  title: "Deployment queued",
-                  description: "Build #42 will finish shortly.",
-                  variant: "info",
-                })
-              }
-            >
-              Show Toast
-            </Button>
-            <Tooltip content="Accessible hover & focus tooltip">
-              <Button variant="outline" leftIcon={<Icon name="info" size={15} />}>
-                Hover or Focus
-              </Button>
-            </Tooltip>
-            <Spinner />
-            <Skeleton width="7rem" height="1.25rem" />
-          </Stack>
-        </CardContent>
-      </Card>
-
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Confirm Workspace Action</DialogTitle>
-            <DialogDescription>
-              Press Escape or click outside to dismiss. Focus automatically returns to the trigger.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setDialogOpen(false)}>
-              Cancel
-            </Button>
-            <Button onClick={() => setDialogOpen(false)}>Confirm</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {/* Pagination */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
+        <span style={{ fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>
+          Showing {(safePage - 1) * PAGE_SIZE + 1}–{Math.min(safePage * PAGE_SIZE, filtered.length)} of {filtered.length} components
+        </span>
+        <Stack direction="row" gap="0.5rem">
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={safePage <= 1}
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+          >
+            ← Previous
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={safePage >= totalPages}
+            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+          >
+            Next →
+          </Button>
+        </Stack>
+      </div>
     </Stack>
   );
 }

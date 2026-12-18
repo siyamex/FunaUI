@@ -338,11 +338,11 @@ export default function HomePage() {
         <div className="docs-grid-2">
           <Link href="/components" className="fu-gallery-card" style={{ padding: "1rem 1.15rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>Core UI Primitives (24)</span>
+              <span style={{ fontSize: "0.875rem", fontWeight: 600 }}>520+ Live Components</span>
               <span style={{ color: "var(--fu-muted-foreground)" }}>→</span>
             </div>
             <p style={{ margin: "0.3rem 0 0", fontSize: "0.75rem", color: "var(--fu-muted-foreground)" }}>
-              Accessible React components with editorial, monochrome, precision, luxury, and glass treatments.
+              Accessible React components with editorial, monochrome, precision, luxury, and Apple Liquid Glass treatments.
             </p>
           </Link>
 
