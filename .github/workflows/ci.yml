@@ -20,3 +20,6 @@ jobs:
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test
+      - run: node scripts/verify.js
+      - run: pnpm --filter @funaui/docs exec playwright install --with-deps chromium
+      - run: pnpm --filter @funaui/docs start & sleep 5 && pnpm --filter @funaui/docs test:e2e
