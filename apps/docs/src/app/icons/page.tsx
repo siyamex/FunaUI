@@ -242,7 +242,7 @@ export default function IconsPage() {
             </Stack>
 
             <div className="fu-bento-tray" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(145px, 1fr))" }}>
-              {filteredOriginal.map((ic) => (
+              {filteredOriginal.slice(0, 120).map((ic) => (
                 <div key={ic.name} className="fu-gallery-card">
                   <div className="fu-specimen-stage" style={{ height: "5.5rem" }}>
                     <Icon name={ic.name} size={size} variant={variant} weight={weight} />
