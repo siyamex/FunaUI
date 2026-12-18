@@ -6,6 +6,8 @@ import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import {
   CareTeamDashboard,
+  LUXURY_TEMPLATES,
+  LuxuryTemplatePreview,
   SalesCrmTasksDashboard,
   SavedLibraryDashboard,
   ServicesMegaMenuTemplate,
@@ -57,5 +59,11 @@ describe("@funaui/templates", () => {
     expect(screen.getByText("Dr. Brooklyn Simmons")).toBeInTheDocument();
     expect(screen.getByText("Web Design")).toBeInTheDocument();
     expect(screen.getByText("Breakthrough Brainstorm")).toBeInTheDocument();
+  });
+
+  it("provides 50+ luxury templates in LUXURY_TEMPLATES and renders them via LuxuryTemplatePreview", () => {
+    expect(LUXURY_TEMPLATES.length).toBeGreaterThanOrEqual(50);
+    render(<LuxuryTemplatePreview spec={LUXURY_TEMPLATES[0]!} />);
+    expect(screen.getByText("Ember Admin")).toBeInTheDocument();
   });
 });

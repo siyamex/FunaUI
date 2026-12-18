@@ -6,6 +6,7 @@ import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import {
   DetentKnob,
+  FintechWalletCard,
   GlassPricingGrid,
   GlowingSlider,
   GoldStepper,
@@ -14,8 +15,11 @@ import {
   LuxuryLeaderboard,
   MagneticButton,
   MetallicVipCard,
+  RadialGaugeRing,
   ReceiptPrinter,
+  SplitGlassAuth,
   TactileButton,
+  TactilePillSwitch,
 } from "./index";
 
 describe("@funaui/lab", () => {
@@ -70,6 +74,21 @@ describe("@funaui/lab", () => {
     await user.keyboard("{ArrowRight}");
     expect(slider).toHaveAttribute("aria-valuenow", "73");
 
+    const results = await axe.run(container);
+    expect(results.violations).toHaveLength(0);
+  });
+
+  it("renders MagnificWidgets (FintechWalletCard, RadialGaugeRing, TactilePillSwitch, SplitGlassAuth)", async () => {
+    const { container } = render(
+      <div>
+        <TactilePillSwitch label="Power" />
+        <RadialGaugeRing value={82} label="Speed" />
+        <FintechWalletCard />
+        <SplitGlassAuth />
+      </div>,
+    );
+    expect(screen.getByRole("switch", { name: "Power" })).toBeInTheDocument();
+    expect(screen.getByText("$365.78")).toBeInTheDocument();
     const results = await axe.run(container);
     expect(results.violations).toHaveLength(0);
   });

@@ -35,8 +35,13 @@ export default function IconsPage() {
   const [category, setCategory] = useState<"all" | IconCategory>("all");
   const [variant, setVariant] = useState<"outline" | "filled">("outline");
   const [weight, setWeight] = useState<"thin" | "regular" | "bold">("regular");
-  const [size, setSize] = useState(24);
   const [style3D, setStyle3D] = useState<Style3D>("front-color");
+
+  const totalIconCount =
+    ICON_REGISTRY.length +
+    Object.keys(Icons3DFrontColor).length * 4 +
+    Object.keys(ColoredIcons).filter((n) => n.startsWith("Fc")).length;
+  const [size, setSize] = useState(24);
 
   const filteredOriginal = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -69,14 +74,12 @@ export default function IconsPage() {
   const coloredEntries = useMemo(() => {
     const q = query.trim().toLowerCase();
     const mod = ColoredIcons as unknown as Record<string, React.ComponentType<{ size?: number }>>;
-    return Object.entries(mod)
-      .filter(
-        ([name, comp]) =>
-          name.startsWith("Fc") &&
-          isValidReactComponent(comp) &&
-          (!q || name.toLowerCase().includes(q)),
-      )
-      .slice(0, 120);
+    return Object.entries(mod).filter(
+      ([name, comp]) =>
+        name.startsWith("Fc") &&
+        isValidReactComponent(comp) &&
+        (!q || name.toLowerCase().includes(q)),
+    );
   }, [query]);
 
   return (
@@ -86,7 +89,7 @@ export default function IconsPage() {
           <h1 className="fu-display-serif" style={{ margin: 0, fontSize: "2.15rem" }}>
             Icon Explorer
           </h1>
-          <Badge size="sm">Original + 3D + Colored</Badge>
+          <Badge size="sm">{totalIconCount}+ Total Icons</Badge>
         </div>
         <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--fu-muted-foreground)", maxWidth: "36rem" }}>
           Browse FunaUI original 24×24 vectors alongside MIT-licensed 3D premium icons and flat colored vector icons.

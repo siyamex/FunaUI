@@ -1,109 +1,127 @@
 "use client";
 
-import React, { useState } from "react";
-import { Badge, Button, Stack } from "@funaui/react";
+import React, { useMemo, useState } from "react";
+import { Badge, Button, Input, Select, Stack } from "@funaui/react";
 import {
-  CareTeamDashboard,
-  SalesCrmTasksDashboard,
-  SavedLibraryDashboard,
-  ServicesMegaMenuTemplate,
-  StoreAnalyticsDashboard,
-  TeamWorkspaceBentoDashboard,
+  LUXURY_TEMPLATES,
+  LuxuryTemplatePreview,
+  type TemplateCategory,
 } from "@funaui/templates";
 
-const TEMPLATES = [
-  {
-    id: "saved-library",
-    name: "Saved Library",
-    category: "Knowledge & Deals",
-    componentName: "SavedLibraryDashboard",
-    description: "Slim dark icon rail, search bar, type filter pills, media cards, and collections progress.",
-    render: () => <SavedLibraryDashboard />,
-  },
-  {
-    id: "care-team",
-    name: "Care Team Directory",
-    category: "Healthcare",
-    componentName: "CareTeamDashboard",
-    description: "Department filters, provider roster cards with live status dots, and shift coverage donut chart.",
-    render: () => <CareTeamDashboard />,
-  },
-  {
-    id: "mega-menu",
-    name: "Services Mega-Menu",
-    category: "Navigation",
-    componentName: "ServicesMegaMenuTemplate",
-    description: "Frosted translucent navigation bar with interactive 3-column service directory.",
-    render: () => <ServicesMegaMenuTemplate />,
-  },
-  {
-    id: "crm-tasks",
-    name: "Sales CRM Tasks",
-    category: "CRM & Productivity",
-    componentName: "SalesCrmTasksDashboard",
-    description: "Emerald CRM sidebar, quick-add task input, priority badges, and live daily progress ring.",
-    render: () => <SalesCrmTasksDashboard />,
-  },
-  {
-    id: "store-analytics",
-    name: "Store Analytics",
-    category: "E-Commerce Admin",
-    componentName: "StoreAnalyticsDashboard",
-    description: "5-metric KPI row, interactive 7d/30d/90d timeframe selector, and SVG revenue trend chart.",
-    render: () => <StoreAnalyticsDashboard />,
-  },
-  {
-    id: "team-bento",
-    name: "Team Workspace Bento",
-    category: "Collaboration",
-    componentName: "TeamWorkspaceBentoDashboard",
-    description: "Bento workspace with member chips, hours breakdown, week calendar strip, and notifications.",
-    render: () => <TeamWorkspaceBentoDashboard />,
-  },
-] as const;
-
 export default function TemplatesPage() {
-  const [selectedId, setSelectedId] = useState<string>(TEMPLATES[0].id);
-  const current = TEMPLATES.find((t) => t.id === selectedId) ?? TEMPLATES[0];
+  const [selectedId, setSelectedId] = useState<string>(LUXURY_TEMPLATES[0]!.id);
+  const [category, setCategory] = useState<"All" | TemplateCategory>("All");
+  const [query, setQuery] = useState("");
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return LUXURY_TEMPLATES.filter((t) => {
+      if (category !== "All" && t.category !== category) return false;
+      if (!q) return true;
+      return (
+        t.name.toLowerCase().includes(q) ||
+        t.category.toLowerCase().includes(q) ||
+        t.finish.toLowerCase().includes(q)
+      );
+    });
+  }, [category, query]);
+
+  const current =
+    LUXURY_TEMPLATES.find((t) => t.id === selectedId) ?? filtered[0] ?? LUXURY_TEMPLATES[0]!;
 
   return (
     <Stack gap="2rem">
-      <div>
-        <div className="fu-eyebrow">@funaui/templates</div>
-        <h1 className="fu-display-serif" style={{ margin: "0.35rem 0 0.4rem", fontSize: "2.25rem" }}>
-          Dashboard &amp; App Templates
-        </h1>
-        <p style={{ margin: 0, color: "var(--fu-muted-foreground)" }}>
-          Interactive, production-ready dashboard archetypes. Switch templates below and interact with filters, tasks, and charts live.
+      <header>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "0.6rem" }}>
+          <h1 className="fu-display-serif" style={{ margin: 0, fontSize: "2.15rem" }}>
+            Luxury Templates
+          </h1>
+          <Badge size="sm">{LUXURY_TEMPLATES.length} Templates</Badge>
+        </div>
+        <p style={{ margin: 0, fontSize: "0.875rem", color: "var(--fu-muted-foreground)", maxWidth: "38rem" }}>
+          {LUXURY_TEMPLATES.length} interactive, art-directed application and dashboard templates across 6 industries and luxury material finishes.
         </p>
-      </div>
+      </header>
 
-      <Stack direction="row" gap="0.5rem" wrap>
-        {TEMPLATES.map((tpl) => (
-          <Button
-            key={tpl.id}
-            size="sm"
-            variant={tpl.id === current.id ? "primary" : "outline"}
-            onClick={() => setSelectedId(tpl.id)}
-          >
-            {tpl.name}
-          </Button>
-        ))}
+      <Stack direction="row" gap="1rem" wrap align="flex-end">
+        <div style={{ flex: "1 1 16rem" }}>
+          <Input
+            label="Search templates"
+            placeholder="Search by name, industry, or finish..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+        <div style={{ width: "14rem" }}>
+          <Select
+            label="Industry"
+            value={category}
+            onValueChange={(v) => setCategory(v as "All" | TemplateCategory)}
+            options={[
+              { value: "All", label: `All (${LUXURY_TEMPLATES.length})` },
+              { value: "Fintech & Wealth", label: "Fintech & Wealth" },
+              { value: "SaaS & AI", label: "SaaS & AI" },
+              { value: "E-Commerce & Luxury", label: "E-Commerce & Luxury" },
+              { value: "Healthcare & Biotech", label: "Healthcare & Biotech" },
+              { value: "CRM & Operations", label: "CRM & Operations" },
+              { value: "Editorial & Creative", label: "Editorial & Creative" },
+            ]}
+          />
+        </div>
       </Stack>
 
+      {/* Template Selector Grid */}
+      <div className="fu-bento-tray" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))", maxHeight: "17.5rem", overflowY: "auto" }}>
+        {filtered.map((tpl) => {
+          const active = tpl.id === current.id;
+          return (
+            <button
+              key={tpl.id}
+              type="button"
+              onClick={() => setSelectedId(tpl.id)}
+              className="fu-gallery-card"
+              style={{
+                cursor: "pointer",
+                textAlign: "left",
+                padding: "0.7rem 0.85rem",
+                borderColor: active ? "var(--fu-accent)" : undefined,
+                backgroundColor: active ? "var(--fu-primary-soft)" : undefined,
+              }}
+            >
+              <div style={{ fontSize: "0.8rem", fontWeight: 600 }}>{tpl.name}</div>
+              <div style={{ fontSize: "0.6875rem", color: "var(--fu-muted-foreground)", marginTop: "0.2rem" }}>
+                {tpl.finish}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Active Live Preview */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem" }}>
         <div>
           <Badge size="sm">{current.category}</Badge>
-          <span style={{ marginLeft: "0.65rem", fontSize: "0.875rem", color: "var(--fu-muted-foreground)" }}>
-            {current.description}
+          <span style={{ marginLeft: "0.65rem", fontSize: "0.875rem", fontWeight: 600 }}>
+            {current.name}
+          </span>
+          <span style={{ marginLeft: "0.5rem", fontSize: "0.8125rem", color: "var(--fu-muted-foreground)" }}>
+            · {current.finish}
           </span>
         </div>
-        <code style={{ fontFamily: "var(--fu-font-mono)", fontSize: "0.75rem", color: "var(--fu-accent)" }}>
-          {`import { ${current.componentName} } from "@funaui/templates";`}
-        </code>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            const idx = filtered.findIndex((t) => t.id === current.id);
+            const next = filtered[(idx + 1) % filtered.length];
+            if (next) setSelectedId(next.id);
+          }}
+        >
+          Next Template →
+        </Button>
       </div>
 
-      <div>{current.render()}</div>
+      <LuxuryTemplatePreview spec={current} />
     </Stack>
   );
 }

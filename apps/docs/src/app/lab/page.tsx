@@ -4,14 +4,24 @@ import React, { useState } from "react";
 import { Button, Stack, useToast } from "@funaui/react";
 import {
   DetentKnob,
+  FintechWalletCard,
   FloatingDock,
   GlassCard,
+  GlassPricingGrid,
+  GlowingSlider,
+  GoldStepper,
   HoldToConfirm,
   HolographicCard,
+  LiquidGlassBubble,
   LogoTraceLoader,
+  LuxuryLeaderboard,
   MagneticButton,
+  MetallicVipCard,
+  RadialGaugeRing,
   ReceiptPrinter,
+  SplitGlassAuth,
   TactileButton,
+  TactilePillSwitch,
 } from "@funaui/lab";
 import { Icon } from "@funaui/icons";
 
@@ -155,6 +165,79 @@ export default function LabPage() {
             <div style={{ fontSize: "0.875rem", fontWeight: 500 }}>ReceiptPrinter</div>
             <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", color: "var(--fu-muted-foreground)" }}>
               Interactive thermal printer with line-by-line feed.
+            </p>
+          </div>
+        </div>
+
+        <div className="fu-gallery-card">
+          <div className="fu-specimen-stage" style={{ backgroundColor: "#060506", borderColor: "#222" }}>
+            <div style={{ transform: "scale(0.74)" }}>
+              <LiquidGlassBubble glow="emerald" ctaLabel="Activate">
+                <div style={{ fontSize: "0.8rem", fontWeight: 600 }}>Emerald Glass</div>
+              </LiquidGlassBubble>
+            </div>
+          </div>
+          <div className="fu-specimen-meta">
+            <div style={{ fontSize: "0.875rem", fontWeight: 500 }}>LiquidGlassBubble</div>
+            <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", color: "var(--fu-muted-foreground)" }}>
+              Subsurface glow with detached pill CTA.
+            </p>
+          </div>
+        </div>
+
+        <div className="fu-gallery-card">
+          <div className="fu-specimen-stage" style={{ backgroundColor: "#111113", borderColor: "#222" }}>
+            <div style={{ transform: "scale(0.74)" }}>
+              <MetallicVipCard finish="obsidian" />
+            </div>
+          </div>
+          <div className="fu-specimen-meta">
+            <div style={{ fontSize: "0.875rem", fontWeight: 500 }}>MetallicVipCard</div>
+            <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", color: "var(--fu-muted-foreground)" }}>
+              Anodized metallic finish with neon edge strip.
+            </p>
+          </div>
+        </div>
+
+        <div className="fu-gallery-card">
+          <div className="fu-specimen-stage" style={{ backgroundColor: "#0d1025", borderColor: "#1e2235", color: "#fff", flexDirection: "column", gap: "1rem" }}>
+            <TactilePillSwitch label="Power" />
+            <GlowingSlider label="Luminance" />
+          </div>
+          <div className="fu-specimen-meta">
+            <div style={{ fontSize: "0.875rem", fontWeight: 500 }}>TactileSwitch &amp; Slider</div>
+            <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", color: "var(--fu-muted-foreground)" }}>
+              Recessed neon tracks and glowing capsule controls.
+            </p>
+          </div>
+        </div>
+
+        <div className="fu-gallery-card docs-bento-span-full">
+          <div className="fu-specimen-stage" style={{ height: "auto", minHeight: "16rem", backgroundColor: "#0e101c", borderColor: "#1e2235", color: "#f8fafc", gap: "1.5rem", flexWrap: "wrap", padding: "1.5rem" }}>
+            <FintechWalletCard />
+            <RadialGaugeRing value={86} label="Yield" />
+            <LuxuryLeaderboard />
+          </div>
+          <div className="fu-specimen-meta">
+            <div style={{ fontSize: "0.875rem", fontWeight: 500 }}>FintechWalletCard, RadialGaugeRing &amp; Leaderboard</div>
+            <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", color: "var(--fu-muted-foreground)" }}>
+              Dark fintech transfer card, SVG radial gauge, and gold-highlighted ranking stack.
+            </p>
+          </div>
+        </div>
+
+        <div className="fu-gallery-card docs-bento-span-full">
+          <div className="fu-specimen-stage" style={{ height: "auto", minHeight: "16rem", backgroundColor: "#130d09", borderColor: "#2e2016", color: "#f8f4ed", flexDirection: "column", gap: "1.5rem", padding: "1.5rem" }}>
+            <SplitGlassAuth />
+            <div style={{ width: "100%", display: "flex", justifyContent: "space-around", alignItems: "center", flexWrap: "wrap", gap: "1.5rem" }}>
+              <GoldStepper />
+            </div>
+            <GlassPricingGrid />
+          </div>
+          <div className="fu-specimen-meta">
+            <div style={{ fontSize: "0.875rem", fontWeight: 500 }}>SplitGlassAuth, GoldStepper &amp; GlassPricingGrid</div>
+            <p style={{ margin: "0.25rem 0 0", fontSize: "0.75rem", color: "var(--fu-muted-foreground)" }}>
+              Frosted espresso auth split, gold-ringed medallions, and interactive billing tiers.
             </p>
           </div>
         </div>
