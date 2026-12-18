@@ -1,0 +1,24 @@
+{
+  "name": "funaui-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FunaUI — Build beautifully. Interact naturally. Create without limits.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.1.3",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  }
+}
